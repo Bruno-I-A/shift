@@ -205,6 +205,25 @@ WhatsApp.
    painel → **Assumir atendimento**. Se algo falhar, retire a variável para
    parar o agente e continue o atendimento manualmente.
 
+### Gastos dos números conectados
+
+`/whatsapp/gastos` mostra quanto a Meta cobra de cada número conectado em
+`/whatsapp/conectar`: o mês atual até hoje e os 11 anteriores, com mensagens e
+custo por categoria, o uso das 1.000 mensagens de serviço grátis do mês (desde
+10/2026) e o total. Cada número tem um CSV do mês (`;` e vírgula decimal, para o
+Excel em português) para repassar ao dono.
+
+- **Fonte:** `GET /{waba_id}?fields=currency,pricing_analytics...` com a
+  permissão do próprio cliente (`whatsapp_business_management`), granularidade
+  mensal e as dimensões número, categoria e tipo de preço. Só leitura: nada muda
+  na conta, no pagamento ou nos modelos.
+- **Limites da Meta:** o custo é aproximado e vem na moeda da conta; a fatura da
+  Meta é a referência. Ela guarda só um ano. Conta no crédito de um Solution
+  Partner não recebe custo: a tela mostra só as mensagens.
+- **Erros:** permissão expirada, permissão faltando, limite de chamadas ou Meta
+  fora do ar aparecem na linha do número, e os outros números continuam.
+- Outros números da mesma conta aparecem à parte, fora do total do número.
+
 Para atualizar a base quando o site mudar: copie `site/llms-full.txt` para
 `crm/conhecimento/shift.md`, revise e reimplante o CRM.
 
