@@ -5,7 +5,8 @@ import {
   iniciarAtendimentoWhatsApp, buscarAtendimentoWhatsApp,
   enfileirarMensagemWhatsApp, registrarRespostaPeloAppWhatsApp, registrarStatusWhatsApp,
 } from "@/lib/leads";
-import { lerEcosMeta, lerMensagensMeta, lerStatusMeta, type MensagemRecebida } from "@/lib/whatsapp";
+import { enviarTextoMeta, lerEcosMeta, lerMensagensMeta, lerStatusMeta, type MensagemRecebida } from "@/lib/whatsapp";
+import { atenderFinanceiro, numeroDoFinanceiro } from "@/lib/whatsapp-financeiro";
 
 export const runtime = "nodejs";
 
@@ -50,7 +51,11 @@ export async function POST(pedido: Request): Promise<Response> {
     // Respostas pelo app (coexistência) antes das mensagens novas: se vierem
     // juntas, o agente já está pausado quando a mensagem do cliente entra.
     for (const eco of lerEcosMeta(corpo, phoneNumberId)) await emTransacao(tx => registrarRespostaPeloAppWhatsApp(tx, eco));
-    for (const mensagem of mensagens) await atenderMensagem(mensagem);
+    for (const mensagem of mensagens) {
+      // O número do Bruno é o caixa da Shift: nunca vira lead nem passa pelo atendimento.
+      if (numeroDoFinanceiro(mensagem.whatsapp)) await atenderFinanceiro(mensagem, enviarTextoMeta);
+      else await atenderMensagem(mensagem);
+    }
   } catch {
     return new Response(null, { status: 503 });
   }

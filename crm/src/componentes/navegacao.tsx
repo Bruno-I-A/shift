@@ -9,6 +9,7 @@ const ITENS = [
   { href: "/leads", rotulo: "Leads" },
   { href: "/whatsapp", rotulo: "WhatsApp" },
   { href: "/instagram", rotulo: "Instagram" },
+  { href: "/financeiro", rotulo: "Financeiro" },
   { href: "/agentes", rotulo: "Agentes" },
 ];
 

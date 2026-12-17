@@ -6,6 +6,7 @@ import * as z from "zod";
 
 import { emTransacao } from "@/lib/banco";
 import * as crm from "@/lib/crm";
+import * as financeiro from "@/lib/financeiro";
 import * as instagram from "@/lib/instagram";
 import { ErroDeDominio, IDS_ETAPA, IDS_ETAPA_LEAD, IDS_TIPO } from "@/lib/dominio";
 import { excluirLeadComHistorico, mudarEtapaDoLead, mudarModoAtendimentoWhatsApp } from "@/lib/leads";
@@ -365,4 +366,46 @@ export async function desconectarInstagram(): Promise<Resultado> {
     return { erro: mensagemDe(erro) };
   }
   revalidatePath("/instagram");
+}
+
+// -----------------------------------------------------------------------------
+// Financeiro
+
+export async function lancarNoFinanceiro(_: Resultado, form: FormData): Promise<Resultado> {
+  await exigirSessao();
+  const valores = campos(form);
+  try {
+    const valorCentavos = financeiro.centavosDe(valores.valor ?? "");
+    if (!valorCentavos) return { erro: "Valor inválido. Use, por exemplo, 3.500 ou 89,90.", valores };
+    const situacao = valores.situacao === "previsto" ? "previsto" : "realizado";
+    await emTransacao((tx) => financeiro.registrarLancamento(tx, {
+      tipo: valores.tipo === "saida" ? "saida" : "entrada",
+      valorCentavos,
+      descricao: valores.descricao ?? "",
+      cliente: valores.cliente,
+      categoria: valores.categoria,
+      recorrente: valores.recorrente === "sim",
+      competencia: valores.competencia || undefined,
+      data: valores.data || undefined,
+      situacao,
+    }, "painel", "bruno"));
+  } catch (erro) {
+    return { erro: mensagemDe(erro), valores };
+  }
+  revalidatePath("/financeiro");
+  return { ok: "Lançado." };
+}
+
+export async function marcarLancamentoRealizado(id: string): Promise<Resultado> {
+  await exigirSessao();
+  try { await emTransacao((tx) => financeiro.marcarRealizado(tx, id)); }
+  catch (erro) { return { erro: mensagemDe(erro) }; }
+  revalidatePath("/financeiro");
+}
+
+export async function excluirLancamento(id: string): Promise<Resultado> {
+  await exigirSessao();
+  try { await emTransacao((tx) => financeiro.excluirLancamento(tx, id)); }
+  catch (erro) { return { erro: mensagemDe(erro) }; }
+  revalidatePath("/financeiro");
 }
