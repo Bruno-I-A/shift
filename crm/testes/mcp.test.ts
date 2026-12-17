@@ -87,13 +87,26 @@ describe("MCP", () => {
       "listar_publicacoes_instagram",
       "projeto_atual",
       "propor_etapa",
+      "registrar_lancamento",
       "registrar_sessao",
       "resumir_uso_whatsapp",
+      "resumo_financeiro",
     ]);
     expect(tools.find((t: { name: string }) => t.name === "ler_conversa_whatsapp").annotations).toMatchObject({ readOnlyHint: true });
     expect(tools.find((t: { name: string }) => t.name === "enviar_mensagem_whatsapp").annotations).toMatchObject({
       readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true,
     });
+  });
+
+  it("lança no financeiro e devolve o resumo do mês", async () => {
+    const lancado = await chamar("registrar_lancamento", {
+      tipo: "entrada", valor_centavos: 350000, descricao: "Mensalidade", cliente: "Guilda", recorrente: true, data: "2026-12-05",
+    });
+    expect(lancado.erro).toBe(false);
+    expect(lancado.texto).toContain("+R$ 3.500,00");
+    const resumo = (await chamar("resumo_financeiro", { mes: "2026-12" })).json();
+    expect(resumo).toMatchObject({ entrou: "R$ 3.500,00", recorrente: "R$ 3.500,00" });
+    expect(resumo.lancamentos[0]).toMatchObject({ cliente: "Guilda", origem: "agente" });
   });
 
   /** O mínimo que o Instagram exige; sem isso a chamada falha antes de chegar à Meta simulada. */
