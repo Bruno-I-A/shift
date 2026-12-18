@@ -72,8 +72,8 @@
       "name": "Como a SHIFT coloca IA para trabalhar na empresa",
       "description": "Um processo em seis passos, do mapeamento inicial à operação contínua, com resultado medido e revisão humana.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Mapeamos onde o tempo vaza", "text": "Entendemos o trabalho com quem executa cada processo e priorizamos as oportunidades de IA." },
-        { "@type": "HowToStep", "position": 2, "name": "Atacamos o processo que mais dói", "text": "Selecionamos um processo de alto volume e baixo risco para começar com foco." },
+        { "@type": "HowToStep", "position": 1, "name": "Mapeamos o trabalho manual", "text": "Entendemos o trabalho com quem executa cada processo e priorizamos as oportunidades de IA." },
+        { "@type": "HowToStep", "position": 2, "name": "Escolhemos a primeira tarefa", "text": "Selecionamos um processo de alto volume e baixo risco para começar com foco." },
         { "@type": "HowToStep", "position": 3, "name": "Conectamos, ou construímos", "text": "Integramos a IA aos sistemas existentes quando possível e construímos a base necessária quando não é." },
         { "@type": "HowToStep", "position": 4, "name": "Sua equipe aprova, a IA executa", "text": "As ações começam sob revisão humana e a autonomia aumenta somente quando a empresa decide." },
         { "@type": "HowToStep", "position": 5, "name": "Medimos o resultado", "text": "Comparamos o processo antes e depois usando dados reais da própria operação." },
@@ -103,9 +103,10 @@
 </script>
 <link rel="stylesheet" href="assets/brand-linho.css" />
 <link rel="stylesheet" href="assets/mobile.css" />
+<link rel="stylesheet" href="assets/shift.css" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body class="page-bg cinema-inner ai-page inner-page">
+<body class="page-processo page-bg cinema-inner ai-page inner-page">
 <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -149,23 +150,16 @@
   <section class="ai-hero">
     <div class="ai-shell ai-hero-grid">
       <div class="ai-hero-copy enter-stagger">
-        <p class="eyebrow">Como funciona</p>
-        <h1>Como colocamos IA para <em>trabalhar</em> na sua empresa.</h1>
-        <p class="ai-hero-lead">Diagnóstico, piloto e operação contínua. Começamos pelo processo que mais consome tempo e tem menor risco, e sua equipe aprova antes de a IA avançar.</p>
+        <h1>Como implantamos IA na sua empresa</h1>
+        <p class="ai-hero-lead">Escolhemos uma tarefa com sua equipe, testamos a automação em pequena escala e medimos o resultado antes de ampliar o uso.</p>
         <div class="ai-hero-actions">
-          <a href="diagnostico.html" class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-medium">Começar pelo diagnóstico <span aria-hidden="true">→</span></a>
+          <a href="diagnostico.html" class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-medium">Diagnóstico gratuito <span aria-hidden="true">↗</span></a>
           <a href="#passos" class="btn-ghost inline-flex items-center justify-center rounded-full px-8 py-4 text-base">Ver os passos</a>
         </div>
       </div>
-      <div class="ai-hero-art enter d3" aria-hidden="true">
-        <div class="inner-hero-stack">
-          <div class="inner-hero-row"><span>→</span><strong>Processo real</strong><span>entrada</span></div>
-          <div class="inner-hero-row"><span>IA</span><strong>Prepara e executa</strong><span>automação</span></div>
-          <div class="inner-hero-row"><span>✓</span><strong>Equipe aprova</strong><span>revisão</span></div>
-          <div class="inner-hero-row"><span>↗</span><strong>Resultado medido</strong><span>evidência</span></div>
-        </div>
-      </div>
+      <div class="relief" aria-hidden="true"><img src="assets/brand/processo.webp" width="1600" height="1600" alt=""></div>
     </div>
+
   </section>
 
   <section id="modelo-comercial" class="ai-section">
@@ -203,15 +197,15 @@
     <div class="ai-shell">
       <div class="ai-section-heading">
         <p class="eyebrow eyebrow-long reveal">Da operação real ao resultado medido</p>
-        <h2 class="reveal-words">Um processo por vez. Com sua equipe no controle.</h2>
-        <p class="reveal d1">Seis passos, do mapeamento à expansão.</p>
+        <h2 class="reveal-words">As seis etapas da implantação</h2>
+        <p class="reveal d1">Veja o que acontece em cada etapa e quando sua equipe participa.</p>
       </div>
 
       <div class="steps-accordion stagger">
         <details class="process-detail" open>
           <summary>
             <span class="process-detail-number">01</span>
-            <span class="process-detail-title"><span>Diagnóstico operacional</span><strong>Mapeamos onde o tempo vaza</strong></span>
+            <span class="process-detail-title"><span>Diagnóstico operacional</span><strong>Mapeamos o trabalho manual</strong></span>
             <span class="process-detail-toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-detail-copy">
@@ -222,7 +216,7 @@
         <details class="process-detail">
           <summary>
             <span class="process-detail-number">02</span>
-            <span class="process-detail-title"><span>Prioridade</span><strong>Atacamos o processo que mais dói</strong></span>
+            <span class="process-detail-title"><span>Prioridade</span><strong>Escolhemos a primeira tarefa</strong></span>
             <span class="process-detail-toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-detail-copy">
@@ -244,7 +238,7 @@
         <details class="process-detail">
           <summary>
             <span class="process-detail-number">04</span>
-            <span class="process-detail-title"><span>Humano no loop</span><strong>Sua equipe aprova, a IA executa</strong></span>
+            <span class="process-detail-title"><span>Revisão humana</span><strong>Sua equipe aprova, a IA executa</strong></span>
             <span class="process-detail-toggle" aria-hidden="true"></span>
           </summary>
           <div class="process-detail-copy">

@@ -124,9 +124,10 @@
 </script>
 <link rel="stylesheet" href="assets/brand-linho.css" />
 <link rel="stylesheet" href="assets/mobile.css" />
+<link rel="stylesheet" href="assets/shift.css" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body class="page-bg cinema-inner ai-page inner-page">
+<body class="page-segmentos page-bg cinema-inner ai-page inner-page">
 <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -170,30 +171,30 @@
   <section class="ai-hero" aria-labelledby="segmentos-hero-title">
     <div class="ai-shell ai-hero-grid">
       <div class="ai-hero-copy enter-stagger">
-        <p class="eyebrow">Exemplos por setor</p>
-        <h1 id="segmentos-hero-title">Seu setor muda o exemplo. <em>Não muda a urgência.</em></h1>
-        <p class="ai-hero-lead">Onde há processo, equipe e decisão, a IA tem trabalho.</p>
+        <h1 id="segmentos-hero-title">Aplicações de IA por setor</h1>
+        <p class="ai-hero-lead">Veja como escritórios contábeis conferem guias, advogados revisam documentos e imobiliárias preparam vistorias com IA.</p>
         <div class="ai-hero-actions">
-          <a href="diagnostico.html" class="btn-primary inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-medium">Identificar meu gargalo →</a>
+          <a href="diagnostico.html" class="btn-primary inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-medium">Diagnóstico gratuito <span aria-hidden="true">↗</span></a>
           <a href="#setores" class="btn-ghost inline-flex items-center justify-center rounded-full px-7 py-4 text-base">Ver todos os setores ↓</a>
         </div>
       </div>
 
-      <nav class="ai-hero-art enter d3" aria-label="Escolha seu segmento">
+      <div class="relief" aria-hidden="true"><img src="assets/brand/segmentos.webp" width="1600" height="1600" alt=""></div>
+    </div>
+    <nav class="ai-shell sector-links" aria-label="Escolha seu segmento">
         <div class="segment-picks">
           <a class="segment-pick" href="#contabilidade"><img src="assets/illustrations/contabilidade.svg" width="640" height="400" alt="" /><span><span class="segment-pick-label">Escritórios contábeis</span><span class="segment-pick-hook">E se a guia chegasse pronta para conferir?</span></span><span class="segment-pick-arrow" aria-hidden="true">↓</span></a>
           <a class="segment-pick" href="#advocacia"><img src="assets/illustrations/advocacia.svg" width="640" height="400" alt="" /><span><span class="segment-pick-label">Escritórios de advocacia</span><span class="segment-pick-hook">E se o primeiro rascunho já estivesse na mesa?</span></span><span class="segment-pick-arrow" aria-hidden="true">↓</span></a>
           <a class="segment-pick" href="#imobiliarias"><img src="assets/illustrations/imobiliaria.svg" width="640" height="400" alt="" /><span><span class="segment-pick-label">Imobiliárias</span><span class="segment-pick-hook">E se fotos e áudio virassem uma vistoria?</span></span><span class="segment-pick-arrow" aria-hidden="true">↓</span></a>
         </div>
       </nav>
-    </div>
   </section>
 
   <section class="ai-section" id="setores" aria-labelledby="setores-title">
     <div class="ai-shell">
       <div class="ai-section-heading">
         <p class="eyebrow mb-5 reveal">Qualquer empresa, qualquer setor</p>
-        <h2 id="setores-title" class="reveal-words">A IA não escolhe setor. Escolhe onde o tempo está vazando.</h2>
+        <h2 id="setores-title" class="reveal-words">O que automatizar em cada setor</h2>
       </div>
       <ul class="sector-grid stagger">
         <li class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16l-1.5 11h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><h3>Comércio e varejo</h3><p>Pedidos, estoque e atendimento sem planilha paralela.</p></li>
@@ -366,7 +367,7 @@
   <section class="ai-section" aria-labelledby="segmentos-cta-title">
     <div class="ai-shell">
       <div class="ai-cta reveal">
-        <h2 id="segmentos-cta-title">Seu processo não precisa caber numa lista pronta.</h2>
+        <h2 id="segmentos-cta-title">Quer avaliar um processo da sua empresa?</h2>
         <p>Escolha uma tarefa do seu setor e veja por onde começar a reduzir o trabalho manual.</p>
         <div class="ai-cta-actions">
           <a href="diagnostico.html" class="btn-primary inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-medium">Fazer o diagnóstico gratuito →</a>
