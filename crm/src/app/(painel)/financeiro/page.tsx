@@ -58,7 +58,7 @@ export default async function Financeiro({ searchParams }: PageProps<"/financeir
         <Cartao rotulo="A receber" valor={resumo.aReceber} />
       </div>
 
-      <Secao titulo="Novo lançamento">
+      <Secao titulo="Novo lançamento" acao={<Link href="/financeiro/extrato" className={estilos.secundario}>Importar extrato</Link>}>
         <FormularioLancamento hoje={hoje()} />
       </Secao>
 
@@ -96,6 +96,7 @@ export default async function Financeiro({ searchParams }: PageProps<"/financeir
                     {l.recorrente && " · recorrente"}
                     {l.situacao === "previsto" && " · previsto"}
                     {l.origem === "whatsapp" && " · pelo WhatsApp"}
+                    {l.origem === "extrato" && " · do extrato"}
                   </span>
                 </span>
                 <span className="flex items-center gap-1">

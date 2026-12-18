@@ -409,3 +409,14 @@ export async function excluirLancamento(id: string): Promise<Resultado> {
   catch (erro) { return { erro: mensagemDe(erro) }; }
   revalidatePath("/financeiro");
 }
+
+export async function importarExtratoBancario(itens: financeiro.ItemDoExtrato[]): Promise<Resultado> {
+  await exigirSessao();
+  let total;
+  try { total = await emTransacao((tx) => financeiro.importarExtrato(tx, itens, "bruno")); }
+  catch (erro) { return { erro: mensagemDe(erro) }; }
+  revalidatePath("/financeiro", "layout");
+  const partes = [`${total.novos} lançado(s)`, `${total.casados} conferido(s) com o que já existia`];
+  if (total.repetidos) partes.push(`${total.repetidos} já importado(s) antes`);
+  return { ok: `${partes.join(", ")}.` };
+}

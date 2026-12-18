@@ -9,7 +9,7 @@ import { ErroDeDominio } from "./dominio";
 
 const FUSO = "America/Sao_Paulo";
 
-export type Origem = "whatsapp" | "painel" | "agente";
+export type Origem = "whatsapp" | "painel" | "agente" | "extrato";
 
 export interface Lancamento {
   id: string;
@@ -177,6 +177,67 @@ export async function marcarRealizado(tx: Consulta, id: string): Promise<Lancame
   );
   if (!rows[0]) throw new ErroDeDominio("Lançamento previsto não encontrado.");
   return paraLancamento(rows[0]);
+}
+
+// ---------------------------------------------------------------------------
+// Extrato bancário
+
+/** O que a tela precisa para comparar o extrato no navegador. */
+export async function baseParaConciliar(tx: Consulta): Promise<{ lancamentos: Lancamento[]; clientes: string[]; chaves: string[] }> {
+  const abertos = await tx.query<Linha>(
+    `select ${COLUNAS} from crm.lancamento where excluido_em is null and banco_chave is null order by data desc, criado_em desc`,
+  );
+  const clientes = await tx.query<{ nome: string }>(
+    `select nome from crm.cliente union select cliente from crm.lancamento where cliente is not null and tipo = 'entrada' and excluido_em is null order by 1`,
+  );
+  const chaves = await tx.query<{ banco_chave: string }>(
+    `select banco_chave from crm.lancamento where banco_chave is not null and excluido_em is null`,
+  );
+  return { lancamentos: abertos.rows.map(paraLancamento), clientes: clientes.rows.map((c) => c.nome), chaves: chaves.rows.map((c) => c.banco_chave) };
+}
+
+const linhaDoExtrato = {
+  chave: z.string().regex(/^[0-9a-f]{64}$/),
+  tipo: z.enum(["entrada", "saida"]),
+  valorCentavos: z.number().int().positive().max(100_000_000_000),
+  data: dataIso,
+};
+export const esquemaExtrato = z.array(z.discriminatedUnion("acao", [
+  z.object({ ...linhaDoExtrato, acao: z.literal("casar"), lancamentoId: z.uuid() }),
+  z.object({
+    ...linhaDoExtrato, acao: z.literal("novo"),
+    descricao: z.string().trim().min(1, "Diga do que é cada lançamento marcado.").max(200),
+    cliente: z.string().trim().max(120).optional(),
+    categoria: z.string().trim().max(60).optional(),
+    recorrente: z.boolean().default(false),
+  }),
+])).min(1, "Marque ao menos uma linha.").max(500, "Até 500 linhas por vez.");
+export type ItemDoExtrato = z.input<typeof esquemaExtrato>[number];
+
+/**
+ * Grava as linhas marcadas, tudo ou nada. `casar` liga a linha a um lançamento
+ * que já existe (o previsto vira realizado na data do banco), sem somar de novo.
+ */
+export async function importarExtrato(tx: Consulta, itens: ItemDoExtrato[], ator: string): Promise<{ novos: number; casados: number; repetidos: number }> {
+  const total = { novos: 0, casados: 0, repetidos: 0 };
+  for (const i of esquemaExtrato.parse(itens)) {
+    const { rows: ja } = await tx.query(`select 1 from crm.lancamento where banco_chave = $1 and excluido_em is null`, [i.chave]);
+    if (ja.length) { total.repetidos++; continue; }
+    if (i.acao === "novo") {
+      const novo = await registrarLancamento(tx, i, "extrato", ator);
+      await tx.query(`update crm.lancamento set banco_chave = $2 where id = $1`, [novo.id, i.chave]);
+      total.novos++;
+      continue;
+    }
+    const { rows } = await tx.query(
+      `update crm.lancamento set banco_chave = $2, situacao = 'realizado', data = $3::date
+        where id = $1 and tipo = $4 and valor_centavos = $5 and banco_chave is null and excluido_em is null returning id`,
+      [i.lancamentoId, i.chave, i.data, i.tipo, i.valorCentavos],
+    );
+    if (!rows.length) throw new ErroDeDominio("Um lançamento mudou enquanto você conferia. Nada foi gravado; abra o extrato de novo.");
+    total.casados++;
+  }
+  return total;
 }
 
 // ---------------------------------------------------------------------------
