@@ -21,9 +21,9 @@ function deslocar(mes: string, meses: number): string {
 
 function Cartao({ rotulo, valor, destaque }: { rotulo: string; valor: number; destaque?: boolean }) {
   return (
-    <div className="rounded-lg border border-linha p-4">
-      <p className="text-xs text-apagado">{rotulo}</p>
-      <p className={`mt-1 font-mono text-xl ${destaque ? (valor < 0 ? "text-perigo" : "text-destaque") : "text-texto"}`}>{reais(valor)}</p>
+    <div className="rounded-lg border border-linha bg-superficie p-4">
+      <p className="text-sm text-suave">{rotulo}</p>
+      <p className={`mt-1 font-mono text-xl font-medium ${destaque ? (valor < 0 ? "text-perigo" : "text-sucesso") : "text-texto"}`}>{reais(valor)}</p>
     </div>
   );
 }
@@ -58,37 +58,29 @@ export default async function Financeiro({ searchParams }: PageProps<"/financeir
         <Cartao rotulo="A receber" valor={resumo.aReceber} />
       </div>
 
-      <Secao titulo="Novo lançamento" acao={<Link href="/financeiro/extrato" className={estilos.secundario}>Importar extrato</Link>}>
-        <FormularioLancamento hoje={hoje()} />
-      </Secao>
+      <div className="flex flex-wrap items-start gap-3">
+        {/* O formulário fica recolhido para os lançamentos aparecerem sem rolar. */}
+        <details className="group open:w-full">
+          <summary className={`${estilos.primario} cursor-pointer list-none`}>Novo lançamento</summary>
+          <div className="mt-3">
+            <FormularioLancamento hoje={hoje()} />
+          </div>
+        </details>
+        <Link href="/financeiro/extrato" className={estilos.secundario}>Importar extrato</Link>
+      </div>
 
-      {resumo.porCliente.length > 0 && (
-        <Secao titulo="Por cliente" contagem={resumo.porCliente.length}>
-          <ul className="divide-y divide-linha rounded-lg border border-linha">
-            {resumo.porCliente.map((c) => (
-              <li key={c.cliente} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
-                <span>{c.cliente}</span>
-                <span className="font-mono text-suave">
-                  {reais(c.recebido)}
-                  {c.aReceber > 0 && <span className="ml-3 text-destaque">+ {reais(c.aReceber)} a receber</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Secao>
-      )}
-
+      <div className={resumo.porCliente.length > 0 ? "grid gap-8 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : ""}>
       <Secao titulo="Lançamentos" contagem={lancamentos.length}>
         {lancamentos.length === 0 ? (
           <Vazio>Nada lançado em {mesPorExtenso(mes)}.</Vazio>
         ) : (
-          <ul className="divide-y divide-linha rounded-lg border border-linha">
+          <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
             {lancamentos.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm">
-                <span className={`w-32 shrink-0 font-mono ${l.tipo === "entrada" ? "text-destaque" : "text-perigo"}`}>
+                <span className={`w-32 shrink-0 font-mono ${l.tipo === "entrada" ? "text-sucesso" : "text-perigo"}`}>
                   {l.tipo === "entrada" ? "+" : "−"}{reais(l.valorCentavos)}
                 </span>
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 flex-1 basis-48 break-words">
                   {l.descricao}
                   {l.cliente && <span className="text-suave"> · {l.cliente}</span>}
                   <span className="block text-xs text-apagado">
@@ -114,6 +106,23 @@ export default async function Financeiro({ searchParams }: PageProps<"/financeir
           </ul>
         )}
       </Secao>
+
+      {resumo.porCliente.length > 0 && (
+        <Secao titulo="Por cliente" contagem={resumo.porCliente.length}>
+          <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
+            {resumo.porCliente.map((c) => (
+              <li key={c.cliente} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
+                <span>{c.cliente}</span>
+                <span className="font-mono text-suave">
+                  {reais(c.recebido)}
+                  {c.aReceber > 0 && <span className="ml-3 text-destaque">+ {reais(c.aReceber)} a receber</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Secao>
+      )}
+      </div>
     </div>
   );
 }

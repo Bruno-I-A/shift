@@ -10,7 +10,7 @@ export function FormularioLancamento({ hoje }: { hoje: string }) {
   const v = estado?.erro ? estado.valores ?? {} : {};
 
   return (
-    <form action={lancar} className="grid gap-3 rounded-lg border border-linha p-4 sm:grid-cols-6">
+    <form action={lancar} className="grid gap-3 rounded-lg border border-linha bg-superficie p-4 sm:grid-cols-6">
       <label className="space-y-1 sm:col-span-1">
         <span className="block text-xs text-suave">Tipo</span>
         <select name="tipo" defaultValue={v.tipo ?? "entrada"} className={estilos.campo}>

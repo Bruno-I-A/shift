@@ -49,10 +49,10 @@ export default async function Quadro({ searchParams }: PageProps<"/projetos">) {
       </header>
 
       {verArquivados ? (
-        <ul className="divide-y divide-linha rounded-lg border border-linha">
+        <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
           {projetos.map((p) => (
             <li key={p.id}>
-              <Link href={`/projetos/${p.slug}`} className="block px-4 py-3 text-sm hover:bg-superficie">
+              <Link href={`/projetos/${p.slug}`} className="block px-4 py-3 text-sm hover:bg-superficie-2">
                 {p.nome} <span className="text-apagado">· arquivado {haQuanto(p.arquivadoEm!)}</span>
               </Link>
             </li>
@@ -61,12 +61,12 @@ export default async function Quadro({ searchParams }: PageProps<"/projetos">) {
       ) : (
         // O quadro rola na horizontal dentro da própria caixa; a página não.
         <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">
-          <ol className="grid min-w-[1180px] grid-cols-6 gap-3">
+          <ol className="grid min-w-[1040px] grid-cols-6 gap-3">
             {ETAPAS.map((etapa) => {
               const daEtapa = projetos.filter((p) => p.etapa === etapa.id);
               return (
-                <li key={etapa.id} className="flex min-h-64 flex-col rounded-lg bg-superficie/60 p-2">
-                  <h2 className="flex items-baseline justify-between px-2 pt-1 pb-3 text-xs font-medium tracking-wide text-suave uppercase">
+                <li key={etapa.id} className="flex min-h-64 flex-col rounded-lg bg-superficie-2/70 p-2">
+                  <h2 className="flex items-baseline justify-between gap-2 px-2 pt-1 pb-3 text-sm font-semibold text-texto">
                     {etapa.nome}
                     <span className="font-mono text-apagado">{daEtapa.length}</span>
                   </h2>

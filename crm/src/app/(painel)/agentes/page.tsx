@@ -36,7 +36,7 @@ export default async function Agentes() {
         {agentes.length === 0 ? (
           <Vazio>Nenhuma chave ainda. Gere uma para o Claude Code e outra para o Codex.</Vazio>
         ) : (
-          <ul className="divide-y divide-linha rounded-lg border border-linha">
+          <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
             {agentes.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
                 <div className="min-w-40">

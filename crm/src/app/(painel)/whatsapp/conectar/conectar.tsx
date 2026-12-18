@@ -170,7 +170,7 @@ export function ConectarNumeros({ configuracao, erroConfiguracao, iniciais }: {
 
   return (
     <div className="space-y-8">
-      <section className="space-y-3 rounded-lg border border-linha p-4">
+      <section className="space-y-3 rounded-lg border border-linha bg-superficie p-4">
         <h2 className="font-medium">Conectar um número do app WhatsApp Business</h2>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-suave">
           <li>No celular, o número precisa estar no app WhatsApp Business atualizado (2.24.17 ou mais novo).</li>
@@ -200,7 +200,7 @@ export function ConectarNumeros({ configuracao, erroConfiguracao, iniciais }: {
         {iniciais.map((c) => {
           const vencida = c.prazoSincronizarVencido;
           return (
-            <article key={c.id} className="space-y-3 rounded-lg border border-linha p-4">
+            <article key={c.id} className="space-y-3 rounded-lg border border-linha bg-superficie p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-medium">
                   {c.nomeVerificado ?? "Sem nome"} <span className="text-sm text-suave">{c.numeroExibicao ?? ""}</span>

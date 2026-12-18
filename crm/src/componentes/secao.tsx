@@ -12,9 +12,9 @@ export function Secao({
   return (
     <section>
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <h2 className="text-sm font-medium text-suave">
+        <h2 className="text-base font-semibold text-texto">
           {titulo}
-          {contagem !== undefined && <span className="ml-2 font-mono text-xs text-apagado">{contagem}</span>}
+          {contagem !== undefined && <span className="ml-2 font-mono text-sm font-normal text-apagado">{contagem}</span>}
         </h2>
         {acao}
       </div>

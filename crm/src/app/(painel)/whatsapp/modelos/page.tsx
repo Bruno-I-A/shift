@@ -53,7 +53,7 @@ export default async function ModelosWhatsApp() {
         ) : modelos.length === 0 ? (
           <Vazio>Nenhum modelo ainda. Crie o primeiro abaixo.</Vazio>
         ) : (
-          <ul className="divide-y divide-linha rounded-lg border border-linha">
+          <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
             {modelos.map((m) => (
               <li key={m.id} className="space-y-1.5 px-4 py-3">
                 <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
