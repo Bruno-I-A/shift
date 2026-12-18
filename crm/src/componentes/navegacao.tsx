@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 const ITENS = [
   { href: "/", rotulo: "Hoje" },
@@ -33,17 +34,24 @@ export function Navegacao({
   publicacoes: number;
 }) {
   const caminho = usePathname();
+  const barra = useRef<HTMLElement>(null);
+  // No celular o menu rola para o lado: traz a tela atual para dentro da vista.
+  useEffect(() => {
+    const menu = barra.current;
+    const atual = menu?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (menu && atual) menu.scrollLeft = atual.offsetLeft - (menu.clientWidth - atual.offsetWidth) / 2;
+  }, [caminho]);
   const ativo = (href: string) => (href === "/" ? caminho === "/" : caminho.startsWith(href));
 
   return (
-    <nav aria-label="Principal" className="flex min-w-0 items-center gap-0.5 overflow-x-auto sm:gap-1">
+    <nav ref={barra} aria-label="Principal" className="relative flex [scrollbar-width:none] min-w-0 items-center gap-0.5 overflow-x-auto lg:flex-col lg:items-stretch lg:gap-1 lg:overflow-visible">
       {ITENS.map((item) => (
         <Link
           key={item.href}
           href={item.href}
           aria-current={ativo(item.href) ? "page" : undefined}
-          className={`relative shrink-0 rounded-md px-1.5 py-1.5 text-xs transition-colors sm:px-3 sm:text-sm ${
-            ativo(item.href) ? "bg-superficie-2 text-texto" : "text-suave hover:text-texto"
+          className={`relative flex shrink-0 items-center justify-between rounded-md px-2.5 py-2 text-sm transition-colors lg:px-3 ${
+            ativo(item.href) ? "bg-superficie-2 font-medium text-texto" : "text-suave hover:bg-superficie-2 hover:text-texto"
           }`}
         >
           {item.rotulo}

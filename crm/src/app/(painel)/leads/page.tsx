@@ -94,7 +94,7 @@ export default async function Leads({ searchParams }: PageProps<"/leads">) {
             : "Nenhum lead ainda. O diagnóstico do site e as conversas iniciadas no WhatsApp aparecem aqui."}
         </Vazio>
       ) : (
-        <ul className="divide-y divide-linha rounded-lg border border-linha">
+        <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
           {leads.map((lead) => (
             <li key={lead.id} className="space-y-3 px-4 py-4">
               <div className="flex flex-wrap items-start justify-between gap-4">

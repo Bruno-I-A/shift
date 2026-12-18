@@ -20,7 +20,7 @@ function ItemDoExtrato({ linha, mudar }: { linha: Linha; mudar: (campos: Partial
     <li className="px-4 py-3 text-sm">
       <label className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1">
         <input type="checkbox" checked={linha.marcada} onChange={(e) => mudar({ marcada: e.target.checked })} />
-        <span className={`w-32 shrink-0 font-mono ${linha.tipo === "entrada" ? "text-destaque" : "text-perigo"}`}>
+        <span className={`w-32 shrink-0 font-mono ${linha.tipo === "entrada" ? "text-sucesso" : "text-perigo"}`}>
           {linha.tipo === "entrada" ? "+" : "−"}{dinheiro.format(linha.valorCentavos / 100)}
         </span>
         <span className="min-w-0 flex-1 basis-48 break-words">
@@ -93,16 +93,17 @@ export function ImportadorDeExtrato({ base }: { base: Base }) {
   }
 
   const lista = (itens: Linha[]) => (
-    <ul className="divide-y divide-linha rounded-lg border border-linha">
+    <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
       {itens.map((l) => <ItemDoExtrato key={l.chave} linha={l} mudar={(c) => mudar(l.chave, c)} />)}
     </ul>
   );
 
   return (
     <div className="space-y-8">
+      {/* Sem `accept`: celular e alguns Windows não reconhecem .ofx e esconderiam o arquivo. O conteúdo é conferido ao abrir. */}
       <label className="block max-w-md space-y-1">
-        <span className="block text-sm text-suave">Arquivo OFX do banco</span>
-        <input type="file" accept=".ofx" disabled={pendente} className={estilos.campo}
+        <span className="block text-sm text-suave">Arquivo OFX do banco (final .ofx)</span>
+        <input type="file" disabled={pendente} className={estilos.campo}
           onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => void abrir(e.target.files?.[0])} />
       </label>
       {aviso.erro && <p role="alert" className="text-sm text-perigo">{aviso.erro}</p>}

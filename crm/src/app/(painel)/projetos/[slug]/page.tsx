@@ -113,7 +113,7 @@ export default async function PaginaProjeto({ params }: PageProps<"/projetos/[sl
                           : "border-dashed border-linha text-apagado hover:border-linha-forte hover:text-suave"
                     }`}
                   >
-                    <span className="font-mono text-[11px] text-apagado">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-apagado">{String(i + 1).padStart(2, "0")}</span>
                     <span className={atual ? "font-medium" : ""}>{etapa.nome}</span>
                     {atual && <span className="text-xs text-destaque">desde {haQuanto(projeto.etapaDesde)}</span>}
                   </BotaoAcao>
@@ -184,7 +184,7 @@ export default async function PaginaProjeto({ params }: PageProps<"/projetos/[sl
 
         <aside className="space-y-10">
           <Secao titulo="Dados">
-            <dl className="divide-y divide-linha rounded-lg border border-linha px-4">
+            <dl className="divide-y divide-linha rounded-lg border border-linha bg-superficie px-4">
               <Dado rotulo="Repositório">
                 {projeto.repositorio && (
                   <LinkExterno href={`https://${projeto.repositorio}`}>
