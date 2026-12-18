@@ -254,9 +254,10 @@
 </style>
 <link rel="stylesheet" href="assets/brand-linho.css" />
 <link rel="stylesheet" href="assets/mobile.css" />
+<link rel="stylesheet" href="assets/shift.css" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body class="page-bg cinema-inner">
+<body class="page-sites page-bg cinema-inner">
 <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -298,16 +299,17 @@
 
 <main id="main-content">
   <!-- ===== hero da página ===== -->
-  <section class="relative pt-36 sm:pt-44 pb-10 md:pb-16 px-6 md:px-12 lg:px-20 overflow-hidden">
-    <div class="grid-overlay" aria-hidden="true"></div>
-    <div class="relative max-w-7xl mx-auto">
-      <div class="enter-stagger max-w-3xl">
-        <div class="num-tag mb-4">Grupo Shift · Sites</div>
-        <h1 class="display text-4xl md:text-6xl lg:text-7xl text-paper">
-          Sites que preparam a <span class="text-accent">primeira conversa.</span>
-        </h1>
-        <p class="mt-6 text-lg text-white/60 max-w-2xl">Quem recebe uma indicação quer conferir seu trabalho. Criamos sites que mostram o que você faz, respondem às primeiras dúvidas e dão ao cliente um caminho direto para falar com você.</p>
+  <section class="ai-hero">
+    <div class="ai-shell ai-hero-grid">
+      <div class="ai-hero-copy">
+        <h1>Sites para empresas e profissionais</h1>
+        <p class="ai-hero-lead">Apresentamos seus serviços, respondemos às primeiras dúvidas e abrimos um caminho direto para o cliente falar com você.</p>
+        <div class="ai-hero-actions">
+          <a href="contato.html" class="btn-primary">Falar com a Shift <span aria-hidden="true">↗</span></a>
+          <a href="#portfolio" class="btn-ghost">Ver sites publicados ↓</a>
+        </div>
       </div>
+      <div class="relief" aria-hidden="true"><img src="assets/brand/sites.webp" width="1600" height="1600" alt=""></div>
     </div>
   </section>
 
@@ -321,7 +323,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eae5dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16" /><path d="M6 20V9" /><path d="M12 20V4" /><path d="M18 20v-7" /></svg>
           </div>
           <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full border border-gold/30 text-gold">planejamento</span>
-          <h2 class="reveal-words text-2xl md:text-3xl font-semibold text-paper mt-4">Planejado com você, não em cima de você.</h2>
+          <h2 class="reveal-words text-2xl md:text-3xl font-semibold text-paper mt-4">O planejamento começa com uma conversa</h2>
           <p class="reveal d1 mt-3 text-white/55 text-sm md:text-base">Nada de template com o seu logo. A estrutura sai de uma conversa sobre o negócio, antes de qualquer tela.</p>
         </div>
         <div class="relative">
@@ -356,7 +358,7 @@
     <div class="max-w-7xl mx-auto">
       <div class="max-w-3xl mb-8">
         <p class="eyebrow mb-4 reveal">conversão</p>
-        <h2 class="reveal-words display text-3xl md:text-5xl text-paper">Cada tela existe pra levar à próxima<span class="text-accent">.</span></h2>
+        <h2 class="reveal-words display text-3xl md:text-5xl text-paper">O caminho até o primeiro contato</h2>
         <p class="reveal d1 mt-4 text-white/60">Site bonito que não pede nada é portfólio. O que vende é a página que conduz: chega, entende, confia, clica.</p>
       </div>
 
@@ -458,7 +460,7 @@
     <div class="max-w-7xl mx-auto">
       <div id="prova" class="max-w-3xl mb-8">
         <p class="eyebrow mb-4 reveal">a prova</p>
-        <h2 class="reveal-words display text-3xl md:text-5xl text-paper">Bem feito é uma coisa que dá pra <span class="text-accent">conferir</span>.</h2>
+        <h2 class="reveal-words display text-3xl md:text-5xl text-paper">Como conferimos a qualidade do site</h2>
         <p class="reveal d1 mt-4 text-white/60">Um site bem construído se explica sozinho para o Google e para a IA, em arquivos abertos. Confira neste site.</p>
       </div>
 
@@ -570,7 +572,7 @@
     <div class="max-w-7xl mx-auto">
       <div id="cases" class="max-w-3xl mb-8">
         <p class="eyebrow mb-4 reveal">no ar</p>
-        <h2 class="reveal-words display text-3xl md:text-5xl text-paper">Os sites que já estão <span class="text-accent">no ar</span>.</h2>
+        <h2 id="portfolio" class="reveal-words display text-3xl md:text-5xl text-paper">Sites publicados</h2>
         <p class="reveal d1 mt-4 text-white/60">Poucos e recentes: só o que dá pra abrir agora.</p>
       </div>
 

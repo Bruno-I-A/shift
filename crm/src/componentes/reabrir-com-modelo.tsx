@@ -45,7 +45,7 @@ export function ReabrirComModelo({
 
   if (erroModelos || modelos.length === 0) {
     return (
-      <div className="shrink-0 border-t border-linha bg-superficie px-3 py-2 text-[11px] text-apagado">
+      <div className="shrink-0 border-t border-linha bg-superficie px-3 py-2 text-xs text-apagado">
         <p>Janela de 24 horas encerrada. Para falar com o contato, envie um modelo aprovado pela Meta.</p>
         <p className="mt-1">
           {erroModelos ?? "Nenhum modelo aprovado ainda."}{" "}
@@ -66,7 +66,7 @@ export function ReabrirComModelo({
       }}
       className="shrink-0 space-y-2 border-t border-linha bg-superficie px-3 py-2"
     >
-      <p className="text-[11px] text-apagado">
+      <p className="text-xs text-apagado">
         Janela de 24 horas encerrada. Reabra com um modelo; quando o cliente responder, a conversa volta ao normal.
       </p>
       <input type="hidden" name="leadId" value={leadId} />
@@ -94,7 +94,7 @@ export function ReabrirComModelo({
       </div>
       {parametros.map((valor, i) => (
         <div key={i} className="flex items-center gap-2">
-          <label htmlFor={`parametro-${i}`} className="w-10 shrink-0 font-mono text-[11px] text-apagado">
+          <label htmlFor={`parametro-${i}`} className="w-10 shrink-0 font-mono text-xs text-apagado">
             {`{{${i + 1}}}`}
           </label>
           <input
@@ -115,12 +115,12 @@ export function ReabrirComModelo({
       ))}
       {modelo && (
         <>
-          <p className="rounded-md bg-superficie-2 px-2.5 py-1.5 text-[12px] whitespace-pre-wrap">{previa}</p>
-          <p className="text-[11px] text-apagado">{CUSTO_CATEGORIA[modelo.categoria] ?? ""} Enviar assume a conversa.</p>
+          <p className="rounded-md bg-superficie-2 px-2.5 py-1.5 text-xs whitespace-pre-wrap">{previa}</p>
+          <p className="text-xs text-apagado">{CUSTO_CATEGORIA[modelo.categoria] ?? ""} Enviar assume a conversa.</p>
         </>
       )}
       <div className="flex items-center justify-between gap-2">
-        <Link href="/whatsapp/modelos" className="text-[11px] text-suave hover:text-texto">
+        <Link href="/whatsapp/modelos" className="text-xs text-suave hover:text-texto">
           Modelos
         </Link>
         <button

@@ -151,10 +151,10 @@ export function CaixaWhatsApp({ iniciais, agenteAtivo, modelos = [], erroModelos
     });
   }
 
-  return <div data-caixa-whatsapp className="flex h-[calc(100dvh-81px)] min-h-0 flex-col">
+  return <div data-caixa-whatsapp className="flex h-[calc(100dvh-81px)] lg:h-[calc(100dvh-1.5rem)] min-h-0 flex-col">
     <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
       <h1 className="text-lg font-semibold tracking-tight">WhatsApp</h1>
-      <span className="flex items-center gap-3"><Link href="/whatsapp/conectar" className="text-[11px] text-suave hover:text-texto">Conectar números</Link><Link href="/whatsapp/modelos" className="text-[11px] text-suave hover:text-texto">Modelos</Link><Link href="/whatsapp/gastos" className="text-[11px] text-suave hover:text-texto">Gastos</Link><span className="text-[11px] text-apagado" role="status">{conexao}</span></span>
+      <span className="flex items-center gap-3"><Link href="/whatsapp/conectar" className="text-xs text-suave hover:text-texto">Conectar números</Link><Link href="/whatsapp/modelos" className="text-xs text-suave hover:text-texto">Modelos</Link><Link href="/whatsapp/gastos" className="text-xs text-suave hover:text-texto">Gastos</Link><span className="text-xs text-apagado" role="status">{conexao}</span></span>
     </div>
     {!agenteAtivo && <p className="mb-2 shrink-0 text-xs text-destaque">Agente desligado · atendimento manual disponível</p>}
     {exclusao && <p role={exclusao.erro ? 'alert' : 'status'} className={`mb-2 shrink-0 text-xs ${exclusao.erro ? 'text-perigo' : 'text-sucesso'}`}>{exclusao.texto}</p>}
@@ -169,25 +169,25 @@ export function CaixaWhatsApp({ iniciais, agenteAtivo, modelos = [], erroModelos
           {filtradas.map(c => <button key={c.leadId} onClick={() => abrir(c.leadId)} aria-current={selecionada === c.leadId ? 'true' : undefined}
             className={`flex w-full gap-2 border-b border-linha px-3 py-2.5 text-left transition-colors hover:bg-superficie-2 ${selecionada === c.leadId ? 'bg-superficie-2' : ''}`}>
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-fundo text-sm text-destaque">{c.nome.slice(0, 1).toUpperCase()}</span>
-            <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><strong className="truncate text-sm font-medium">{c.nome}</strong><span className="shrink-0 text-[11px] text-apagado">{c.ultimaEm ? hora(c.ultimaEm) : ''}</span></span>
+            <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><strong className="truncate text-sm font-medium">{c.nome}</strong><span className="shrink-0 text-xs text-apagado">{c.ultimaEm ? hora(c.ultimaEm) : ''}</span></span>
               <span className="mt-0.5 block truncate text-xs text-suave">{c.empresa ?? `+${c.whatsapp}`}</span>
               <span className="mt-1 block truncate text-xs text-apagado">{c.ultimaMensagem ?? 'Histórico começa com as próximas mensagens'}</span>
-              <span className={`mt-1 block text-[10px] ${c.modo === 'humano' ? 'text-destaque' : 'text-sucesso'}`}>{c.modo === 'humano' ? '● Humano' : '● Agente'}</span>
+              <span className={`mt-1 block text-xs ${c.modo === 'humano' ? 'text-destaque' : 'text-sucesso'}`}>{c.modo === 'humano' ? '● Humano' : '● Agente'}</span>
             </span>
           </button>)}
           {filtradas.length === 0 && <p className="p-6 text-sm text-apagado">{conversas.length ? 'Nenhuma conversa encontrada.' : 'As conversas aparecem aqui depois que o contato autoriza o atendimento.'}</p>}
         </div>
       </aside>
-      <section aria-label="Conversa" className={`${selecionada ? 'flex' : 'hidden lg:flex'} min-h-0 min-w-0 flex-col bg-fundo/40`}>
+      <section aria-label="Conversa" className={`${selecionada ? 'flex' : 'hidden lg:flex'} min-h-0 min-w-0 flex-col bg-fundo/60`}>
         {contato ? <>
           <header className="flex shrink-0 items-center justify-between gap-2 border-b border-linha px-3 py-2">
             <div className="flex min-w-0 items-center gap-2"><button onClick={() => abrir(null)} className={`${botao} lg:hidden`} aria-label="Voltar às conversas">←</button>
-              <div className="min-w-0"><h2 className="truncate text-sm font-semibold">{contato.nome}</h2><p className="truncate text-[11px] text-suave">{contato.empresa ? `${contato.empresa} · ` : ''}+{contato.whatsapp}</p></div></div>
+              <div className="min-w-0"><h2 className="truncate text-sm font-semibold">{contato.nome}</h2><p className="truncate text-xs text-suave">{contato.empresa ? `${contato.empresa} · ` : ''}+{contato.whatsapp}</p></div></div>
             <div className="flex shrink-0 items-center gap-2"><Link href="/leads" className="hidden text-xs text-suave hover:text-texto sm:inline">Ver leads</Link>
               <button disabled={pendente} onClick={excluir} className={`${botao} text-perigo`}>Excluir</button>
               <button disabled={pendente} onClick={alternarModo} className={botao}>{contato.modo === 'agente' ? 'Assumir' : 'Devolver à IA'}</button></div>
           </header>
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-linha px-3 py-1.5 text-[11px] text-suave">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-linha px-3 py-1.5 text-xs text-suave">
             <span>{contato.modo === 'humano' ? 'Humano · IA pausada' : 'IA atendendo · enviar assume a conversa'}</span>
             {contato.resumo && <button onClick={() => setMostrarContexto(!mostrarContexto)} aria-expanded={mostrarContexto} aria-controls="contexto-whatsapp" className="text-apagado hover:text-texto">Contexto do cliente</button>}
           </div>
@@ -196,12 +196,12 @@ export function CaixaWhatsApp({ iniciais, agenteAtivo, modelos = [], erroModelos
             {temAnteriores && <div className="text-center"><button disabled={carregando} onClick={anteriores} className={botao}>Carregar anteriores</button></div>}
             {mensagens.length === 0 && <p className="py-12 text-center text-sm text-apagado">{carregando ? 'Carregando conversa…' : 'As novas mensagens recebidas serão registradas aqui. O histórico anterior recebido não está disponível.'}</p>}
             {mensagens.map((m, i) => <div key={m.id}>
-              {(i === 0 || data(m.criadoEm) !== data(mensagens[i - 1].criadoEm)) && <p className="my-2 text-center text-[10px] text-apagado">{data(m.criadoEm)}</p>}
+              {(i === 0 || data(m.criadoEm) !== data(mensagens[i - 1].criadoEm)) && <p className="my-2 text-center text-xs text-apagado">{data(m.criadoEm)}</p>}
               <div className={`flex ${m.autor === 'cliente' ? 'justify-start' : 'justify-end'}`}>
-                <div className={`w-fit max-w-[90%] rounded-lg px-3 py-1.5 sm:max-w-[min(75%,36rem)] ${m.autor === 'cliente' ? 'rounded-tl-sm border border-linha bg-superficie' : 'rounded-tr-sm bg-superficie-2'}`}>
-                  <p className="whitespace-pre-wrap break-words text-[13px] leading-5 [overflow-wrap:anywhere]">{m.texto}</p>
-                  {m.tipo !== 'text' && <p className="mt-1 text-[11px] text-apagado">Arquivo ainda não disponível para abrir.</p>}
-                  <p className={`mt-0.5 text-right text-[10px] leading-3 ${m.estado === 'erro' ? 'text-perigo' : 'text-apagado'}`}>{m.autor === 'agente' ? 'IA · ' : m.autor === 'humano' ? 'Você · ' : ''}{hora(m.criadoEm)}{m.autor !== 'cliente' ? ` · ${estados[m.estado] ?? m.estado}` : ''}</p>
+                <div className={`w-fit max-w-[90%] rounded-lg px-3 py-1.5 sm:max-w-[min(75%,36rem)] ${m.autor === 'cliente' ? 'rounded-tl-sm border border-linha bg-superficie' : 'rounded-tr-sm bg-destaque-fundo'}`}>
+                  <p className="whitespace-pre-wrap break-words text-sm leading-5 [overflow-wrap:anywhere]">{m.texto}</p>
+                  {m.tipo !== 'text' && <p className="mt-1 text-xs text-apagado">Arquivo ainda não disponível para abrir.</p>}
+                  <p className={`mt-0.5 text-right text-xs leading-3 ${m.estado === 'erro' ? 'text-perigo' : 'text-apagado'}`}>{m.autor === 'agente' ? 'IA · ' : m.autor === 'humano' ? 'Você · ' : ''}{hora(m.criadoEm)}{m.autor !== 'cliente' ? ` · ${estados[m.estado] ?? m.estado}` : ''}</p>
                 </div>
               </div>
             </div>)}
@@ -212,7 +212,7 @@ export function CaixaWhatsApp({ iniciais, agenteAtivo, modelos = [], erroModelos
             <label htmlFor="resposta-whatsapp" className="sr-only">Sua mensagem</label>
             <div className="flex items-end gap-2"><textarea ref={campoResposta} id="resposta-whatsapp" required maxLength={4000} rows={1} disabled={!podeResponder || pendente} value={rascunhos[contato.leadId] ?? ''}
               onChange={e => { setRascunhos({ ...rascunhos, [contato.leadId]: e.target.value }); delete pedidos.current[contato.leadId]; }}
-              placeholder="Escreva sua resposta…" className="max-h-24 min-h-9 min-w-0 flex-1 resize-none overflow-y-auto rounded-md border border-linha-forte bg-fundo px-2.5 py-2 text-[13px] leading-5 disabled:opacity-50" />
+              placeholder="Escreva sua resposta…" className="max-h-24 min-h-9 min-w-0 flex-1 resize-none overflow-y-auto rounded-md border border-linha-forte bg-fundo px-2.5 py-2 text-sm leading-5 disabled:opacity-50" />
               <button type="submit" disabled={!podeResponder || pendente || !(rascunhos[contato.leadId] ?? '').trim()} className="h-9 rounded-md bg-destaque px-3 text-xs font-semibold text-fundo hover:bg-destaque-forte disabled:opacity-50">{pendente ? 'Aguarde…' : 'Enviar'}</button></div>
             {erro && <p role="alert" className="mt-1.5 text-xs text-perigo">{erro}</p>}
             {aviso && <p role="status" className="mt-1.5 max-h-20 overflow-y-auto text-xs text-sucesso">{aviso}</p>}
@@ -220,6 +220,6 @@ export function CaixaWhatsApp({ iniciais, agenteAtivo, modelos = [], erroModelos
         </> : <div className="m-auto max-w-sm p-8 text-center"><span className="text-4xl text-destaque">↗</span><h2 className="mt-4 text-xl font-medium">Uma conversa de cada vez</h2><p className="mt-3 text-sm leading-relaxed text-suave">Escolha um contato para acompanhar o histórico, responder ou assumir o atendimento.</p></div>}
       </section>
     </div>
-    <p className="mt-1.5 shrink-0 text-[10px] text-apagado">Histórico de até 90 dias · recebidas anteriores ao painel não estão disponíveis.</p>
+    <p className="mt-1.5 shrink-0 text-xs text-apagado">Histórico de até 90 dias · recebidas anteriores ao painel não estão disponíveis.</p>
   </div>;
 }

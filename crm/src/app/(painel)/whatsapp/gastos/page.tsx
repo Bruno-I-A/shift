@@ -84,7 +84,7 @@ function Franquia({ dados }: { dados: GastoDoMes }) {
 function DetalheDoNumero({ gasto, mes, meses }: { gasto: GastoLido; mes: string; meses: string[] }) {
   const dados = gasto.meses.find((m) => m.mes === mes)!;
   return (
-    <article className="space-y-5 rounded-lg border border-linha p-4">
+    <article className="space-y-5 rounded-lg border border-linha bg-superficie p-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <Identificacao nome={gasto.nome} numero={gasto.numero} numeroDaShift={gasto.numeroDaShift} />
         <span className="text-xs text-apagado">Moeda da conta: {gasto.moeda ?? "não informada"}</span>
@@ -224,9 +224,9 @@ export default async function GastosWhatsApp({ searchParams }: PageProps<"/whats
             Nenhum número conectado. Conecte em <Link href="/whatsapp/conectar" className="text-texto underline">Conectar números</Link>.
           </Vazio>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-linha">
+          <div className="overflow-x-auto rounded-lg border border-linha bg-superficie">
             <table className="w-full min-w-[36rem] text-sm">
-              <thead className="bg-superficie text-left text-xs text-apagado">
+              <thead className="bg-superficie-2 text-left text-xs text-apagado">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-normal">Número</th>
                   <th scope="col" className="px-3 py-2 text-right font-normal">Mensagens</th>

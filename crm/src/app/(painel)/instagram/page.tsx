@@ -151,7 +151,7 @@ function Cartao({ publicacao, conectado }: { publicacao: Publicacao; conectado: 
 function Lista({ publicacoes, conectado, vazio }: { publicacoes: Publicacao[]; conectado: boolean; vazio: string }) {
   if (publicacoes.length === 0) return <Vazio>{vazio}</Vazio>;
   return (
-    <ul className="divide-y divide-linha rounded-lg border border-linha">
+    <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
       {publicacoes.map((p) => (
         <Cartao key={p.id} publicacao={p} conectado={conectado} />
       ))}
@@ -195,7 +195,7 @@ export default async function Instagram({ searchParams }: PageProps<"/instagram"
           </p>
         )}
 
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-linha px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-linha bg-superficie px-4 py-3 text-sm">
           {faltando.length > 0 ? (
             <p className="text-suave">
               Falta no Ambiente do Easypanel: <span className="font-mono text-xs">{faltando.join(", ")}</span>. Os

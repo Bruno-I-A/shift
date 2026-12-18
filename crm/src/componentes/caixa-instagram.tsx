@@ -90,14 +90,14 @@ export function CaixaInstagram() {
     </div>
     {!dados?.assinado&&<p className="text-sm text-suave">Reconecte a conta para autorizar mensagens e depois clique em Conectar Direct. O webhook precisa estar configurado na Meta.</p>}
     {erro&&<p role="alert" className="text-sm text-perigo">{erro}</p>}
-    <div className="grid h-[calc(100dvh-16rem)] min-h-96 grid-cols-1 overflow-hidden rounded-lg border border-linha md:grid-cols-[15rem_1fr]">
+    <div className="grid h-[calc(100dvh-16rem)] min-h-96 grid-cols-1 overflow-hidden rounded-lg border border-linha bg-superficie md:grid-cols-[15rem_1fr]">
       <aside className={`${id?'hidden md:flex':'flex'} min-h-0 flex-col border-r border-linha`}>
         <input aria-label="Buscar contato" placeholder="Buscar contato" value={busca} onChange={e=>setBusca(e.target.value)} className="m-3 rounded-md border border-linha bg-fundo p-2 text-sm"/>
         <div className="min-h-0 flex-1 overflow-y-auto">{dados?.conversas.filter(c=>`${c.memoria.nome||''} ${c.memoria.empresa||''} ${c.contato_id}`.toLowerCase().includes(busca.toLowerCase())).map(c=><button key={c.id} onClick={()=>escolher(c.id)} className={`block w-full border-b border-linha p-3 text-left text-sm ${c.id===id?'bg-superficie-2':''}`}>
           <span className="block truncate font-medium">{c.memoria.nome||'Contato Instagram'}</span><span className="block truncate text-xs text-apagado">{c.memoria.empresa||`ID ${c.contato_id}`} · {c.modo==='humano'?'Humano':'IA'}</span>
         </button>)}{dados?.conversas.length===0&&<p className="p-3 text-sm text-apagado">As novas conversas aparecerão aqui.</p>}</div>
       </aside>
-      <section className={`${id?'flex':'hidden md:flex'} min-h-0 min-w-0 flex-col`}>
+      <section className={`${id?'flex':'hidden md:flex'} min-h-0 min-w-0 flex-col bg-fundo/60`}>
         {conversa?<>
           <header className="flex flex-wrap items-center justify-between gap-2 border-b border-linha p-3">
             <div><button className="mr-2 text-xs md:hidden" onClick={()=>escolher('')}>← Contatos</button><strong className="text-sm">{conversa.memoria.nome||'Contato Instagram'}</strong><p className="text-xs text-apagado">{conversa.modo==='humano'?'Atendimento humano · IA pausada':'Atendimento com IA'}{!conversa.iniciada_em?' · aguardando mensagem do contato':''}</p></div>
@@ -107,7 +107,7 @@ export function CaixaInstagram() {
           {contexto&&<div className="max-h-32 overflow-y-auto border-b border-linha p-3 text-xs text-suave">{conversa.memoria.campanha&&<p className="mb-2">Origem: <a href={conversa.memoria.campanha.link} target="_blank" rel="noopener noreferrer" className="underline">{conversa.memoria.campanha.nome}</a>. {conversa.memoria.campanha.contexto}</p>}<p>{conversa.memoria.resumo||'Ainda não há resumo.'}</p>{Object.entries(conversa.memoria.qualificacao||{}).map(([k,v])=><p key={k}>{k}: {v}</p>)}</div>}
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3" onScroll={e=>{const a=e.currentTarget;acompanhar.current=a.scrollHeight-a.scrollTop-a.clientHeight<80;}}>
             {mais&&mensagens.length>=60&&<button className={botao} onClick={()=>void anteriores()}>Mensagens anteriores</button>}
-            {mensagens.map(m=><div key={m.id} className={`flex ${m.autor==='cliente'?'justify-start':'justify-end'}`}><div className={`max-w-[90%] rounded-lg px-3 py-2 md:max-w-[75%] ${m.autor==='cliente'?'border border-linha':'bg-superficie-2'}`}><p className="text-sm whitespace-pre-wrap break-words">{m.texto}</p><p className="mt-1 text-right text-[10px] text-apagado">{m.autor==='agente'?'IA':m.autor==='humano'?'Equipe':'Cliente'} · {new Date(m.criada_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · {m.estado}</p></div></div>)}
+            {mensagens.map(m=><div key={m.id} className={`flex ${m.autor==='cliente'?'justify-start':'justify-end'}`}><div className={`max-w-[90%] rounded-lg px-3 py-2 md:max-w-[75%] ${m.autor==='cliente'?'border border-linha bg-superficie':'bg-destaque-fundo'}`}><p className="text-sm whitespace-pre-wrap break-words">{m.texto}</p><p className="mt-1 text-right text-xs text-apagado">{m.autor==='agente'?'IA':m.autor==='humano'?'Equipe':'Cliente'} · {new Date(m.criada_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · {m.estado}</p></div></div>)}
             <div ref={fim}/>
           </div>
           <form className="flex gap-2 border-t border-linha p-3" onSubmit={e=>{e.preventDefault();if(!texto.trim()||ocupado)return;idEnvio.current??=crypto.randomUUID();void agir({acao:'enviar',id,texto,idEnvio:idEnvio.current});}}>

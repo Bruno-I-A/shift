@@ -215,3 +215,22 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+/* Reflexo no emblema da abertura. */
+(() => {
+  const front = document.querySelector('.front');
+  const emblem = front?.querySelector('.front-mark');
+  if (!emblem) return;
+  const fine = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  let frame = 0;
+  let x = 0;
+  front.addEventListener('pointermove', event => {
+    if (!fine.matches || document.documentElement.classList.contains('motion-paused')) return;
+    x = event.clientX;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      emblem.style.setProperty('--light', (91 - 76 * x / innerWidth) + '%');
+    });
+  });
+})();

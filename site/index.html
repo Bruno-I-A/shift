@@ -140,18 +140,12 @@
 </script>
 <link rel="stylesheet" href="assets/brand-linho.css" />
 <link rel="stylesheet" href="assets/mobile.css" />
+<link rel="stylesheet" href="assets/shift.css" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<script>
-  /* Abertura com a logo a cada carregamento da home. Com movimento reduzido, não aparece. */
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sem-abertura');
-</script>
+
 </head>
-<body class="page-bg cinema-home ai-home">
-<div class="abertura" aria-hidden="true">
-  <canvas></canvas>
-  <div class="abertura-cena"><div class="abertura-logo"><img src="assets/brand/shift-logo-linho.png" alt="" width="1400" height="424"><span class="abertura-linha"></span></div></div>
-</div>
-<script src="assets/abertura.js"></script>
+<body class="page-index page-bg cinema-home ai-home">
+
 <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -192,19 +186,95 @@
 </div>
 
 <main id="main-content">
-  <section class="ai-hero visual-hero purpose-hero" id="inicio" aria-labelledby="hero-title">
-    <div class="ai-shell ai-hero-grid">
-      <div class="ai-hero-copy enter-stagger">
-        <p class="eyebrow eyebrow-long">Automação e educação em IA</p>
-        <h1 id="hero-title">Grupo <em>Shift.</em></h1>
-        <p class="ai-hero-lead">Implantamos automações no trabalho que se repete e ensinamos sua equipe a usar IA no dia a dia. O ponto de partida é uma tarefa real da sua empresa.</p>
-        <div class="ai-hero-actions">
-          <a href="diagnostico.html" class="btn-primary visual-button">Encontrar meu primeiro processo <span aria-hidden="true">↗</span></a>
-          <a href="#explorar" class="text-link">Ver exemplos na prática <span aria-hidden="true">↓</span></a>
+  <section class="front" id="inicio" aria-labelledby="hero-title">
+    <div class="ai-shell front-grid">
+      <div>
+        <h1 id="hero-title">Software e IA<br>sob medida.</h1>
+        <p>A Shift desenvolve sistemas, automatiza processos e ensina sua equipe a usar IA no trabalho diário.</p>
+        <div class="front-links">
+          <a href="diagnostico.html" class="btn-primary">Diagnóstico gratuito <span aria-hidden="true">↗</span></a>
+          <a href="#cases">Ver projetos <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="ai-hero-meta">Diagnóstico gratuito · 8 perguntas · Sem cadastro obrigatório</p>
       </div>
-      <aside class="purpose-example enter d3" aria-labelledby="purpose-example-title">
+      <div class="front-mark" aria-hidden="true"><img src="assets/brand/emblema.webp" alt="" fetchpriority="high" width="1600" height="1600"></div>
+    </div>
+  </section>
+
+  <section class="ai-section home-cases" id="cases" aria-labelledby="cases-title">
+    <div class="ai-shell">
+      <div class="project-heading"><h2 id="cases-title">Projetos selecionados</h2><a href="cases.html">Todos os projetos ↗</a></div>
+      <div class="home-cases-grid">
+        <a href="cases.html#shift-crm"><img src="assets/case-shift-crm.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Sistema próprio</span><strong>Shift CRM</strong><span>WhatsApp oficial, Instagram e projetos num lugar só, com agentes de IA.</span></a>
+        <a href="cases.html#guilda"><img src="assets/case-guilda.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Scharff Contabilidade</span><strong>Guilda</strong><span>Gestão de tarefas por setor e atendimento com IA para o escritório contábil.</span></a>
+        <a href="cases.html#impulse"><img src="assets/case-impulse.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Impulse Tech</span><strong>Agente de triagem</strong><span>O agente faz a triagem no WhatsApp e avisa o responsável quando o cliente quer avançar.</span></a>
+        <a href="cases.html#tero"><img src="assets/case-tero.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Produto SHIFT · SaaS</span><strong>Tero</strong><span>NFS-e e XML para escritórios contábeis: 1.235 XML de 120 empresas em 52 segundos.</span></a>
+        <a href="cases.html#tailine"><img src="assets/case-tailine.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Site · Saúde</span><strong>Tailine Giacometti</strong><span>Do método da nutricionista ao agendamento da consulta.</span></a>
+        <a href="cases.html#smart-control"><img src="assets/case-smart-control.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Site · Assessoria contábil</span><strong>Smart Control</strong><span>Uma página para cada serviço, do INSS de obra ao IR rural.</span></a>
+        <a href="cases.html#beto-galina"><img src="assets/case-beto-galina.webp" width="1000" height="630" loading="lazy" alt=""><span class="tipo">Site · Imobiliária</span><strong>Beto Galina</strong><span>O corretor em primeiro plano e a conversa direto no WhatsApp.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai-section explore-section" id="explorar" aria-labelledby="explore-title">
+    <div class="ai-shell">
+      <div class="section-intro"><div><h2 id="explore-title">Como a IA trabalha com sua equipe</h2></div><p class="reveal d2">Escolha uma área e veja um exemplo de como o trabalho muda.</p></div>
+      <div class="scenario-switcher reveal" data-scenario-controls aria-label="Escolha a área para explorar">
+        <a href="#cenario-processos" data-scenario="processos">Processos<span aria-hidden="true">↗</span></a>
+        <a href="#cenario-equipe" data-scenario="equipe">Equipe e tarefas<span aria-hidden="true">↗</span></a>
+        <a href="#cenario-decisoes" data-scenario="decisoes">Decisões<span aria-hidden="true">↗</span></a>
+        <a href="#cenario-clientes" data-scenario="clientes">Clientes<span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="scenario-panels reveal d1">
+        <div class="scenario-panel" id="cenario-processos" data-scenario-panel="processos">
+          <div class="scenario-stage">
+            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
+            <div class="scenario-flow">
+              <div class="scenario-input"><ol class="sample-pipeline"><li class="is-done">Pedido recebido</li><li class="is-done">Aprovação</li><li class="is-stuck">Execução <small>parada, esperando alguém</small></li><li>Entrega</li></ol></div>
+              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
+              <div class="scenario-output"><span class="output-kicker">A IA conduz</span><h3>Processo andando</h3><ul><li><span aria-hidden="true">✓</span>Etapas executadas nos sistemas</li><li><span aria-hidden="true">✓</span>Atraso detectado e cobrado</li><li><span aria-hidden="true">✓</span>Exceção enviada ao responsável</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
+            </div>
+            <p class="manual-caption">Hoje: cobrar → perguntar → conferir → cobrar de novo</p>
+          </div>
+          <div class="scenario-copy"><h3>Acompanhamento de pedidos</h3><p>A IA executa, cobra e só chama uma pessoa quando precisa.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="scenario-panel" id="cenario-equipe" data-scenario-panel="equipe">
+          <div class="scenario-stage">
+            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
+            <div class="scenario-flow">
+              <div class="scenario-input"><div class="sample-queue"><span class="queue-note">“Você consegue ver isso?”</span><span class="queue-note">Pedido no grupo</span><span class="queue-note">Documento no e-mail</span><span class="queue-note">“Ficou com quem?”</span></div></div>
+              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
+              <div class="scenario-output"><span class="output-kicker">A IA organiza</span><h3>Time em ordem</h3><ul><li><span aria-hidden="true">✓</span>Cada demanda com responsável</li><li><span aria-hidden="true">✓</span>Prazo e prioridade definidos</li><li><span aria-hidden="true">✓</span>Gestor vê quem está com o quê</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
+            </div>
+            <p class="manual-caption">Hoje: grupo → print → “ficou com quem?”</p>
+          </div>
+          <div class="scenario-copy"><h3>Distribuição de tarefas e prazos</h3><p>A IA distribui as demandas e mostra onde o time travou.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="scenario-panel" id="cenario-decisoes" data-scenario-panel="decisoes">
+          <div class="scenario-stage">
+            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
+            <div class="scenario-flow">
+              <div class="scenario-input"><div class="sample-data"><div><span>Vendas</span><i></i><i></i><i></i></div><div><span>Financeiro</span><i></i><i></i><i></i></div><p>“Onde estamos perdendo dinheiro?”</p></div></div>
+              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
+              <div class="scenario-output"><span class="output-kicker">A IA prepara</span><h3>Decisão fundamentada</h3><ul><li><span aria-hidden="true">✓</span>Fontes cruzadas</li><li><span aria-hidden="true">✓</span>Riscos sinalizados</li><li><span aria-hidden="true">✓</span>Recomendação justificada</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Você decide</span></div>
+            </div>
+            <p class="manual-caption">Hoje: abrir sistemas → cruzar planilhas → esperar o relatório</p>
+          </div>
+          <div class="scenario-copy"><h3>Consultas aos dados da empresa</h3><p>A IA cruza os dados e recomenda. A decisão continua sua.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="scenario-panel" id="cenario-clientes" data-scenario-panel="clientes">
+          <div class="scenario-stage">
+            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
+            <div class="scenario-flow">
+              <div class="scenario-input"><div class="sample-chat"><span class="chat-person">Cliente</span><div>Vocês atendem na minha região?</div><div>Quanto tempo leva?</div><div class="chat-small">Alguém pode me ligar?</div></div></div>
+              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
+              <div class="scenario-output"><span class="output-kicker">A IA atende</span><h3>Oportunidade aquecida</h3><ul><li><span aria-hidden="true">✓</span>Resposta com o conhecimento da empresa</li><li><span aria-hidden="true">✓</span>Contato qualificado e registrado</li><li><span aria-hidden="true">✓</span>Vendedor chamado na hora certa</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
+            </div>
+            <p class="manual-caption">Hoje: mensagem sem resposta → cliente fecha com o concorrente</p>
+          </div>
+          <div class="scenario-copy"><h3>Triagem de novos clientes</h3><p>A IA responde, qualifica e chama sua equipe na hora certa.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <aside class="purpose-example" aria-labelledby="purpose-example-title">
         <img class="purpose-watermark" src="assets/brand/shift-onca-linho.png" alt="" width="1080" height="1080" aria-hidden="true">
         <div class="purpose-example-head"><p id="purpose-example-title">O orçamento que ficou no WhatsApp</p><span>Exemplo ilustrativo</span></div>
         <fieldset class="flow-switch"><legend class="sr-only">Comparar o atendimento</legend>
@@ -224,94 +294,16 @@
         <div class="purpose-outcome"><img src="assets/brand/shift-onca-linho.png" alt="" width="48" height="48" aria-hidden="true"><p><strong>O cliente recebe o preço na mesma conversa.</strong><span>Sua equipe decide as exceções.</span></p></div>
       </aside>
     </div>
-    <div class="ai-shell hero-bottomline enter d4"><span>Do atendimento ao financeiro: veja onde o trabalho muda.</span><span class="hero-bottom-links"><a href="#cases">Cases realizados <span aria-hidden="true">↓</span></a><a href="#como-funciona">Como começamos <span aria-hidden="true">↓</span></a><a href="#sites">Também fazemos sites <span aria-hidden="true">↓</span></a></span></div>
-  </section>
-
-  <section class="ai-section home-cases" id="cases" aria-labelledby="cases-title">
-    <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">Cases realizados</p><h2 id="cases-title" class="reveal-words">Sistemas e agentes que <em>já estão rodando.</em></h2></div><p class="reveal d2">O problema, o que construímos e como funciona. <a href="cases.html" class="text-link">Ver todos os cases <span aria-hidden="true">→</span></a></p></div>
-      <div class="home-cases-grid">
-        <a href="cases.html#shift-crm"><span class="tipo">Sistema próprio</span><strong>Shift CRM</strong><span>WhatsApp oficial, Instagram e projetos num lugar só, com agentes de IA.</span></a>
-        <a href="cases.html#guilda"><span class="tipo">Scharff Contabilidade</span><strong>Guilda</strong><span>Ecossistema dos processos do escritório: missões, setores e IA no atendimento.</span></a>
-        <a href="cases.html#impulse"><span class="tipo">Impulse Tech</span><strong>Agente de triagem</strong><span>IA no WhatsApp oficial que qualifica o interessado e avisa o dono na hora certa.</span></a>
-        <a href="cases.html#tero"><span class="tipo">Produto SHIFT · SaaS</span><strong>Tero</strong><span>NFS-e e XML para escritórios contábeis: 1.235 XML de 120 empresas em 52 segundos.</span></a>
-        <a href="cases.html#tailine"><span class="tipo">Site · Saúde</span><strong>Tailine Giacometti</strong><span>Do método da nutricionista ao agendamento da consulta.</span></a>
-        <a href="cases.html#smart-control"><span class="tipo">Site · Assessoria contábil</span><strong>Smart Control</strong><span>Uma página para cada serviço, do INSS de obra ao IR rural.</span></a>
-        <a href="cases.html#beto-galina"><span class="tipo">Site · Imobiliária</span><strong>Beto Galina</strong><span>O corretor em primeiro plano e a conversa direto no WhatsApp.</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ai-section explore-section" id="explorar" aria-labelledby="explore-title">
-    <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">Veja na prática</p><h2 id="explore-title" class="reveal-words">O que a IA pode fazer <em>na sua empresa.</em></h2></div><p class="reveal d2">Escolha uma área e veja um exemplo de como o trabalho muda.</p></div>
-      <div class="scenario-switcher reveal" data-scenario-controls aria-label="Escolha a área para explorar">
-        <a href="#cenario-processos" data-scenario="processos">Processos<span aria-hidden="true">↗</span></a>
-        <a href="#cenario-equipe" data-scenario="equipe">Equipe e tarefas<span aria-hidden="true">↗</span></a>
-        <a href="#cenario-decisoes" data-scenario="decisoes">Decisões<span aria-hidden="true">↗</span></a>
-        <a href="#cenario-clientes" data-scenario="clientes">Clientes<span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="scenario-panels reveal d1">
-        <div class="scenario-panel" id="cenario-processos" data-scenario-panel="processos">
-          <div class="scenario-stage">
-            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
-            <div class="scenario-flow">
-              <div class="scenario-input"><ol class="sample-pipeline"><li class="is-done">Pedido recebido</li><li class="is-done">Aprovação</li><li class="is-stuck">Execução <small>parada, esperando alguém</small></li><li>Entrega</li></ol></div>
-              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
-              <div class="scenario-output"><span class="output-kicker">A IA conduz</span><h3>Processo andando</h3><ul><li><span aria-hidden="true">✓</span>Etapas executadas nos sistemas</li><li><span aria-hidden="true">✓</span>Atraso detectado e cobrado</li><li><span aria-hidden="true">✓</span>Exceção enviada ao responsável</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
-            </div>
-            <p class="manual-caption">Hoje: cobrar → perguntar → conferir → cobrar de novo</p>
-          </div>
-          <div class="scenario-copy"><h3>O processo anda. <br>Sem ninguém empurrando.</h3><p>A IA executa, cobra e só chama uma pessoa quando precisa.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="scenario-panel" id="cenario-equipe" data-scenario-panel="equipe">
-          <div class="scenario-stage">
-            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
-            <div class="scenario-flow">
-              <div class="scenario-input"><div class="sample-queue"><span class="queue-note">“Você consegue ver isso?”</span><span class="queue-note">Pedido no grupo</span><span class="queue-note">Documento no e-mail</span><span class="queue-note">“Ficou com quem?”</span></div></div>
-              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
-              <div class="scenario-output"><span class="output-kicker">A IA organiza</span><h3>Time em ordem</h3><ul><li><span aria-hidden="true">✓</span>Cada demanda com responsável</li><li><span aria-hidden="true">✓</span>Prazo e prioridade definidos</li><li><span aria-hidden="true">✓</span>Gestor vê quem está com o quê</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
-            </div>
-            <p class="manual-caption">Hoje: grupo → print → “ficou com quem?”</p>
-          </div>
-          <div class="scenario-copy"><h3>Cada tarefa com dono. <br>Cada prazo acompanhado.</h3><p>A IA distribui as demandas e mostra onde o time travou.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="scenario-panel" id="cenario-decisoes" data-scenario-panel="decisoes">
-          <div class="scenario-stage">
-            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
-            <div class="scenario-flow">
-              <div class="scenario-input"><div class="sample-data"><div><span>Vendas</span><i></i><i></i><i></i></div><div><span>Financeiro</span><i></i><i></i><i></i></div><p>“Onde estamos perdendo dinheiro?”</p></div></div>
-              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
-              <div class="scenario-output"><span class="output-kicker">A IA prepara</span><h3>Decisão fundamentada</h3><ul><li><span aria-hidden="true">✓</span>Fontes cruzadas</li><li><span aria-hidden="true">✓</span>Riscos sinalizados</li><li><span aria-hidden="true">✓</span>Recomendação justificada</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Você decide</span></div>
-            </div>
-            <p class="manual-caption">Hoje: abrir sistemas → cruzar planilhas → esperar o relatório</p>
-          </div>
-          <div class="scenario-copy"><h3>Você pergunta. <br>A empresa responde.</h3><p>A IA cruza os dados e recomenda. A decisão continua sua.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="scenario-panel" id="cenario-clientes" data-scenario-panel="clientes">
-          <div class="scenario-stage">
-            <div class="stage-topline"><span>Exemplo de processo</span><span class="demo-status"><i></i> com IA</span></div>
-            <div class="scenario-flow">
-              <div class="scenario-input"><div class="sample-chat"><span class="chat-person">Cliente</span><div>Vocês atendem na minha região?</div><div>Quanto tempo leva?</div><div class="chat-small">Alguém pode me ligar?</div></div></div>
-              <div class="flow-connector" aria-hidden="true"><span></span><img src="favicon.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span></span></div>
-              <div class="scenario-output"><span class="output-kicker">A IA atende</span><h3>Oportunidade aquecida</h3><ul><li><span aria-hidden="true">✓</span>Resposta com o conhecimento da empresa</li><li><span aria-hidden="true">✓</span>Contato qualificado e registrado</li><li><span aria-hidden="true">✓</span>Vendedor chamado na hora certa</li></ul><span class="human-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> Supervisão humana</span></div>
-            </div>
-            <p class="manual-caption">Hoje: mensagem sem resposta → cliente fecha com o concorrente</p>
-          </div>
-          <div class="scenario-copy"><h3>O cliente não espera. <br>A venda não esfria.</h3><p>A IA responde, qualifica e chama sua equipe na hora certa.</p><a href="diagnostico.html" class="text-link">Descobrir se isso cabe na minha empresa <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="ai-section visual-levels" id="niveis" aria-labelledby="niveis-title">
     <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">A implantação evolui com você</p><h2 id="niveis-title" class="reveal-words">Da tarefa repetitiva <br>à <em>diretoria.</em></h2></div><p class="reveal d2">Você não precisa começar pelo último.</p></div>
+      <div class="section-intro"><div><h2 id="niveis-title">Quatro níveis de automação</h2></div><p class="reveal d2">O primeiro passo depende do que sua equipe já faz e de quais dados estão disponíveis.</p></div>
       <div class="maturity-grid stagger">
-        <a class="maturity-card" href="solucoes.html#executa"><div class="maturity-art art-execute" aria-hidden="true"><span class="mini-document"><i></i><i></i><i></i></span><span class="mini-transfer">→</span><span class="mini-fields"><i><b>✓</b></i><i><b>✓</b></i><i><b>✓</b></i></span></div><span class="maturity-label">Nível 01</span><h3>Executa <span aria-hidden="true">↗</span></h3><p>Tira o trabalho repetitivo.</p></a>
-        <a class="maturity-card" href="solucoes.html#opera"><div class="maturity-art art-operate" aria-hidden="true"><span>Recebe</span><i></i><span>Distribui</span><i></i><span>Acompanha</span></div><span class="maturity-label">Nível 02</span><h3>Opera <span aria-hidden="true">↗</span></h3><p>Conduz processos e distribui tarefas.</p></a>
-        <a class="maturity-card" href="solucoes.html#analisa"><div class="maturity-art art-analyze" aria-hidden="true"><span>O que precisa de atenção?</span><div><i></i><i></i><i></i></div><b>Fontes conectadas ↗</b></div><span class="maturity-label">Nível 03</span><h3>Analisa <span aria-hidden="true">↗</span></h3><p>Avisa quando algo sai do padrão.</p></a>
-        <a class="maturity-card" href="solucoes.html#recomenda"><div class="maturity-art art-recommend" aria-hidden="true"><span>Recomendação + justificativa</span><div><i></i><i></i></div><b>Você decide ✓</b></div><span class="maturity-label">Nível 04</span><h3>Recomenda <span aria-hidden="true">↗</span></h3><p>Recomenda. A decisão é sua.</p></a>
+        <a class="maturity-card" href="solucoes.html#executa"><img class="level-icon" loading="lazy" src="assets/brand/executa.webp" alt="" width="96" height="96"><span class="maturity-label">Nível 01</span><h3>Executa <span aria-hidden="true">↗</span></h3><p>Tira o trabalho repetitivo.</p></a>
+        <a class="maturity-card" href="solucoes.html#opera"><img class="level-icon" loading="lazy" src="assets/brand/opera.webp" alt="" width="96" height="96"><span class="maturity-label">Nível 02</span><h3>Opera <span aria-hidden="true">↗</span></h3><p>Conduz processos e distribui tarefas.</p></a>
+        <a class="maturity-card" href="solucoes.html#analisa"><img class="level-icon" loading="lazy" src="assets/brand/analisa.webp" alt="" width="96" height="96"><span class="maturity-label">Nível 03</span><h3>Analisa <span aria-hidden="true">↗</span></h3><p>Avisa quando algo sai do padrão.</p></a>
+        <a class="maturity-card" href="solucoes.html#recomenda"><img class="level-icon" loading="lazy" src="assets/brand/recomenda.webp" alt="" width="96" height="96"><span class="maturity-label">Nível 04</span><h3>Recomenda <span aria-hidden="true">↗</span></h3><p>Recomenda. A decisão é sua.</p></a>
       </div>
       <div class="section-link-row reveal"><p>Qual tarefa da sua equipe vale automatizar primeiro?</p><a href="diagnostico.html" class="text-link">Encontrar meu gargalo <span aria-hidden="true">↗</span></a></div>
     </div>
@@ -319,7 +311,7 @@
 
   <section class="ai-section areas-section" id="areas" aria-labelledby="areas-title">
     <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">Qualquer empresa, qualquer setor</p><h2 id="areas-title" class="reveal-words">Toda empresa tem processo. <br>Toda empresa tem trabalho <em class="whitespace-nowrap">para a IA.</em></h2></div></div>
+      <div class="section-intro"><div><h2 id="areas-title">Aplicações por área</h2></div></div>
       <ul class="area-grid stagger">
         <li class="area-card"><span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>Comercial e vendas</h3></li>
         <li class="area-card"><span class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Atendimento</h3></li>
@@ -334,7 +326,7 @@
 
   <section class="ai-section market-section" id="mercado" aria-labelledby="mercado-title">
     <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">O resultado na rotina</p><h2 id="mercado-title" class="reveal-words">Menos esforço repetitivo.<br>Mais espaço para <em>crescer.</em></h2></div><p class="reveal d2">Uma empresa AI-first coloca a inteligência artificial dentro do trabalho, com regras e pessoas no controle.</p></div>
+      <div class="section-intro"><div><h2 id="mercado-title">O que muda na rotina</h2></div><p class="reveal d2">Compare o mesmo processo antes e depois da automação.</p></div>
       <div class="versus stagger" role="table" aria-label="Comparação ilustrativa entre processos manuais e processos com IA">
         <div class="versus-row versus-head" role="row"><span role="columnheader"><span class="sr-only">Área</span></span><span role="columnheader">Rotina manual</span><span role="columnheader">Com IA nos processos</span></div>
         <div class="versus-row" role="row"><span role="rowheader">Processos</span><span role="cell">Cada etapa depende de alguém acompanhar</span><span role="cell">A IA executa etapas e chama uma pessoa quando precisa</span></div>
@@ -347,18 +339,18 @@
 
   <section class="brand-statement" aria-labelledby="brand-statement-title">
     <div class="ai-shell brand-statement-inner">
-      <img class="brand-statement-mark reveal" src="assets/brand/shift-onca-linho.png" alt="Onça da Shift" width="180" height="180" loading="lazy" decoding="async">
-      <div><p class="eyebrow reveal">O jeito Shift de trabalhar</p><h2 id="brand-statement-title" class="reveal-words">Agilidade para agir.<br>Precisão para decidir.</h2><p class="reveal d2">Na implantação, a tecnologia assume uma rotina. Na formação, sua equipe aprende a escolher onde usar IA e a conferir o resultado.</p><p><a href="solucoes.html#educacao" class="text-link">Conhecer os treinamentos <span aria-hidden="true">→</span></a></p></div>
+      <img class="brand-statement-mark reveal" src="assets/brand/emblema.webp" alt="Onça da Shift" width="180" height="180" loading="lazy" decoding="async">
+      <div><h2 id="brand-statement-title">Treinamento com tarefas da sua empresa</h2><p class="reveal d2">Sua equipe aprende a escolher tarefas para automatizar, orientar a IA e conferir as respostas com exemplos do próprio trabalho.</p><p><a href="solucoes.html#educacao" class="text-link">Conhecer os treinamentos <span aria-hidden="true">→</span></a></p></div>
     </div>
   </section>
 
   <section class="ai-section fear-section" id="seguranca" aria-labelledby="seguranca-title">
     <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">Sem medo, com método</p><h2 id="seguranca-title" class="reveal-words">IA não é bicho de sete cabeças. <br>É <em>método.</em></h2></div></div>
+      <div class="section-intro"><div><h2 id="seguranca-title">Quem mantém o controle?</h2></div></div>
       <div class="fear-grid">
         <div class="approval-art reveal" aria-hidden="true"><span>A IA faz o trabalho</span><i>→</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg> A decisão<br>importante é sua</b></div>
         <dl class="fear-list stagger">
-          <div><dt>“Vai substituir a minha equipe?”</dt><dd>Não. A IA tira o repetitivo; a equipe fica com o que precisa de gente.</dd></div>
+          <div><dt>“Vai substituir a minha equipe?”</dt><dd>A equipe define as regras, acompanha os resultados e resolve as exceções.</dd></div>
           <div><dt>“Vou ter que trocar meus sistemas?”</dt><dd>Aproveitamos o que funciona. Construímos o que falta.</dd></div>
           <div><dt>“E se a IA errar?”</dt><dd>Decisão com impacto passa por uma pessoa. Qualquer automação pode ser desligada.</dd></div>
           <div><dt>“Meus dados ficam seguros?”</dt><dd>Acesso mínimo necessário e práticas alinhadas à LGPD.</dd></div>
@@ -369,16 +361,16 @@
 
   <section class="ai-section visual-process" id="como-funciona" aria-labelledby="processo-title">
     <div class="ai-shell">
-      <div class="section-intro"><div><p class="eyebrow reveal">A Shift sabe fazer</p><h2 id="processo-title" class="reveal-words">Sabemos implantar. <br><em>E começamos pequeno.</em></h2></div><p class="reveal d2">Somos engenheiros de software. <br>A IA funciona na operação, não na demonstração.</p></div>
+      <div class="section-intro"><div><h2 id="processo-title">Como implantamos o primeiro processo</h2></div><p class="reveal d2">Escolhemos uma tarefa com sua equipe, testamos a integração e medimos o resultado antes de ampliar o projeto.</p></div>
       <ol class="pilot-story stagger">
-        <li><span class="pilot-number">01</span><div class="pilot-illustration pilot-map" aria-hidden="true"><i></i><i></i><i></i><b>Começar aqui ↗</b></div><h3>Diagnóstico</h3><span>Mapear → priorizar</span></li>
-        <li><span class="pilot-number">02</span><div class="pilot-illustration pilot-build" aria-hidden="true"><span>Seu sistema</span><i>↔</i><img src="favicon.svg" width="36" height="36" alt="" loading="lazy" decoding="async"><b>Sua equipe aprova ✓</b></div><h3>Piloto</h3><span>Integrar → conferir → medir</span></li>
-        <li><span class="pilot-number">03</span><div class="pilot-illustration pilot-cycle" aria-hidden="true"><svg viewBox="0 0 140 90" fill="none"><path d="M110 42A40 32 0 0 0 33 28M30 47a40 32 0 0 0 77 16" stroke="currentColor" stroke-width="1.5"/><path d="m32 12 1 16 15-3m60 54-1-16-15 3" stroke="currentColor" stroke-width="1.5"/></svg><b>Melhorar · expandir</b></div><h3>Empresa AI-first</h3><span>Acompanhar → expandir</span></li>
+        <li><span class="pilot-number">01</span><h3>Diagnóstico</h3><p>Medimos quanto tempo a equipe gasta na tarefa e definimos o que o piloto precisa melhorar.</p></li>
+        <li><span class="pilot-number">02</span><h3>Piloto</h3><p>Conectamos os sistemas e comparamos o resultado da automação com o trabalho manual.</p></li>
+        <li><span class="pilot-number">03</span><h3>Expansão</h3><p>Com a aprovação da equipe, acompanhamos a operação e avaliamos o próximo processo.</p></li>
       </ol>
       <div class="section-link-row reveal"><a href="processo.html" class="text-link">Ver como funciona <span aria-hidden="true">↗</span></a></div>
       <div class="entry-compact stagger">
         <a href="diagnostico.html"><span class="entry-sign" aria-hidden="true">↗</span><div><span class="eyebrow">Implantação</span><h3>Ainda não usamos IA</h3></div><span aria-hidden="true">→</span></a>
-        <a href="https://wa.me/5554984184808?text=Ol%C3%A1%21%20J%C3%A1%20usamos%20IA%20na%20empresa%2C%20mas%20n%C3%A3o%20est%C3%A1%20funcionando%20como%20deveria.%20Quero%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"><span class="entry-sign" aria-hidden="true">⤴</span><div><span class="eyebrow">Consultoria e correção</span><h3>Já usamos. Mas não funciona.</h3></div><span aria-hidden="true">→</span></a>
+        <a href="https://wa.me/5554984184808?text=Ol%C3%A1%21%20J%C3%A1%20usamos%20IA%20na%20empresa%2C%20mas%20n%C3%A3o%20est%C3%A1%20funcionando%20como%20deveria.%20Quero%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"><span class="entry-sign" aria-hidden="true">⤴</span><div><span class="eyebrow">Consultoria e correção</span><h3>Queremos melhorar a IA que já usamos</h3></div><span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -388,11 +380,11 @@
       <div class="sites-panel">
         <div class="sites-copy">
           <p class="eyebrow reveal">Também fazemos sites</p>
-          <h2 id="sites-title" class="reveal-words">O seu site chega antes de você. <em>E prepara a venda.</em></h2>
-          <p class="sites-lead reveal d2">Antes de te ligar, a pessoa abre o seu site e decide se vale a conversa.</p>
+          <h2 id="sites-title">Sites que ajudam o cliente a escolher</h2>
+          <p class="sites-lead reveal d2">O visitante pode conhecer seus serviços, conferir projetos e falar com a equipe pelo WhatsApp.</p>
           <ul class="sites-points stagger">
-            <li><strong>Planejado com você</strong><span>Nada de template com o seu logo.</span></li>
-            <li><strong>Cada tela leva à próxima</strong><span>Chega, entende, confia, clica.</span></li>
+            <li><strong>Planejado com você</strong><span>Partimos das dúvidas que seus clientes trazem para a primeira conversa.</span></li>
+            <li><strong>Navegação</strong><span>Cada serviço tem um caminho direto para o contato.</span></li>
             <li><strong>Pronto para o Google e para a IA</strong><span>robots.txt, sitemap, llms.txt e dados estruturados, sem cobrança à parte.</span></li>
           </ul>
           <div class="sites-actions reveal d2">
@@ -401,18 +393,7 @@
           </div>
         </div>
 
-        <div class="sites-art reveal d1" role="img" aria-label="Ilustração: a página de um site em quatro etapas — a pessoa chega, entende o que a empresa faz, confia pela prova e clica no botão que abre o WhatsApp">
-          <div class="browser" aria-hidden="true">
-            <div class="browser-bar"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
-            <ol class="browser-page">
-              <li><b>01</b><span>Chega</span><em class="bp-hero"></em></li>
-              <li><b>02</b><span>Entende</span><em class="bp-cols"><i></i><i></i><i></i></em></li>
-              <li><b>03</b><span>Confia</span><em class="bp-proof">“Caso real antes do convite”</em></li>
-              <li class="is-cta"><b>04</b><span>Clica</span><em class="bp-cta">Falar no WhatsApp ↗</em></li>
-            </ol>
-          </div>
-          <div class="sites-files" aria-hidden="true"><span>robots.txt</span><span>sitemap.xml</span><span>llms.txt</span><span>JSON-LD</span></div>
-        </div>
+        <a class="site-example" href="cases.html#beto-galina"><img src="assets/case-beto-galina.webp" alt="Página inicial do site de Beto Galina" width="1000" height="630" loading="lazy"><span>Beto Galina · Mercado imobiliário ↗</span></a>
       </div>
 
       <div class="sites-cases stagger">
@@ -432,7 +413,7 @@
     <div class="ai-shell">
       <div class="ai-cta conversion-cta brand-cta">
         <img class="brand-cta-watermark" src="assets/brand/shift-onca-linho.png" alt="" width="360" height="360" loading="lazy" decoding="async" aria-hidden="true">
-        <div><p class="eyebrow reveal">Seu próximo passo</p><h2 id="cta-title" class="reveal-words">Sua empresa mais ágil.<br><em>Comece por um processo.</em></h2><p class="reveal d2">Descubra onde a IA pode ajudar na sua rotina e qual é o primeiro passo.</p><div class="ai-cta-actions reveal d2"><a href="diagnostico.html" class="btn-primary visual-button">Fazer o diagnóstico gratuito <span aria-hidden="true">↗</span></a><a href="https://wa.me/5554984184808?text=Ol%C3%A1%21%20Quero%20transformar%20minha%20empresa%20em%20AI-first.%20Podemos%20conversar%3F" target="_blank" rel="noopener noreferrer" class="text-link">Prefiro falar no WhatsApp <span aria-hidden="true">↗</span></a></div><p class="ai-cta-meta reveal d3">8 perguntas · 3 minutos · Sem cadastro obrigatório</p></div>
+        <div><h2 id="cta-title">Qual tarefa toma mais tempo da sua equipe?</h2><p class="reveal d2">Descubra onde a IA pode ajudar na sua rotina e qual é o primeiro passo.</p><div class="ai-cta-actions reveal d2"><a href="diagnostico.html" class="btn-primary visual-button">Fazer o diagnóstico gratuito <span aria-hidden="true">↗</span></a><a href="https://wa.me/5554984184808?text=Ol%C3%A1%21%20Quero%20transformar%20minha%20empresa%20em%20AI-first.%20Podemos%20conversar%3F" target="_blank" rel="noopener noreferrer" class="text-link">Prefiro falar no WhatsApp <span aria-hidden="true">↗</span></a></div><p class="ai-cta-meta reveal d3">8 perguntas · 3 minutos · Sem cadastro obrigatório</p></div>
         <div class="diagnostic-peek reveal d2" aria-hidden="true"><span>O que você vai descobrir</span><div><i>↗</i><strong>O gargalo escolhido por você</strong></div><div><i>↗</i><strong>O tempo que ele ocupa por mês</strong></div><div><i>↗</i><strong>Qual mudança testar primeiro</strong></div><p>Resultado imediato · Sem cadastro</p></div>
       </div>
     </div>

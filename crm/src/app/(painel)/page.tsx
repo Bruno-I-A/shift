@@ -56,12 +56,12 @@ export default async function Hoje() {
             </Link>
           }
         >
-          <ul className="divide-y divide-linha rounded-lg border border-linha">
+          <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
             {leadsNovos.slice(0, 5).map((l) => (
               <li key={l.id}>
                 <Link
                   href="/leads?etapa=novo"
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-superficie"
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-superficie-2"
                 >
                   <span className="min-w-0">
                     <span className="text-sm font-medium">{l.nome}</span>
@@ -105,12 +105,12 @@ export default async function Hoje() {
             {parados.length === 0 ? (
               <Vazio>Todo projeto em andamento teve movimento esta semana.</Vazio>
             ) : (
-              <ul className="divide-y divide-linha rounded-lg border border-linha">
+              <ul className="divide-y divide-linha rounded-lg border border-linha bg-superficie">
                 {parados.map((p) => (
                   <li key={p.id}>
                     <Link
                       href={`/projetos/${p.slug}`}
-                      className="flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-superficie"
+                      className="flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-superficie-2"
                     >
                       <span>
                         <span className="text-sm font-medium">{p.nome}</span>

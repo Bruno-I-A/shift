@@ -1,36 +1,94 @@
 @import "tailwindcss";
 
 /*
- * Identidade aprovada do site, em site/assets/brand-linho.css:
- * preto suave, linho, superfícies e divisórias neutras.
- * Verde e vermelho aparecem apenas nos estados de sucesso e erro.
+ * Dois temas, com os mesmos nomes de cor. O @theme guarda o escuro, que é a
+ * identidade do site (site/assets/brand-linho.css): preto suave e linho.
+ * O claro sobrescreve as variáveis logo abaixo.
  */
 @theme {
   --color-fundo: #191918;
   --color-superficie: #20211e;
-  --color-superficie-2: #252622;
+  --color-superficie-2: #2b2c28;
   --color-linha: rgb(234 229 220 / 15%);
   --color-linha-forte: rgb(234 229 220 / 28%);
 
   --color-texto: #eae5dc;
-  --color-suave: #b6b3aa;
+  --color-suave: #c2bfb6;
   --color-apagado: #aba89f;
 
   --color-destaque: #eae5dc;
   --color-destaque-forte: #d5d0c6;
-  --color-destaque-fundo: #292a25;
-  --color-ouro: #eae5dc;
+  --color-destaque-fundo: #31322c;
+  --color-ouro: #e0b889;
 
   --color-sucesso: #a8bea4;
   --color-perigo: #deaa9d;
   --color-perigo-fundo: #322723;
 
+  /* Um degrau acima do padrão do Tailwind: o CRM é lido o dia inteiro. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-html {
+:root,
+[data-theme="escuro"] {
+  --filtro-marca: none;
   color-scheme: dark;
+}
+
+/*
+ * Claro = o "papel" da Guilda: fundo quente, blocos quase brancos, texto tinta
+ * e azul de destaque.
+ */
+[data-theme="claro"] {
+  --color-fundo: oklch(0.96 0.011 77);
+  --color-superficie: oklch(0.995 0.003 85);
+  --color-superficie-2: oklch(0.935 0.015 77);
+  --color-linha: oklch(0.886 0.022 77);
+  --color-linha-forte: oklch(0.76 0.03 77);
+
+  --color-texto: oklch(0.205 0.011 67);
+  --color-suave: oklch(0.39 0.013 70);
+  --color-apagado: oklch(0.46 0.013 70);
+
+  --color-destaque: oklch(0.45 0.1 240);
+  --color-destaque-forte: oklch(0.38 0.1 240);
+  --color-destaque-fundo: oklch(0.94 0.025 240);
+  --color-ouro: oklch(0.48 0.14 52);
+
+  --color-sucesso: oklch(0.45 0.1 165);
+  --color-perigo: oklch(0.5 0.17 25);
+  --color-perigo-fundo: oklch(0.94 0.03 25);
+
+  --filtro-marca: brightness(0.1);
+  color-scheme: light;
+}
+
+/*
+ * A barra lateral é escura nos dois temas, como na Guilda. As cores do @theme
+ * ficam só no :root, então dentro do claro é preciso declará-las de novo.
+ */
+[data-theme="claro"] [data-theme="escuro"] {
+  --color-fundo: #191918;
+  --color-superficie: #20211e;
+  --color-superficie-2: #33342f;
+  --color-linha: rgb(234 229 220 / 15%);
+  --color-linha-forte: rgb(234 229 220 / 28%);
+  --filtro-marca: none;
+  --color-texto: #eae5dc;
+  --color-suave: #c2bfb6;
+  --color-apagado: #aba89f;
+  --color-destaque: #eae5dc;
+}
+
+input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  accent-color: var(--color-destaque);
 }
 
 body {
