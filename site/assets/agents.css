@@ -225,6 +225,21 @@
 .light {--linen:#191918;--border:#19191838;--visual-muted:#595957;background:#fff;color:#191918}
 .light :is(h2,h3) {color:#191918}
 .light.wa-section {border-top:0}
+/* Quem é a SHIFT, com a aprovação da Meta em destaque. */
+.about {padding-block:clamp(56px,7vw,104px)}
+.about-grid {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about h2 {margin:0;font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
+.about p {margin:24px 0 0;max-width:56ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.55;color:var(--visual-muted);text-wrap:pretty}
+.about .about-meta {padding:clamp(24px,3vw,40px);border-radius:8px;background:#191918}
+.about .about-meta h3 {margin:0;font-size:clamp(1.5rem,2.2vw,2.125rem);line-height:1.15;font-weight:500;letter-spacing:-.035em;color:#fff}
+.about .about-meta p {margin-top:16px;font-size:1.0625rem;color:#d2d2d0}
+.about + .light .proof {border-top:1px solid var(--border)}
+@media(max-width:760px) {
+  .about {padding-block:48px}
+  .about-grid {grid-template-columns:minmax(0,1fr)}
+  .about p {margin-top:16px}
+  .about .about-meta p {margin-top:12px;font-size:1rem}
+}
 /* O WhatsApp é a segunda ação: mesmo âmbar, em contorno. */
 .ai-home main .front-links a {justify-content:center;border-radius:8px!important;white-space:nowrap}
 .front-links a:not(.btn-primary) {border:2px solid var(--action);padding:0 22px}
