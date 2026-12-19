@@ -11,7 +11,7 @@ const cases = [
   ['operacao', 'conferencia', 'incerto', 'Ainda não medido', 'skip']
 ];
 try {
-  for (const width of [390, 1440]) {
+  for (const width of [375, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const errors = [], posts = [];
     let fail = false;
@@ -24,6 +24,17 @@ try {
     for (const name of routes) {
       await page.goto(new URL('../dist/' + name + '.html', import.meta.url).href);
       await page.evaluate(() => document.fonts.ready);
+      if (name === 'index') {
+        const steps = page.locator('.wa-tabs button');
+        assert.equal(await steps.count(), 4);
+        for (let i = 0; i < 4; i++) {
+          await steps.nth(i).click();
+          assert.equal(await page.locator('.wa-turn:visible').count(), 1);
+          assert.ok(await page.locator('#turno-' + i).isVisible());
+          assert.equal(await steps.nth(i).getAttribute('aria-pressed'), 'true');
+        }
+        assert.equal(posts.length, 0);
+      }
       assert.equal(await page.locator('h1').count(), 1, name);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ': horizontal overflow at ' + width);
     }

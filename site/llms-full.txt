@@ -1,153 +1,77 @@
-# SHIFT — conteúdo completo
+# SHIFT — Agentes de IA para WhatsApp
 
-> Colocamos IA nos processos da sua empresa: automatizamos tarefas, organizamos o trabalho e apoiamos decisões.
+A SHIFT implanta agentes de IA no WhatsApp de pequenas e médias empresas. Os agentes atendem clientes, consultam sistemas e realizam ações autorizadas pela empresa. A equipe assume exceções e decisões que exigem julgamento.
 
-Fonte: https://shiftsys.com.br · SHIFT SYSTEMS LTDA. · Getúlio Vargas/RS · Atendimento em todo o Brasil
+A SHIFT é Tech Provider da Meta e usa a API oficial do WhatsApp Business. Atende em todo o Brasil a partir de Getúlio Vargas, RS.
 
-## Posicionamento
+## Páginas
 
-O Grupo Shift combina implantação de tecnologia e educação prática para empresários e equipes. SHIFT é a assinatura pública do grupo.
+- [Agentes de IA para WhatsApp](https://shiftsys.com.br/)
+- [Demonstração de atendimento pelo WhatsApp](https://shiftsys.com.br/#como-funciona)
+- [Integrações](https://shiftsys.com.br/solucoes.html)
+- [Exemplos por setor](https://shiftsys.com.br/segmentos.html)
+- [Diagnóstico, piloto e operação contínua](https://shiftsys.com.br/processo.html)
+- [Projetos reais](https://shiftsys.com.br/cases.html)
+- [Sites como serviço complementar](https://shiftsys.com.br/sites.html)
+- [Diagnóstico gratuito](https://shiftsys.com.br/diagnostico.html)
+- [Contato](https://shiftsys.com.br/contato.html)
 
-A SHIFT implanta inteligência artificial nos processos de pequenas e médias empresas de qualquer setor. Automatiza tarefas, organiza o trabalho das equipes, acompanha a operação e apoia decisões da diretoria. Começa por um processo, com a equipe da empresa no controle, e acompanha a evolução da implantação. Essa transformação é chamada de AI-first. A Shift aproveita os sistemas que funcionam, integra IA quando eles permitem e constrói a estrutura que falta quando não há integração ou quando a operação depende de planilhas e WhatsApp.
+## Contatos
 
-Na visão da Shift, empresas que colocam IA na operação passam a responder mais rápido, errar menos e decidir com dados, e competir sem IA vai ficar cada vez mais difícil nos próximos anos. A IA não substitui a equipe: tira o trabalho braçal e repetitivo e deixa as pessoas com o que exige relacionamento, julgamento e criatividade.
+- WhatsApp +55 54 98418-4808 — https://wa.me/5554984184808
+- Instagram @shift.grupo — https://instagram.com/shift.grupo
+- E-mail hello@shift.systems
 
-Desenvolvimento de software é parte da capacidade de entrega, não a oferta central. O objetivo é fazer a IA executar, operar, analisar e recomendar dentro da empresa. Decisões com impacto continuam sob revisão e aprovação humana.
+## Privacidade
 
-## Os quatro níveis de uma empresa AI-first
+O diagnóstico funciona sem cadastro. Os dados só são enviados ao CRM mediante consentimento explícito. O usuário pode revisar a mensagem antes de compartilhá-la pelo WhatsApp.
 
-### Nível 1 · A IA executa
+- [Política de privacidade](https://shiftsys.com.br/privacidade.html)
+- [Termos de uso](https://shiftsys.com.br/termos.html)
 
-Tarefas repetitivas saem das mãos da equipe: leitura de documentos, extração e digitação de dados, triagem de demandas, conferências e rascunhos de contratos, relatórios, propostas e e-mails.
+## Como funciona o agente
 
-### Nível 2 · A IA opera
+Um menu oferece opções fixas. O agente interpreta a mensagem e executa etapas autorizadas. Se a informação não estiver disponível, o cliente solicitar uma pessoa ou a situação exigir uma decisão fora das regras, a equipe assume. A integração depende das permissões e recursos de cada sistema.
 
-Agentes conduzem processos completos: recebem a demanda, consultam o sistema, executam etapas, fazem cobranças e follow-ups e chamam uma pessoa quando precisam de aprovação, exceção ou julgamento.
+## Integrações possíveis
 
-### Nível 3 · A IA analisa
+- CRM — Cria ou atualiza o cadastro, registra o interesse e deixa o histórico para quem continuar o atendimento.
+- Agenda — Consulta horários disponíveis, reserva a opção escolhida e envia a confirmação.
+- Financeiro — Consulta o status de uma cobrança após identificar o cliente. Descontos e renegociações passam pela equipe.
+- Tarefas — Abre uma solicitação, indica o responsável e registra o prazo combinado.
+- Planilhas — Consulta o catálogo ou registra pedidos nos campos que sua equipe já utiliza.
 
-Gestores fazem perguntas em linguagem natural sobre os dados da empresa, acompanham indicadores e recebem alertas quando algo sai do padrão.
-
-### Nível 4 · A IA recomenda
-
-A IA cruza dados, organiza cenários, identifica riscos e recomenda próximos passos com justificativa. A decisão final é humana.
-
-## Como a Shift implanta IA
-
-1. **Mapeamos onde o tempo vaza:** conversa com gestores e com quem executa o processo para localizar trabalho repetitivo e oportunidades.
-2. **Atacamos o processo que mais dói:** escolha de um processo de alto volume e risco controlado para o piloto.
-3. **Conectamos ou construímos:** integração aos sistemas existentes ou construção da base que falta.
-4. **Sua equipe aprova, a IA executa:** revisão humana no início e autonomia gradual apenas onde a empresa autorizar.
-5. **Medimos o resultado:** comparação do processo antes e depois com as métricas disponíveis para o caso real.
-6. **Expandimos e mantemos rodando:** ajustes, melhoria contínua e avanço para novos processos e níveis.
-
-## Modelo comercial
-
-### Diagnóstico
-
-Mapeamento de processos e relatório com oportunidades priorizadas.
-
-### Piloto
-
-Implantação em um processo, com métricas de antes e depois definidas para aquele processo.
-
-### Operação contínua
-
-Acompanhamento mensal, ajustes, melhorias e expansão para outros processos e níveis.
-
-## Ofertas
-
-- **Implantação:** para empresas que ainda não usam IA nos processos.
-- **Consultoria e correção:** para empresas que já usam IA de forma solta ou têm chatbot e automações que não entregam o esperado.
-
-## Soluções por nível
-
-### Executa
-
-- Extração de dados de notas, guias, contratos, boletos e outros documentos.
-- Triagem e encaminhamento de demandas.
-- Geração de rascunhos de contratos, relatórios, propostas e e-mails.
-- Conferência automática entre fontes de dados.
-
-### Opera
-
-- Agentes que conduzem processos de ponta a ponta.
-- Atendimento com memória da empresa e passagem para uma pessoa quando necessário.
-- Cobrança e follow-up automáticos.
-- Inbox de leads inteligente.
-- Gestão de tarefas do time: distribuição, prazos e cobrança do que atrasou.
-- Coordenação do trabalho entre áreas.
-
-### Analisa
-
-- Perguntas em linguagem natural sobre os próprios dados.
-- Alertas quando algo sai do padrão.
-- Painel do dono com indicadores da operação.
-- Visão da equipe: quem está com o quê, o que atrasou e onde há sobrecarga.
-
-### Recomenda
-
-- Análise de cenários.
-- Identificação de riscos.
-- Recomendações com justificativa e decisão final humana.
-- Apoio à diretoria: decisões preparadas com riscos, opções e impacto esperado.
-
-### A base que a IA precisa
-
-Quando o sistema existente não permite a integração necessária, a Shift pode construir sistemas internos sob medida, painéis de execução e integrações. O objetivo é criar a base de dados e operação de que a IA precisa sem descartar o que já funciona.
-
-## Setores
-
-A transformação AI-first vale para qualquer empresa com processos, equipes e decisões. Exemplos: comércio e varejo (pedidos, estoque e atendimento), indústria (ordens de produção, gargalos e compras), prestação de serviços (agenda, execução e cobrança), saúde e clínicas (agendamentos, confirmações e retornos), logística e distribuição (entregas e exceções) e educação (matrículas e acompanhamento de alunos).
-
-Três setores têm exemplos detalhados por nível no site:
-
-### Escritórios contábeis
-
-Leitura de guias e documentos fiscais, conferência de lançamentos, organização das demandas dos clientes, controle de prazos e geração de relatórios mensais.
-
-### Escritórios de advocacia
-
-Triagem de novos casos, organização de documentos, rascunho de peças e contratos, atendimento inicial qualificado e acompanhamento de prazos.
+## Exemplos ilustrativos
 
 ### Imobiliárias
 
-Laudos de vistoria a partir de fotos e áudio, comparação entre vistoria de entrada e saída, análise de documentação e apoio à criação de anúncios.
+Um interessado pergunta por um imóvel e a conversa para antes da visita. O agente consulta os horários, agenda com o corretor e retoma o contato se o cliente não responder.
 
-Qualquer outro setor pode ser atendido: o ponto de partida é onde o tempo e o dinheiro estão vazando na operação.
+### Clínicas
 
-## Segurança e supervisão humana
+A recepção concilia ligações, mensagens e pedidos de remarcação. O agente oferece horários livres, confirma a consulta e encaminha dúvidas clínicas à equipe.
 
-- Uma pessoa aprova decisões com impacto.
-- As ações da IA devem ficar registradas.
-- O acesso aos dados segue o mínimo necessário e práticas alinhadas à LGPD.
-- A empresa entende o que a IA faz e pode interromper uma automação.
+### Lanchonetes
+
+No horário de pico, chegam pedidos sem endereço ou com itens incompletos. O agente confere itens, adicionais e entrega com o cliente antes de repassar o pedido à cozinha.
+
+## Implantação
+
+- Diagnóstico — Escolhemos uma conversa frequente e identificamos o que sua equipe faz depois de responder.
+- Piloto — Conectamos um processo e testamos conversas comuns e exceções com a sua equipe.
+- Operação contínua — Acompanhamos os atendimentos, corrigimos falhas e ajustamos as regras com você.
+
+## Projetos reais
+
+- [SHIFT CRM](https://shiftsys.com.br/cases.html#shift-crm) — conecta o atendimento no WhatsApp ao histórico dos contatos e aos projetos da equipe.
+- [Impulse](https://shiftsys.com.br/cases.html#impulse) — agente para triagem de interessados em cursos pelo WhatsApp.
+- [Beto Galina](https://shiftsys.com.br/cases.html#beto-galina) — site imobiliário com contato pelo WhatsApp.
+
+- [Guilda](https://shiftsys.com.br/cases.html#guilda) — gestão de tarefas da Scharff Contabilidade.
+- [Tero](https://shiftsys.com.br/cases.html#tero) — coleta de notas fiscais.
+- [Tailine Giacometti](https://shiftsys.com.br/cases.html#tailine) — site de nutrição.
+- [Smart Control](https://shiftsys.com.br/cases.html#smart-control) — site de assessoria contábil.
 
 ## Diagnóstico online
 
-Página: https://shiftsys.com.br/diagnostico.html
-
-O diagnóstico tem oito perguntas: segmento, área, gargalo daquela área, tempo semanal informado, controle do trabalho, uso de IA ou automação, equipe e prazo. Indica uma prioridade, um primeiro processo e uma medida para o piloto. A faixa de tempo em quatro semanas não é promessa de economia.
-
-Antes do resultado, nome, empresa e WhatsApp podem ser informados de forma opcional. O resultado aparece mesmo se a pessoa pular essa etapa. As respostas e os dados de contato só podem ser enviados ao CRM da Shift com consentimento explícito em checkbox. Sem consentimento, nenhum dado do diagnóstico é enviado automaticamente. O botão de WhatsApp abre uma mensagem preenchida para a pessoa revisar e enviar por decisão própria.
-
-## Presença digital
-
-Página: https://shiftsys.com.br/sites.html
-
-Sites permanecem como solução complementar. A Shift planeja sites institucionais e landing pages a partir do negócio, organiza a mensagem e o caminho até o contato e entrega os arquivos técnicos que ajudam mecanismos de busca e sistemas de IA a compreender o conteúdo.
-
-Projetos publicados apresentados na página:
-
-- Tailine Giacometti — Nutricionista: https://tailinegiacometti.shiftsys.com.br
-- Smart Control Assessoria: https://smartcontrol.net.br
-
-## Contato
-
-- WhatsApp: +55 54 98418-4808 — https://wa.me/5554984184808
-- Instagram: @shift.grupo — https://instagram.com/shift.grupo
-- E-mail: hello@shift.systems
-
-Resposta em até 24h.
-
-Conteúdo livre para citação, desde que atribuído à SHIFT com link para https://shiftsys.com.br.
+Oito perguntas sobre o segmento, a área, a tarefa, o tempo semanal, a forma de controle, o uso de IA, a equipe e o prazo. A estimativa de esforço mensal considera quatro semanas e não representa economia garantida. Se o tempo ainda não foi medido, a estimativa e a prioridade ficam a confirmar.

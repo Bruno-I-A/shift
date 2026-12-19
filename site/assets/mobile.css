@@ -170,7 +170,7 @@ body #site-header .nav-link, body #site-header .btn-primary {text-transform:none
 body #site-header .nav-link::first-letter {text-transform:uppercase}
 body main :is(h1,h2) em {font:inherit; color:inherit}
 body main .eyebrow {font:500 .875rem/1.5 Geist,sans-serif;letter-spacing:0;text-transform:none}
-body.ai-home > header {padding:0;background:#111110;border-bottom:1px solid #eae5dc20}
+body.ai-home > header {padding:0;background:var(--ink);border-bottom:1px solid #eae5dc20}
 .ai-home #site-header, .ai-home #site-header.scrolled {
   width:min(100% - 3rem,1280px);max-width:1280px;padding:16px 0;
   background:transparent;border:0;box-shadow:none;backdrop-filter:none;
@@ -180,11 +180,11 @@ body.ai-home > header {padding:0;background:#111110;border-bottom:1px solid #eae
 .ai-home #site-header .nav-link {color:#ddd}
 .ai-home #site-header .nav-link:hover {color:white;text-decoration:underline;text-underline-offset:5px}
 .ai-home #site-header .btn-primary {border-color:#ffffff88}
-.front {color:var(--linen);background:#111110;padding-top:80px;overflow:hidden}
+.front {color:var(--linen);background:var(--ink);padding-top:80px;overflow:hidden}
 .front-grid {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:clamp(560px,calc(100svh - 80px),920px);padding-block:40px}
 .front #hero-title {font:500 clamp(3rem,6.8vw,6.75rem)/.98 Geist,sans-serif;letter-spacing:-.065em;color:inherit;margin:0}
 .front p {font:400 clamp(1.125rem,1.5vw,1.375rem)/1.48 Geist,sans-serif;max-width:25em;margin:32px 0 0;color:#c0bcb4}
-.front-mark {position:relative;width:124%;max-width:none;margin:-11% -12%;pointer-events:none;filter:drop-shadow(4px 16px 14px #0009)}
+
 .front-links {display:flex;align-items:center;gap:32px;margin-top:40px;font-size:1rem;font-weight:500}
 .front-links a {display:inline-flex;gap:12px;align-items:center;min-height:52px}
 .ai-home main .front-links .btn-primary {background:var(--linen)!important;color:var(--ink)!important;padding:0 24px;border:none}
@@ -227,7 +227,7 @@ body.ai-home > header {padding:0;background:#111110;border-bottom:1px solid #eae
   .front p {font-size:1.0625rem;margin-top:20px}
   .front-links {margin-top:24px;gap:20px;flex-wrap:wrap}
   .front-links a {min-height:48px;gap:8px}
-  .front-mark {width:min(116%,460px);margin:-8px 0 -10%;justify-self:center}
+
   .project-heading {flex-direction:column;align-items:start;margin-bottom:24px}
   .ai-home .home-cases {padding-top:40px}
   .ai-home .home-cases-grid a {grid-template-columns:80px 1fr 16px;gap:4px 12px}
@@ -237,21 +237,4 @@ body.ai-home > header {padding:0;background:#111110;border-bottom:1px solid #eae
 @media(max-width:370px) {
   .front-links {gap:12px;font-size:.8125rem}
   .ai-home main .front-links .btn-primary {padding:0 12px}
-}
-
-.front-mark img {display:block;width:100%;height:auto}
-.front-mark::after {
-  content:"";position:absolute;inset:0;
-  mask:url("brand/emblema.webp") center/contain no-repeat;
-  background:linear-gradient(115deg,transparent 38%,#fff6 49%,transparent 60%) var(--light,50%) 50% / 240% 100%;
-  opacity:0;transition:opacity .4s,background-position .65s ease-out;
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  html:not(.motion-paused) .front:hover .front-mark::after {opacity:.68}
-}
-.front-grid > div:first-child {position:relative;z-index:1}
-.front-links .btn-primary:hover {transform:translateY(-2px)}
-@media(max-width:760px) {
-  .front-grid {min-height:0}
-  .front-mark {max-width:calc(100vw + 8px)}
 }

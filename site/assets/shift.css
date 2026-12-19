@@ -1,7 +1,6 @@
 /* Shift — identidade comum ao institucional e ao diagnóstico */
 :root {
-  --ink:#111110;
-  --surface:#191918;
+  --surface:var(--ink);
   --border:#eae5dc29;
   --visual-muted:#bcb8af;
   --measure:min(1280px,100% - 3rem);
@@ -96,7 +95,7 @@ body .sector-links .segment-pick:hover .segment-pick-label {color:white}
 #portfolio {scroll-margin-top:120px}
 /* Portfólio */
 body .casebook {width:var(--measure);max-width:1280px;padding:136px 0 80px}
-.folio-head,.service-intro {display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:32px}
+.folio-head,.service-intro {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:32px}
 .folio-head .relief,.service-intro .relief {max-width:280px;justify-self:end}
 body .case-index {gap:8px 28px;border-block:1px solid var(--border);padding:12px 0}
 body .case-index a {font:450 1rem/1.4 Geist,sans-serif;color:var(--linen);border:0;padding:12px 0}
@@ -113,7 +112,7 @@ body.cinema-inner .service-intro h1 {font-size:clamp(2.5rem,5vw,4.5rem);max-widt
 .page-contato .grid>a::after {content:'↗';position:absolute;right:24px;top:32px;font-size:1.375rem}
 .page-contato .grid>a .font-mono {font:450 .9375rem/1.5 Geist,sans-serif;text-transform:none;letter-spacing:0}
 .page-contato .grid>a p {font-size:1rem;line-height:1.5}
-body.page-diagnostico .service-intro {width:min(768px,100% - 3rem);grid-template-columns:1fr 20%;padding:128px 0 8px}
+body.page-diagnostico .service-intro {width:min(768px,100% - 3rem);padding:128px 0 8px}
 body.page-diagnostico .service-intro h1 {font-size:clamp(2.25rem,4vw,3.5rem)}
 body.page-diagnostico .service-intro p {font-size:1rem;margin-top:16px}
 body.page-diagnostico main .glass-strong {padding:clamp(20px,3vw,40px);border-radius:4px}
