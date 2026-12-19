@@ -72,6 +72,8 @@ describe("ponte oficial da Meta e base de conhecimento", () => {
     ["sou contador, tenho um escritório de contabilidade", "Escritórios de contabilidade"],
     ["dá pra integrar com o meu CRM e a agenda?", "Integrações com sistemas e planilhas"],
     ["como funciona?", "Como o agente funciona"],
+    ["o que é um agente de IA?", "Como o agente funciona"],
+    ["Oi! Quero ver como funciona um atendimento com IA.", "Como o agente funciona"],
     ["vai substituir meu funcionário?", "Dúvidas comuns antes de contratar"],
     ["posso testar antes?", "Dúvidas comuns antes de contratar"],
     ["e se a IA errar?", "Dúvidas comuns antes de contratar"],

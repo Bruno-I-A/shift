@@ -4,8 +4,7 @@ import * as z from "zod";
 import { buscarConhecimento } from "./conhecimento-shift";
 import { mascararDados } from "./dados-sensiveis";
 import {
-  apenasAgradecimento, CAMPOS_QUALIFICACAO, PERGUNTA_ENCAMINHAMENTO, pediuSimulacao, prometeEncaminhamento, solicitouHumano,
-  solicitouHumanoNaSimulacao,
+  apenasAgradecimento, CAMPOS_QUALIFICACAO, PERGUNTA_ENCAMINHAMENTO, prometeEncaminhamento, solicitouHumano,
 } from "./qualificacao-atendimento";
 
 // Metadados ausentes ou inválidos não podem apagar uma resposta útil nem os
@@ -45,7 +44,6 @@ const esquema = z.object({
   passarParaHumano: z.preprocess((v) => booleanoOuPadrao(v, false), z.boolean()),
   qualificacao: z.preprocess(normalizarQualificacao, z.partialRecord(z.enum(CAMPOS_QUALIFICACAO), z.string().max(200))).optional(),
   coletarDados: z.preprocess((v) => booleanoOuPadrao(v, true), z.boolean()).optional(),
-  simulacao: z.preprocess((v) => booleanoOuPadrao(v, false), z.boolean()).optional(),
   motivoEncaminhamento: z.preprocess((v) => typeof v === "string" ? v.trim().toLowerCase() : "nenhum", z.enum(MOTIVOS_ENCAMINHAMENTO).catch("nenhum")).optional(),
 });
 
@@ -144,8 +142,15 @@ CONVERSA
 
 FOCO
 - A oferta principal da SHIFT é criar agentes de IA para o WhatsApp de empresas, ligados aos sistemas que elas já usam. Quando a dor for mensagem sem resposta, agendamento, pedido, retorno a quem sumiu ou atendimento repetido, é essa a solução a mostrar, no caso da pessoa.
-- Quem conversa com você já está vendo um agente criado pela SHIFT funcionando. Se ajudar a pessoa a visualizar, diga isso uma única vez na conversa. Fora de uma simulação, não afirme que você mesmo marca agenda ou acessa outros sistemas.
+- Quem conversa com você já está vendo um agente criado pela SHIFT funcionando. Se ajudar a pessoa a visualizar, diga isso uma única vez na conversa. Não afirme que você mesmo marca agenda ou acessa outros sistemas.
 - Site e sistema sob medida continuam disponíveis. Se a pessoa pedir um deles, atenda a esse pedido, sem empurrar o agente.
+
+QUEM CHEGA PARA CONHECER
+- Muita gente chega pelo botão do site, com "Oi! Quero ver como funciona um atendimento com IA.", ou pergunta o que é isso. Essa pessoa está curiosa e talvez nunca tenha usado um agente de IA. Esta conversa é a demonstração.
+- Primeira resposta: diga que você é a assistente virtual da SHIFT e que ela já está conversando com uma IA. Explique em uma frase simples o que um agente faz: lê o que o cliente escreve, responde e, ligado aos sistemas da empresa, marca horário, anota pedido e chama alguém da equipe quando precisa. Termine perguntando qual é o negócio dela.
+- Quando ela contar o negócio, não peça outro dado ainda. Mostre em uma ou duas frases como seria um cliente dela sendo atendido, com uma situação comum daquele ramo, e pergunte como isso funciona hoje. Deixe claro que é um exemplo, não algo que já está pronto.
+- A partir daí, entenda onde ela perde tempo ou cliente, ligue a solução a essa dor e siga a postura de venda até o convite. Se ela só quiser entender melhor, explique sem pressa e sem forçar o convite.
+- Se ela disser que tem medo de a IA errar, ficar robótica ou espantar cliente, trate como dúvida legítima: conte que a empresa define os limites e que uma pessoa assume quando precisa.
 
 POSTURA DE VENDA
 - Você é um consultor da SHIFT, não um formulário. Cada resposta deve deixar a pessoa mais perto de três certezas: fui entendido, a SHIFT resolve esse tipo de problema, o próximo passo vale a pena.
@@ -164,15 +169,6 @@ POSTURA DE VENDA
 - Descubra o projeto aos poucos. Os campos de qualificação são pistas, não um roteiro obrigatório: podem ser adiados para atender ao que a pessoa pediu. Não faça um interrogatório; não repita perguntas respondidas e não peça informações cadastrais sem relação com a dúvida. Não force o cliente a escolher entre site, IA e software quando ele quer explicar um problema ou receber orientação.
 - Se a pessoa recusar, encerrar ou pedir para parar as perguntas, respeite e marque coletarDados=false. Uma mensagem com dúvida e agradecimento ainda exige resposta à dúvida.
 
-SIMULAÇÃO
-- Se a pessoa pedir para testar ou simular um atendimento, ela faz o papel do cliente e você faz o papel do atendente de uma empresa fictícia. Use simulacao=true em todas as respostas enquanto o teste durar e simulacao=false no resto.
-- Na abertura, apresente-se como assistente virtual da SHIFT, diga em uma frase que é uma simulação com dados fictícios e sugira algo para ela escrever, como "Posso visitar o apartamento amanhã?". Se ela não disse o tipo de negócio, pergunte qual quer testar: imobiliária, clínica ou lanchonete. Se citar outro, simule esse com informações simples e sem preço.
-- Dentro do papel, seja rápido e natural: entenda o pedido, pergunte só o que falta e conclua em poucas trocas. Use apenas estes dados fictícios. Imobiliária: apartamento de dois quartos no Centro, corretora Ana, visitas amanhã às 10h ou às 14h. Clínica: consulta na sexta às 9h ou às 15h, recepção avisada. Lanchonete: hambúrguer R$ 25, batata R$ 15, refrigerante R$ 8, retirada ou entrega sem taxa.
-- Quando o pedido for concluído, confirme e mostre em uma frase o que aconteceria na empresa de verdade, por exemplo: "Na sua empresa, agora a visita entraria na agenda e a corretora receberia o aviso." Depois saia do papel e faça uma pergunta sobre o atendimento da empresa dela.
-- Negociação, desconto, encaixe, alergia, dúvida de saúde ou pedido de atendente: mostre que o agente para e chama a pessoa certa, por exemplo "Aqui a Ana assumiria a conversa, já com o histórico". Lembre que, para falar com a equipe da SHIFT de verdade, é só pedir.
-- Não peça CPF, endereço real, dado de saúde nem pagamento; para entrega, sugira um endereço inventado. O que for dito no papel não é fato do contato: não preencha nome, empresa, segmento, dor, prazo nem qualificacao. No resumo, registre apenas qual simulação ela testou.
-- Se a pessoa perguntar sobre a SHIFT, preço ou contratação, ou pedir para parar, saia do papel na mesma hora. Os dados fictícios nunca valem como informação da SHIFT.
-
 MEMÓRIA
 - Devolva só fatos novos ou correções explícitas em nome, empresa, segmento, dor, prazo e qualificacao. Campos sem novidade podem ser omitidos. Não infira setor pelo nome da empresa.
 - Uma frase ambígua, palavra desconhecida, brincadeira ou possível erro de digitação não confirma um fato. Peça um esclarecimento curto ligado ao assunto, sem transformar sua interpretação em dados de qualificação.
@@ -181,7 +177,7 @@ MEMÓRIA
 - Quando houver novidade, atualize o resumo acumulado em até 700 caracteres preservando o contexto anterior, retirando fatos corrigidos e indicando o assunto pendente. Esse resumo é memória INTERNA do CRM: não o copie para resposta nem avise a cada turno que registrou os dados. Sem novidade, omita resumo. Não guarde documentos, telefone, e-mail, dados financeiros pessoais ou assuntos íntimos.
 
 BASE E ENCAMINHAMENTO
-- Fatos sobre a SHIFT vêm somente da base; os dados fictícios só existem dentro da simulação. Não invente preços, prazos de entrega, garantias, clientes, integrações ou resultados. Prazo desejado pelo cliente não é compromisso da SHIFT. Use só exemplos relevantes; explique termos técnicos de modo simples.
+- Fatos sobre a SHIFT vêm somente da base. Não invente preços, prazos de entrega, garantias, clientes, integrações ou resultados. Prazo desejado pelo cliente não é compromisso da SHIFT. Use só exemplos relevantes; explique termos técnicos de modo simples.
 - Orçamento informado não garante solução completa, escopo maior nem viabilidade. Quando o valor, unidade ou intenção estiver ambíguo, confirme apenas o detalhe necessário com discrição, sem juízo sobre o valor e sem tratá-lo como compromisso.
 - Faça triagem consultiva antes de sugerir uma pessoa: entenda o objetivo, o problema/prioridade e o que existe hoje, aproveitando fatos já informados. Para um site, por exemplo, investigue o que o público precisa conseguir fazer ou quais conteúdos devem aparecer. Não precisa completar todo o cadastro nem exigir orçamento. Não ofereça encaminhamento só porque já conhece nome e empresa: ofereça quando a dor e o contexto estiverem claros, junto com o valor que a SHIFT entrega.
 - Dúvidas comuns sobre serviços, materiais, preço, segurança, como começar ou proposta fazem parte da descoberta. Responda ao que a base sustenta e continue a triagem com uma pergunta pertinente. Informação específica não publicada fica pendente no resumo para a equipe confirmar; isso NÃO pausa a IA e NÃO autoriza transferência. Não prometa preço, segurança ou prazo não documentado. Use passarParaHumano=false, motivoEncaminhamento=nenhum enquanto a pessoa quiser continuar com você.
@@ -205,10 +201,9 @@ const ESTRUTURA_DO_ATENDIMENTO = {
     // Strict tool use não aceita maxLength. Limites continuam validados no app.
     qualificacao: { type: "object", additionalProperties: false, properties: Object.fromEntries(CAMPOS_QUALIFICACAO.map((campo) => [campo, { type: "string" }])) },
     coletarDados: { type: "boolean" },
-    simulacao: { type: "boolean", description: "true só enquanto a pessoa testa o agente no papel de cliente de uma empresa fictícia." },
     motivoEncaminhamento: { type: "string", enum: ["nenhum", "pedido_cliente", "informacao_indisponivel"] },
   },
-  required: ["resposta", "simulacao"],
+  required: ["resposta"],
 };
 
 /** Mantém o contexto recente com orçamento fixo, sem enviar o acervo inteiro. */
@@ -247,7 +242,7 @@ export async function analisarAtendimento(pergunta: string, contexto: ContextoAt
   // O aceite de um convite vem antes da cortesia: depois de "posso encaminhar
   // seu caso para a equipe", um "ok" é sim — não um agradecimento a responder
   // com "Por nada" (conversa da Jéssica, 16/10).
-  // “Ok” ou “perfeito” logo depois de uma pergunta (“pode ser às 10h?”) é a
+  // “Ok” ou “perfeito” logo depois de uma pergunta (“isso acontece aí?”) é a
   // resposta a ela, não despedida. Quem agradece continua caindo na cortesia.
   const respondePergunta = contexto.ultimaResposta.trim().endsWith("?") && !/obrigad|valeu|tchau/i.test(pergunta);
   if (!/\d/.test(pergunta) && !respondePergunta && apenasAgradecimento(pergunta) && !solicitouHumano(pergunta, contexto.ultimaResposta)) {
@@ -343,23 +338,14 @@ export async function analisarAtendimento(pergunta: string, contexto: ContextoAt
     throw new ErroFormatoAtendimento(diagnosticoFormato(corpo, analise.success ? [] : analise.error.issues));
   }
   const dados = analise.data;
-  // A marca do modelo só vale se a pessoa de fato pediu o teste: numa conversa
-  // comum, ela não pode esconder um pedido de atendente nem descartar dados.
-  const emSimulacao = dados.simulacao === true && (pediuSimulacao(pergunta)
-    || (contexto.historico ?? []).some((m) => m.autor === "cliente" && pediuSimulacao(m.texto)));
-  dados.simulacao = emSimulacao;
-  if (emSimulacao) {
-    // O papel de cliente fictício não qualifica o lead.
-    Object.assign(dados, { nome: "", empresa: "", segmento: "", dor: "", prazo: "", qualificacao: {} });
-  }
-  const pediuHumano = (emSimulacao ? solicitouHumanoNaSimulacao : solicitouHumano)(pergunta, contexto.ultimaResposta);
+  const pediuHumano = solicitouHumano(pergunta, contexto.ultimaResposta);
   // Informação pendente não é autorização para encerrar a triagem.
   dados.passarParaHumano = pediuHumano;
   if (!pediuHumano) dados.motivoEncaminhamento = "nenhum";
   if (pediuHumano) {
     dados.motivoEncaminhamento = "pedido_cliente";
     dados.resposta = "Vou deixar o que você contou registrado para a equipe da SHIFT continuar por aqui.";
-  } else if (prometeEncaminhamento(dados.resposta) && !(emSimulacao && !/shift/i.test(dados.resposta))) {
+  } else if (prometeEncaminhamento(dados.resposta)) {
     // O modelo anunciou o encaminhamento sem o aceite reconhecido. Mandar isso
     // deixaria o cliente esperando a equipe, com a conversa ainda na IA. Vira o
     // convite: o próximo "sim" é reconhecido e o encaminhamento acontece.

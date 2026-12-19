@@ -8,7 +8,7 @@ A SHIFT é Tech Provider da Meta e usa a API oficial do WhatsApp Business. Atend
 
 - [Agentes de IA para WhatsApp](https://shiftsys.com.br/)
 - [Demonstração de atendimento pelo WhatsApp](https://shiftsys.com.br/#conversa)
-- [Teste de atendimento: a pessoa faz o papel do cliente em uma simulação no WhatsApp, com dados fictícios](https://shiftsys.com.br/#conversa)
+- [Teste de atendimento: conversa com o agente de IA da própria SHIFT no WhatsApp](https://shiftsys.com.br/#conversa)
 - [Como o agente funciona](https://shiftsys.com.br/#como-funciona)
 - [Integrações](https://shiftsys.com.br/solucoes.html)
 - [Exemplos por setor](https://shiftsys.com.br/segmentos.html)

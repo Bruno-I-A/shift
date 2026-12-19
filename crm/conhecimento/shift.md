@@ -18,6 +18,8 @@ A SHIFT fica em Getúlio Vargas, RS, e atende em todo o Brasil.
 
 ## Como o agente funciona
 
+O que é um agente de IA: um programa de inteligência artificial que conversa por escrito como um atendente. Ele lê a mensagem, entende o que a pessoa quer e responde com as informações que a empresa liberou.
+
 O cliente escreve do jeito dele, e o agente entende o pedido. Um menu automático só oferece opções fixas, do tipo "digite 1". O agente interpreta a mensagem, pergunta o que falta e faz a próxima etapa.
 
 Exemplo ilustrativo de uma imobiliária: o cliente pede para ver um apartamento amanhã. O agente consulta os horários livres da corretora, oferece dois, marca o escolhido na agenda e salva o contato no CRM. A corretora recebe o aviso. Quando o cliente pergunta se pode dar o carro de entrada, o agente para de responder e passa a conversa para ela, com o histórico.
@@ -114,7 +116,7 @@ Os setores desta lista são possibilidades de uso, não clientes da SHIFT.
 - **E se a IA errar?** Ela pode errar. Por isso combinamos antes quando ela deve parar e chamar uma pessoa. A equipe pode assumir, corrigir o registro e revisar a regra que causou o erro.
 - **Vou precisar trocar meu sistema?** Primeiro avaliamos a conexão com o que a empresa já usa. Se algum sistema não permitir, explicamos o limite e combinamos como a equipe dá continuidade.
 - **Posso continuar usando o WhatsApp no celular?** No projeto da Impulse, a equipe continua no WhatsApp Business do celular e o CRM acompanha tudo. Para o número de outra empresa, a equipe da SHIFT confere antes.
-- **Posso ver funcionando?** O atendimento da SHIFT no WhatsApp já é feito por um agente criado pela SHIFT. Dá para testar aqui mesmo: a pessoa faz o papel do cliente de uma imobiliária, clínica ou lanchonete fictícia. O site também mostra conversas de exemplo em https://shiftsys.com.br.
+- **Posso ver funcionando?** O atendimento da SHIFT no WhatsApp já é feito por um agente criado pela SHIFT. Conversar com ele é um jeito de testar como é um atendimento com IA. O site também mostra conversas de exemplo em https://shiftsys.com.br.
 
 ## Segurança, privacidade e LGPD
 

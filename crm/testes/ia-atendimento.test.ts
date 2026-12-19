@@ -291,6 +291,25 @@ describe("resposta com RAG", () => {
     expect(envio).not.toHaveBeenCalled();
   });
 
+  it("ok depois de uma pergunta é resposta, não despedida", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "teste");
+    const envio = vi.fn(async () => Response.json({ content: [{ type: "tool_use", name: "registrar_atendimento", input: { resposta: "Então o agente já pode marcar essa visita." } }] }));
+    vi.stubGlobal("fetch", envio);
+    const resultado = await analisarAtendimento("certo", contexto({ ultimaResposta: "O cliente pede a visita pelo WhatsApp?" }));
+    expect(resultado.resposta).toBe("Então o agente já pode marcar essa visita.");
+    expect(envio).toHaveBeenCalledOnce();
+  });
+
+  it("a mensagem do botão do site encontra a explicação do agente e o roteiro de quem quer conhecer", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "teste");
+    const envio = vi.fn<(url: string, opcoes: RequestInit) => Promise<Response>>(async () => Response.json({ content: [{ type: "tool_use", name: "registrar_atendimento", input: { resposta: "Oi! Qual é o seu negócio?" } }] }));
+    vi.stubGlobal("fetch", envio);
+    await analisarAtendimento("Oi! Quero ver como funciona um atendimento com IA.", contexto());
+    const corpo = JSON.parse(String(envio.mock.calls[0][1].body));
+    expect(corpo.messages[0].content).toContain("[1] Como o agente funciona");
+    expect(corpo.system[0].text).toContain("Oi! Quero ver como funciona um atendimento com IA.");
+  });
+
   it("preserva uma pergunta contextual e não acrescenta outra pergunta fixa", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "teste");
     vi.stubEnv("ANTHROPIC_MODEL", "modelo-de-teste");
