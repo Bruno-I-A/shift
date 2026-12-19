@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Consulta } from "@/lib/consulta";
@@ -50,7 +52,49 @@ describe("ponte oficial da Meta e base de conhecimento", () => {
     const trechos = buscarConhecimento("Vocês trabalham com indústria?");
     expect(trechos[0].texto).toMatch(/indústria/i);
     expect(trechos[0].fonte).toMatch(/^https:\/\/shiftsys\.com\.br/);
-    expect(buscarConhecimento("Qual é o preço exato de R$ 123?", 1)).toEqual([]);
+    expect(buscarConhecimento("xyzzy plugh", 1)).toEqual([]);
+  });
+
+  // O agente recebe só dois trechos por resposta: o assunto certo tem de vir primeiro.
+  it.each([
+    ["Quanto custa?", "Modelo comercial: preço, prazo e desconto"],
+    ["Qual é o preço exato de R$ 123?", "Modelo comercial: preço, prazo e desconto"],
+    ["dá desconto?", "Modelo comercial: preço, prazo e desconto"],
+    ["tem mensalidade?", "Modelo comercial: preço, prazo e desconto"],
+    ["quanto tempo leva pra ficar pronto?", "Modelo comercial: preço, prazo e desconto"],
+    ["tenho uma imobiliária, serve pra mim?", "Imobiliárias e corretores"],
+    ["sou corretor de imóveis", "Imobiliárias e corretores"],
+    ["trabalho numa clínica odontológica", "Clínicas, consultórios e agendamento"],
+    ["perco muito tempo remarcando consulta de paciente", "Clínicas, consultórios e agendamento"],
+    ["tenho uma lanchonete", "Lanchonetes, restaurantes e pedidos"],
+    ["recebo pedido de pizzaria pelo zap", "Lanchonetes, restaurantes e pedidos"],
+    ["tenho uma escola de inglês", "Escolas, cursos e matrículas"],
+    ["sou contador, tenho um escritório de contabilidade", "Escritórios de contabilidade"],
+    ["dá pra integrar com o meu CRM e a agenda?", "Integrações com sistemas e planilhas"],
+    ["como funciona?", "Como o agente funciona"],
+    ["vai substituir meu funcionário?", "Dúvidas comuns antes de contratar"],
+    ["e se a IA errar?", "Dúvidas comuns antes de contratar"],
+    ["e a LGPD? meus dados ficam seguros?", "Segurança, privacidade e LGPD"],
+    ["quais projetos vocês já fizeram?", "Projetos feitos pela SHIFT"],
+    ["vocês fazem site?", "Sites e sistemas sob medida"],
+    ["onde vocês ficam? qual o instagram?", "Contato"],
+    ["uso tudo em planilha, funciona?", "Integrações com sistemas e planilhas"],
+    ["tenho um restaurante com delivery", "Lanchonetes, restaurantes e pedidos"],
+    ["sou dentista", "Clínicas, consultórios e agendamento"],
+    ["vocês são parceiros da Meta?", "Posicionamento"],
+    ["tenho uma loja de roupas", "Outros setores"],
+    ["vocês trabalham com indústria?", "Outros setores"],
+    ["preciso de um sistema sob medida", "Sites e sistemas sob medida"],
+  ])("leva a pergunta %s ao trecho %s", (pergunta, titulo) => {
+    expect(buscarConhecimento(pergunta, 2)[0]?.titulo).toBe(titulo);
+  });
+
+  it("mantém a base no foco atual, sem preço inventado e sem seção cortada", () => {
+    const texto = readFileSync("conhecimento/shift.md", "utf8");
+    expect(texto).not.toMatch(/AI-first|Shift Systems|shift_systemss|N[ií]vel \d|R\$/);
+    // Sem coincidência nenhuma, o atendimento cai nesta seção.
+    expect(buscarConhecimento("posicionamento", 1)[0].titulo).toBe("Posicionamento");
+    for (const secao of texto.split(/(?=^## )/m).slice(1)) expect(secao.length).toBeLessThan(3000);
   });
 
   it("envia texto pela Cloud API com o número configurado", async () => {

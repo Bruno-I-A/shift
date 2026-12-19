@@ -14,7 +14,7 @@ interface Contato {
   qualificacao?: Record<string, string>;
 }
 
-export const PERGUNTA_ENCAMINHAMENTO = "Posso encaminhar esse resumo à equipe da Shift para continuar com você?";
+export const PERGUNTA_ENCAMINHAMENTO = "Posso encaminhar esse resumo à equipe da SHIFT para continuar com você?";
 
 /** A próxima pergunta usa todos os fatos conhecidos, inclusive os desta mensagem. */
 export function proximaPergunta(contato: Contato): string {

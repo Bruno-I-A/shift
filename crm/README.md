@@ -63,8 +63,8 @@ o recebimento de conversas já iniciadas e o envio manual continuam funcionando.
 O primeiro contato já cria ou associa o lead e entra na fila de atendimento,
 sem aviso de privacidade nem exigência de responder SIM. A IA se identifica
 brevemente como assistente virtual na primeira interação. A cada pergunta,
-busca trechos de `conhecimento/shift.md` (cópia versionada de
-`../site/llms-full.txt`) e envia esses trechos, o histórico recente e as mensagens mascaradas
+busca até dois trechos de `conhecimento/shift.md` (texto próprio, escrito a partir
+do que o site publica) e envia esses trechos, o histórico recente e as mensagens mascaradas
 para a Messages API da Anthropic. O Claude responde e extrai nome, empresa, setor,
 dor e prazo quando foram informados. Nome + dor + empresa ou setor levam o
 lead à etapa **Qualificado**. Sem base para responder ou em falha da IA, o
@@ -205,8 +205,11 @@ WhatsApp.
    painel → **Assumir atendimento**. Se algo falhar, retire a variável para
    parar o agente e continue o atendimento manualmente.
 
-Para atualizar a base quando o site mudar: copie `site/llms-full.txt` para
-`crm/conhecimento/shift.md`, revise e reimplante o CRM.
+Para atualizar a base quando o site mudar: leve a mudança para a seção
+correspondente de `crm/conhecimento/shift.md`, rode `testes/whatsapp.test.ts` (confere
+se cada pergunta comum acha o trecho certo) e reimplante o CRM. Não copie o
+`site/llms-full.txt` por cima: a base é dividida por assunto, porque o agente só
+recebe dois trechos por resposta.
 
 ## Instagram
 
