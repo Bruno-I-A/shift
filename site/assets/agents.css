@@ -252,5 +252,16 @@
   .ai-home main .signal .front-links a {flex:1 1 auto;padding-inline:10px}
 }
 @media(max-width:420px) {.wa-section .front-links {justify-items:stretch}}
+/* Conversa de exemplo no resultado do diagnóstico. */
+.result-chat {display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:32px 0;padding:clamp(16px,3vw,24px);border:1px solid var(--border);border-radius:8px;background:#101311}
+.result-chat p {margin:0}
+.result-chat .result-chat-note {font-size:.875rem;color:var(--visual-muted)}
+.result-chat :is(.from-client,.from-agent) {max-width:min(88%,40ch);padding:12px 16px;font-size:1rem;line-height:1.4;color:#fff;background:#292d2b;border-radius:4px 16px 16px}
+.result-chat .from-agent {align-self:end;background:#124d39;border-radius:16px 4px 16px 16px}
+.result-chat .result-chat-done {width:100%;margin-top:4px;padding-top:16px;border-top:1px solid var(--border);font-size:1rem;font-weight:500;color:#fff}
+/* O título recebe o foco só para o leitor de tela anunciar a etapa. */
+.page-diagnostico .quiz-step h2:focus {outline:none!important}
+.page-diagnostico .result-grid:has(#result-alert-block[hidden]) {grid-template-columns:minmax(0,1fr)}
+.page-diagnostico #result-bottleneck {font-size:1.125rem;line-height:1.4;font-weight:500}
 /* Símbolos internos em linhas, com a mesma silhueta dos originais. */
 .ai-hero .relief {filter:none;position:relative;isolation:isolate}

@@ -75,4 +75,4 @@ No horário de pico, chegam pedidos sem endereço ou com itens incompletos. O ag
 
 ## Diagnóstico online
 
-Oito perguntas sobre o segmento, a área, a tarefa, o tempo semanal, a forma de controle, o uso de IA, a equipe e o prazo. A estimativa de esforço mensal considera quatro semanas e não representa economia garantida. Se o tempo ainda não foi medido, a estimativa e a prioridade ficam a confirmar.
+Oito perguntas sobre o WhatsApp da empresa: tipo de negócio, o que o cliente mais procura, onde a conversa trava, tempo semanal, onde o combinado é registrado, respostas automáticas em uso, quantas pessoas respondem e prazo. O resultado mostra por onde começar, uma conversa de exemplo e o que fica com a equipe. A estimativa de tempo mensal considera quatro semanas e não representa economia garantida. Se o tempo ainda não foi medido, a estimativa e a prioridade ficam a confirmar.
