@@ -9,7 +9,7 @@ A SHIFT conecta o atendimento no WhatsApp ao CRM, à agenda, ao financeiro, às 
 - segmentos.html traz exemplos de imobiliária, clínica e lanchonete.
 - processo.html descreve diagnóstico, piloto e operação contínua.
 - cases.html, sites.html e contato.html reúnem o portfólio, o serviço complementar e os contatos.
-- diagnostico.html mantém as oito perguntas adaptativas e o consentimento antes de qualquer envio ao CRM.
+- diagnostico.html mantém as quatro perguntas adaptativas e o consentimento antes de qualquer envio ao CRM.
 - privacidade.html, termos.html e 404.html completam as onze rotas.
 
 ## Desenvolvimento

@@ -52,7 +52,6 @@ try {
       assert.equal(await page.locator('#pain-options .picked').count(), 0);
       await click(pain);
       await click(time);
-      for (const value of ['digitado', 'menu', '2-5', 'agora']) await click(value);
       if (mode === 'skip') await page.locator('#lead-skip').click();
       else {
         if (mode !== 'no-consent') {
