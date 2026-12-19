@@ -70,7 +70,7 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
   .front .front-links .btn-primary,#convite .front-links .btn-primary {width:100%;justify-content:space-between}
 
 }
-/* A demonstração usa a mesma superfície da página. O verde identifica ações. */
+/* A demonstração usa a mesma superfície da página. O verde só aparece dentro da conversa. */
 :root {--signal:#70dfad}
 .signal {padding-top:80px;border-bottom:1px solid var(--border)}
 .signal-grid {
@@ -89,7 +89,7 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
 .signal-copy>small {display:block;color:var(--visual-muted);font-size:.875rem;margin-top:16px}
 .signal .front-links {gap:24px;flex-wrap:wrap;margin-top:32px}
 .ai-home main .signal .btn-primary {
-  background:var(--signal)!important;color:var(--ink)!important;border-radius:8px!important
+  border-radius:8px!important
 }
 .signal .front-links a:hover {text-decoration:underline;text-underline-offset:4px}
 .wa-demo {display:grid;justify-items:center;gap:12px}
@@ -116,7 +116,8 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
   width:100%;border-top:1px solid var(--border);margin-top:auto;padding:16px 4px 0;
   display:flex;align-items:center;gap:12px
 }
-.receipt svg,.signal-nav svg {flex:none;width:20px;height:20px;color:var(--signal)}
+.receipt svg,.signal-nav svg {flex:none;width:20px;height:20px}
+.receipt svg {color:var(--signal)}
 .receipt strong {font-size:1rem;font-weight:500}
 .device:after {content:"";display:block;width:100px;height:4px;background:#989b96;margin:8px auto -4px;border-radius:4px}
 .wa-tabs {display:flex;justify-content:space-between;gap:12px;width:min(100%,352px)}
@@ -124,7 +125,7 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
   font-size:.9375rem;cursor:pointer;min-height:44px;padding:8px 0;
   border-bottom:2px solid transparent;color:var(--visual-muted)
 }
-.wa-tabs button[aria-pressed=true] {color:var(--linen);border-color:var(--signal)}
+.wa-tabs button[aria-pressed=true] {color:var(--linen);border-color:var(--linen)}
 .wa-tabs button:hover {color:var(--linen)}
 @media(prefers-reduced-motion:no-preference) {
   html:not(.motion-paused) .wa-turn {animation:conversation-enter .2s ease-out}
@@ -135,18 +136,35 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
 .proof-heading {margin-bottom:32px}
 .proof-heading h2 {font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
 .proof-heading a {color:var(--linen);padding-block:12px;text-decoration:underline;text-underline-offset:4px}
-.work-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px}
-.work-grid a {grid-column:span 2}
-.work-grid a:nth-child(-n+4) {grid-column:span 3}
+.work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
 .work-grid img {width:100%;height:auto;aspect-ratio:1000/630;object-fit:cover}
 .work-grid a>div {border:1px solid var(--border);overflow:hidden;border-radius:8px}
-.work-grid a:hover>div {border-color:var(--signal)}
+.work-grid a:hover>div,.work-list a:hover img {border-color:var(--linen)}
 .work-grid h3 {margin:16px 0 4px;font-size:clamp(1.25rem,2vw,1.75rem);font-weight:500;letter-spacing:-.03em}
 .work-grid p {color:var(--visual-muted);line-height:1.5}
+/* Os projetos de WhatsApp abrem a lista; os demais ficam em linhas compactas. */
+.work-list {list-style:none;margin:48px 0 0;padding:0}
+.work-list a {display:grid;grid-template-columns:144px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
+.work-list img {display:block;width:100%;height:auto;aspect-ratio:1000/630;object-fit:cover;border:1px solid var(--border);border-radius:4px}
+.work-list div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 24px;align-items:baseline}
+.work-list h3 {margin:0;font-size:1.375rem;font-weight:500;letter-spacing:-.03em}
+.work-list p {margin:0;color:var(--visual-muted);line-height:1.5}
+.work-list a:hover h3 {text-decoration:underline;text-underline-offset:5px}
+/* A mesma conversa vista de três lugares: cliente, sistemas e equipe. */
+.how {background:var(--linen);color:var(--ink);padding-block:clamp(64px,7vw,104px)}
+.how-head {display:grid;grid-template-columns:1fr 2fr;gap:20px 40px;align-items:start}
+.how h2 {margin:0;font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
+.how-head p {margin:0;max-width:52ch;font-size:clamp(1.125rem,1.75vw,1.5rem);line-height:1.5;text-wrap:pretty}
+.how-note {margin:56px 0 16px;font-size:.9375rem;color:#55534d}
+.how-log {list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
+.how-log li {display:grid;grid-template-columns:88px repeat(3,minmax(0,1fr));gap:32px;padding:24px 0 28px;border-top:1px solid var(--ink)}
+.how-time {font-size:1.125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.how-log p {margin:0;font-size:1.125rem;line-height:1.45;text-wrap:pretty}
+.how-log b {display:block;margin-bottom:4px;font-size:.875rem;font-weight:400;color:#55534d}
+.signal-nav {padding-top:64px}
 .signal-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-bottom:64px}
 .signal-nav a {border-top:1px solid var(--border);display:flex;gap:16px;padding:24px 0;align-items:center;font-size:1.125rem}
-.signal-nav span {margin-left:auto}
-.signal-nav a:hover {color:var(--signal)}
+.signal-nav a:hover {text-decoration:underline;text-underline-offset:5px}
 #duvidas .wa-heading {display:block;margin-bottom:28px}
 #duvidas .wa-heading h2 {font-size:clamp(1.875rem,3vw,3rem)}
 #duvidas {padding-block:64px}
@@ -185,7 +203,18 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
   .proof-heading {flex-direction:column;align-items:start;gap:4px;margin-bottom:12px}
   .work-grid {display:flex;flex-direction:column;gap:32px}
   .work-grid h3 {margin-top:12px}
-  .signal-nav {grid-template-columns:1fr;gap:0;padding-bottom:24px}
+  .work-list {margin-top:32px}
+  .work-list a {grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .work-list div {grid-template-columns:minmax(0,1fr)}
+  .work-list h3 {font-size:1.125rem}
+  .work-list p {font-size:.9375rem;line-height:1.4}
+  .how {padding-block:48px}
+  .how-head {grid-template-columns:minmax(0,1fr)}
+  .how-note {margin-top:32px}
+  .how-log li {grid-template-columns:56px minmax(0,1fr);gap:16px 12px;padding:20px 0}
+  .how-log p {grid-column:2;font-size:1rem}
+  .how-time {grid-row:1/span 3;font-size:1rem}
+  .signal-nav {grid-template-columns:1fr;gap:0;padding-block:32px 24px}
   .signal-nav a {padding:20px 0}
   #duvidas {padding-block:44px}
 }
@@ -199,4 +228,3 @@ body #convite .btn-primary {background:var(--ink)!important;color:var(--linen)!i
 }
 /* Símbolos internos em linhas, com a mesma silhueta dos originais. */
 .ai-hero .relief {filter:none;position:relative;isolation:isolate}
-body.cinema-inner .ai-hero-actions .btn-primary {background:var(--signal)!important;color:var(--ink)!important}
