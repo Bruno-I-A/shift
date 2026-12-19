@@ -114,7 +114,7 @@ Os setores desta lista são possibilidades de uso, não clientes da SHIFT.
 - **E se a IA errar?** Ela pode errar. Por isso combinamos antes quando ela deve parar e chamar uma pessoa. A equipe pode assumir, corrigir o registro e revisar a regra que causou o erro.
 - **Vou precisar trocar meu sistema?** Primeiro avaliamos a conexão com o que a empresa já usa. Se algum sistema não permitir, explicamos o limite e combinamos como a equipe dá continuidade.
 - **Posso continuar usando o WhatsApp no celular?** No projeto da Impulse, a equipe continua no WhatsApp Business do celular e o CRM acompanha tudo. Para o número de outra empresa, a equipe da SHIFT confere antes.
-- **Posso ver funcionando?** O atendimento da SHIFT no WhatsApp já é feito por um agente criado pela SHIFT. O site também mostra conversas de exemplo em https://shiftsys.com.br.
+- **Posso ver funcionando?** O atendimento da SHIFT no WhatsApp já é feito por um agente criado pela SHIFT. Dá para testar aqui mesmo: a pessoa faz o papel do cliente de uma imobiliária, clínica ou lanchonete fictícia. O site também mostra conversas de exemplo em https://shiftsys.com.br.
 
 ## Segurança, privacidade e LGPD
 

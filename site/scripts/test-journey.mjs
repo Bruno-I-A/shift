@@ -32,6 +32,9 @@ try {
           assert.equal(await page.locator('.wa-turn:visible').count(), 1);
           assert.ok(await page.locator('#turno-' + i).isVisible());
           assert.equal(await steps.nth(i).getAttribute('aria-pressed'), 'true');
+          const test = new URL(await page.locator('.wa-try').getAttribute('href'));
+          assert.equal(test.origin + test.pathname, 'https://wa.me/5554984184808');
+          assert.equal(test.searchParams.get('text'), 'Quero testar o atendimento com IA de ' + ['uma imobiliária', 'uma clínica', 'uma lanchonete', 'uma imobiliária'][i] + '.');
         }
         assert.equal(posts.length, 0);
       }

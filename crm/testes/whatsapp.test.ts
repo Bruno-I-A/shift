@@ -73,6 +73,7 @@ describe("ponte oficial da Meta e base de conhecimento", () => {
     ["dá pra integrar com o meu CRM e a agenda?", "Integrações com sistemas e planilhas"],
     ["como funciona?", "Como o agente funciona"],
     ["vai substituir meu funcionário?", "Dúvidas comuns antes de contratar"],
+    ["posso testar antes?", "Dúvidas comuns antes de contratar"],
     ["e se a IA errar?", "Dúvidas comuns antes de contratar"],
     ["e a LGPD? meus dados ficam seguros?", "Segurança, privacidade e LGPD"],
     ["quais projetos vocês já fizeram?", "Projetos feitos pela SHIFT"],

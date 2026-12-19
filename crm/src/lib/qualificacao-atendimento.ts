@@ -44,6 +44,25 @@ function normalizar(texto: string): string {
   return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
+/**
+ * A pessoa pediu para experimentar o agente fazendo o papel de cliente. O botão
+ * do site manda “Quero testar o atendimento com IA de uma clínica.”
+ */
+export function pediuSimulacao(texto: string): boolean {
+  return /\b(test(?:ar|e|o)|simul\w*|experimentar|demonstracao)\b/.test(normalizar(texto));
+}
+
+/**
+ * Dentro da simulação, “quero falar com o atendente” faz parte do papel. Só vale
+ * como pedido real quando cita a SHIFT, o Bruno ou diz que é de verdade, ou
+ * quando responde a uma fala do agente que já ofereceu a equipe da SHIFT.
+ */
+export function solicitouHumanoNaSimulacao(texto: string, ultimaResposta: string): boolean {
+  const real = /\b(shift|bruno|de verdade)\b/;
+  if (!real.test(normalizar(texto)) && !real.test(normalizar(ultimaResposta))) return false;
+  return solicitouHumano(texto, ultimaResposta);
+}
+
 /** Cortesia não é autorização para encaminhar, mesmo após uma oferta do agente. */
 export function apenasAgradecimento(texto: string): boolean {
   const palavras = normalizar(texto).replace(/[^a-z ]/g, " ").split(/\s+/).filter(Boolean);

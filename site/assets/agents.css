@@ -122,6 +122,13 @@
 }
 .wa-tabs button[aria-pressed=true] {color:var(--linen);border-color:var(--linen)}
 .wa-tabs button:hover {color:var(--linen)}
+/* Do exemplo para a experiência: a pessoa vira o cliente. */
+.wa-try {
+  display:flex;align-items:center;justify-content:center;width:min(100%,352px);min-height:48px;padding:8px 12px;
+  border:2px solid var(--action);border-radius:8px;font-weight:500;text-align:center
+}
+.wa-try:hover {background:var(--action);color:#191918}
+.wa-try-note {color:var(--visual-muted);font-size:.875rem;line-height:1.4;text-align:center}
 @media(prefers-reduced-motion:no-preference) {
   html:not(.motion-paused) .wa-turn {animation:conversation-enter .2s ease-out}
   @keyframes conversation-enter {from{opacity:0;transform:translateY(6px)}}
