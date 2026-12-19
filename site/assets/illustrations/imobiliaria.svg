@@ -13,7 +13,7 @@
       <stop offset="1" stop-color="#23221f"/>
     </linearGradient>
     <linearGradient id="imo-paper" x1="428" y1="228" x2="573" y2="344" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#eae5dc" stop-opacity=".96"/>
+      <stop stop-color="#FFFFFF" stop-opacity=".96"/>
       <stop offset="1" stop-color="#dce5e3" stop-opacity=".9"/>
     </linearGradient>
     <pattern id="imo-grid" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -38,7 +38,7 @@
   <g filter="url(#imo-shadow)">
     <rect x="48" y="48" width="342" height="286" rx="15" fill="#1b1a17" stroke="#9c9b98" stroke-opacity=".34"/>
     <path d="M66 77H372" stroke="#868582" stroke-opacity=".26"/>
-    <circle cx="69" cy="63" r="3.5" fill="#eae5dc"/>
+    <circle cx="69" cy="63" r="3.5" fill="#FFFFFF"/>
     <circle cx="83" cy="63" r="3.5" fill="#a1a09d" fill-opacity=".38"/>
     <circle cx="97" cy="63" r="3.5" fill="#a1a09d" fill-opacity=".2"/>
 
@@ -58,12 +58,12 @@
       <path d="M298 241H326V282H298V241Z"/>
     </g>
 
-    <path d="M177 214A31 31 0 0 1 208 183" stroke="#eae5dc" stroke-width="1.5" stroke-opacity=".76"/>
-    <path d="M236 183A33 33 0 0 0 269 216" stroke="#eae5dc" stroke-width="1.5" stroke-opacity=".76"/>
-    <path d="M310 226A32 32 0 0 0 342 194" stroke="#eae5dc" stroke-width="1.5" stroke-opacity=".76"/>
+    <path d="M177 214A31 31 0 0 1 208 183" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity=".76"/>
+    <path d="M236 183A33 33 0 0 0 269 216" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity=".76"/>
+    <path d="M310 226A32 32 0 0 0 342 194" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity=".76"/>
 
     <path d="M125 106V94M144 106V94M279 106V94M298 106V94" stroke="#908f8c" stroke-width="2"/>
-    <path d="M114 95H155M268 95H309" stroke="#eae5dc" stroke-width="2" stroke-linecap="round"/>
+    <path d="M114 95H155M268 95H309" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
 
     <g fill="#a1a09d" fill-opacity=".34">
       <circle cx="128" cy="146" r="4"/>
@@ -72,14 +72,14 @@
       <circle cx="275" cy="261" r="4"/>
     </g>
 
-    <path d="M69 309H82M69 296V309" stroke="#eae5dc" stroke-width="1.5"/>
-    <path d="M369 93H356M369 80V93" stroke="#eae5dc" stroke-width="1.5"/>
+    <path d="M69 309H82M69 296V309" stroke="#FFFFFF" stroke-width="1.5"/>
+    <path d="M369 93H356M369 80V93" stroke="#FFFFFF" stroke-width="1.5"/>
   </g>
 
-  <path d="M391 129C407 129 411 129 421 129" stroke="#eae5dc" stroke-width="1.3" stroke-dasharray="3 6"/>
+  <path d="M391 129C407 129 411 129 421 129" stroke="#FFFFFF" stroke-width="1.3" stroke-dasharray="3 6"/>
   <path d="M391 278C406 278 413 278 425 278" stroke="#a1a09d" stroke-width="1.2" stroke-dasharray="3 6"/>
-  <circle cx="408" cy="129" r="3" fill="#eae5dc"/>
-  <circle cx="410" cy="278" r="3" fill="#eae5dc" fill-opacity=".6"/>
+  <circle cx="408" cy="129" r="3" fill="#FFFFFF"/>
+  <circle cx="410" cy="278" r="3" fill="#FFFFFF" fill-opacity=".6"/>
 
   <g filter="url(#imo-shadow)">
     <rect x="414" y="54" width="181" height="151" rx="13" fill="url(#imo-photo)" stroke="#9c9b98" stroke-opacity=".38"/>
@@ -90,15 +90,15 @@
     <path d="M463.5 81V122M441 101.5H486" stroke="#dce7e7" stroke-opacity=".36"/>
     <rect x="495" y="151" width="64" height="23" rx="6" fill="#2e2d2a" stroke="#9c9b98" stroke-opacity=".35"/>
     <path d="M503 150V139H551V150" stroke="#9c9b98" stroke-opacity=".46"/>
-    <path d="M434 180H574" stroke="#eae5dc" stroke-opacity=".35"/>
+    <path d="M434 180H574" stroke="#FFFFFF" stroke-opacity=".35"/>
   </g>
 
   <g transform="translate(395 83)" filter="url(#imo-shadow)">
-    <rect width="55" height="43" rx="9" fill="#262522" stroke="#eae5dc" stroke-opacity=".68"/>
-    <path d="M13 0L18 -8H37L42 0" fill="#262522" stroke="#eae5dc" stroke-opacity=".68"/>
-    <circle cx="27.5" cy="21.5" r="11" fill="#191918" stroke="#eae5dc" stroke-width="2"/>
-    <circle cx="27.5" cy="21.5" r="4" fill="#eae5dc" fill-opacity=".62"/>
-    <circle cx="45" cy="10" r="2.5" fill="#eae5dc"/>
+    <rect width="55" height="43" rx="9" fill="#262522" stroke="#FFFFFF" stroke-opacity=".68"/>
+    <path d="M13 0L18 -8H37L42 0" fill="#262522" stroke="#FFFFFF" stroke-opacity=".68"/>
+    <circle cx="27.5" cy="21.5" r="11" fill="#191918" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="27.5" cy="21.5" r="4" fill="#FFFFFF" fill-opacity=".62"/>
+    <circle cx="45" cy="10" r="2.5" fill="#FFFFFF"/>
   </g>
 
   <g filter="url(#imo-shadow)">
@@ -106,18 +106,18 @@
     <rect x="448" y="205" width="122" height="29" rx="9" fill="#2c2b28" stroke="#a09f9c" stroke-opacity=".38"/>
     <rect x="466" y="214" width="86" height="7" rx="3.5" fill="#dce7e4" fill-opacity=".55"/>
 
-    <rect x="445" y="249" width="19" height="19" rx="4" fill="#eae5dc" stroke="#7d7c79" stroke-opacity=".48"/>
-    <path d="M449.5 258.5L453.5 262.5L460.5 254.5" stroke="#eae5dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="445" y="249" width="19" height="19" rx="4" fill="#FFFFFF" stroke="#7d7c79" stroke-opacity=".48"/>
+    <path d="M449.5 258.5L453.5 262.5L460.5 254.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="477" y="253" width="88" height="6" rx="3" fill="#5e5d5a" fill-opacity=".56"/>
 
-    <rect x="445" y="283" width="19" height="19" rx="4" fill="#eae5dc" stroke="#7d7c79" stroke-opacity=".48"/>
-    <path d="M449.5 292.5L453.5 296.5L460.5 288.5" stroke="#eae5dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="445" y="283" width="19" height="19" rx="4" fill="#FFFFFF" stroke="#7d7c79" stroke-opacity=".48"/>
+    <path d="M449.5 292.5L453.5 296.5L460.5 288.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="477" y="287" width="70" height="6" rx="3" fill="#5e5d5a" fill-opacity=".48"/>
 
-    <rect x="445" y="317" width="19" height="19" rx="4" fill="#eae5dc" stroke="#7d7c79" stroke-opacity=".48"/>
+    <rect x="445" y="317" width="19" height="19" rx="4" fill="#FFFFFF" stroke="#7d7c79" stroke-opacity=".48"/>
     <rect x="477" y="321" width="96" height="6" rx="3" fill="#5e5d5a" fill-opacity=".42"/>
   </g>
 
-  <circle cx="584" cy="331" r="17" fill="#eae5dc" filter="url(#imo-shadow)"/>
+  <circle cx="584" cy="331" r="17" fill="#FFFFFF" filter="url(#imo-shadow)"/>
   <path d="M576.5 331L582 336.2L592 325" stroke="#191918" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -31,14 +31,14 @@
   padding:0;
   gap:0;
   border-radius:999px;
-  border:1px solid rgba(234,229,220,.15);
+  border:1px solid rgba(255,255,255,.15);
   background:transparent;
   backdrop-filter:none;
   color:var(--linen);
 }
 .motion-toggle.in-header .motion-text { display:none; }
 .motion-toggle.in-header:hover,
-.motion-toggle.in-header:focus-visible { border-color:rgba(234,229,220,.45); }
+.motion-toggle.in-header:focus-visible { border-color:rgba(255,255,255,.45); }
 
 @media (max-width:767px) {
   /* o rodapé não precisa mais de espaço para o botão solto */
@@ -128,7 +128,7 @@
   .compact-solution-grid .solution-card + .solution-card { border-top:1px solid rgba(178,177,174,.14); }
   .segment-level h3 { margin-top:.4rem; }
   .segment-level p { margin-top:.35rem; }
-  .compact-solution-grid .solution-card:hover { background:rgba(234,229,220,.03); }
+  .compact-solution-grid .solution-card:hover { background:rgba(255,255,255,.03); }
 
   /* ── setores: ícone ao lado do nome, em vez de em cima ── */
   .sector-grid { gap:0; border:1px solid rgba(178,177,174,.18); background:rgba(28,27,24,.7); }
@@ -149,7 +149,7 @@
   footer .grid.md\:grid-cols-12 { grid-template-columns:1fr 1fr; column-gap:1.25rem; row-gap:2.25rem; }
   footer .grid.md\:grid-cols-12 > :first-child { grid-column:1 / -1; }
   footer li > a { flex-wrap:wrap; column-gap:.5em; }
-  footer li > a > span.font-mono { color:rgba(234,229,220,.62); }
+  footer li > a > span.font-mono { color:rgba(255,255,255,.62); }
   footer .hr-grad + div { align-items:flex-start; text-align:left; }
 
   /* ── fim do topo da home: frase e atalhos no mesmo alinhamento (antes os atalhos ficavam centralizados) ── */
@@ -170,7 +170,7 @@ body #site-header .nav-link, body #site-header .btn-primary {text-transform:none
 body #site-header .nav-link::first-letter {text-transform:uppercase}
 body main :is(h1,h2) em {font:inherit; color:inherit}
 body main .eyebrow {font:500 .875rem/1.5 Geist,sans-serif;letter-spacing:0;text-transform:none}
-body.ai-home > header {padding:0;background:var(--ink);border-bottom:1px solid #eae5dc20}
+body.ai-home > header {padding:0;background:var(--ink);border-bottom:1px solid #FFFFFF20}
 .ai-home #site-header, .ai-home #site-header.scrolled {
   width:min(100% - 3rem,1280px);max-width:1280px;padding:16px 0;
   background:transparent;border:0;box-shadow:none;backdrop-filter:none;
@@ -179,15 +179,15 @@ body.ai-home > header {padding:0;background:var(--ink);border-bottom:1px solid #
 .ai-home #site-header .brand-logo {width:128px}
 .ai-home #site-header .nav-link {color:#ddd}
 .ai-home #site-header .nav-link:hover {color:white;text-decoration:underline;text-underline-offset:5px}
-.ai-home #site-header .btn-primary {border-color:#ffffff88}
+.ai-home #site-header .btn-primary {border-color:var(--action)}
 .front {color:var(--linen);background:var(--ink);padding-top:80px;overflow:hidden}
 .front-grid {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:clamp(560px,calc(100svh - 80px),920px);padding-block:40px}
 .front #hero-title {font:500 clamp(3rem,6.8vw,6.75rem)/.98 Geist,sans-serif;letter-spacing:-.065em;color:inherit;margin:0}
-.front p {font:400 clamp(1.125rem,1.5vw,1.375rem)/1.48 Geist,sans-serif;max-width:25em;margin:32px 0 0;color:#c0bcb4}
+.front p {font:400 clamp(1.125rem,1.5vw,1.375rem)/1.48 Geist,sans-serif;max-width:25em;margin:32px 0 0;color:#C4C4C2}
 
 .front-links {display:flex;align-items:center;gap:32px;margin-top:40px;font-size:1rem;font-weight:500}
 .front-links a {display:inline-flex;gap:12px;align-items:center;min-height:52px}
-.ai-home main .front-links .btn-primary {background:var(--linen)!important;color:var(--ink)!important;padding:0 24px;border:none}
+.ai-home main .front-links .btn-primary {background:var(--action)!important;color:#191918!important;padding:0 24px;border:none}
 .front-links a:hover,.project-heading a:hover {text-decoration:underline;text-underline-offset:4px}
 .front a:focus-visible {outline:2px solid var(--linen);outline-offset:4px}
 .ai-home .ai-section {padding-block:clamp(64px,7vw,112px)}

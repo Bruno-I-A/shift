@@ -29,7 +29,9 @@ Na triagem, “Ainda não medimos” deixa tanto o tempo quanto a prioridade a c
 
 ## Identidade e acessibilidade
 
-- Identidade aprovada em 09/10/2026: preto suave `#191918` e Linho `#EAE5DC`.
+- Paleta aprovada em 19/12/2026: preto `#191918`, branco `#FFFFFF` e âmbar `#FFB21E`. Ela substitui o Linho no site.
+- O âmbar (`--action`) fica só em botões de ação. O verde fica só na conversa simulada.
+- A classe `.light` inverte as variáveis para seções de fundo branco.
 - Onça contínua junto ao nome SHIFT; assinatura estática, com versões para o site e favicon.
 - `assets/brand-linho.css` centraliza os tokens e as superfícies da nova identidade.
 - Fontes locais Geist, Geist Mono e Cormorant Garamond.

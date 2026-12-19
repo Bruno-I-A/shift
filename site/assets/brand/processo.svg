@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-<defs><pattern id="line" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="14" fill="#65e3ad"/></pattern></defs>
-<g fill="url(#line)" stroke="#65e3ad" stroke-width="2"><path transform="translate(0 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/><path transform="translate(228 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/><path transform="translate(456 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/></g>
+<defs><pattern id="line" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="14" fill="#FFFFFF"/></pattern></defs>
+<g fill="url(#line)" stroke="#FFFFFF" stroke-width="2"><path transform="translate(0 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/><path transform="translate(228 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/><path transform="translate(456 0)" d="M60 226H237L435 500 237 774H60L258 500Z"/></g>
 </svg>
