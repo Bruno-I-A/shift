@@ -53,19 +53,20 @@ if (!readFileSync('sitemap.xml', 'utf8').includes('/segmentos.html')) issues.pus
 
 const home = readFileSync('index.html', 'utf8');
 const homeMeta = {
-  title: '<title>Grupo Shift | Automação, inteligência artificial e educação</title>',
-  description: 'O Grupo Shift implanta automação e IA nos processos das empresas e ensina equipes a usá-las. Encontre o primeiro processo a melhorar no diagnóstico gratuito.',
-  socialTitle: 'Grupo Shift | IA na prática, do aprendizado à implantação'
+  "title": "<title>Agentes de IA para WhatsApp | SHIFT</title>",
+  "description": "A SHIFT conecta o WhatsApp ao CRM, à agenda e aos sistemas da sua empresa. Agentes de IA atendem clientes e chamam sua equipe quando necessário.",
+  "socialTitle": "Agentes de IA para WhatsApp | SHIFT"
 };
 if (!home.includes(homeMeta.title)) issues.push('index.html: required title is missing');
 if ((home.match(new RegExp(homeMeta.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length < 3) issues.push('index.html: description must match meta, OG and Twitter');
 if ((home.match(new RegExp(homeMeta.socialTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length < 2) issues.push('index.html: social title must match OG and Twitter');
-if (!/TODO Bruno: preencher com case real e remover hidden\. Nunca publicar dados fictícios\.[\s\S]*<section\b[^>]*\bhidden\b[^>]*>/.test(home)) {
-  issues.push('index.html: hidden proof section or required TODO is missing');
+for (const marker of ['Tech Provider da Meta','API oficial do WhatsApp Business','Exemplo ilustrativo', ...['impulse','shift-crm','guilda','tero','beto-galina','tailine','smart-control'].map(id => 'cases.html#' + id),'https://wa.me/5554984184808']) {
+  if (!home.includes(marker)) issues.push('index.html: missing ' + marker);
 }
+if (/\[X horas|\[Y horas|\[segmento\]/.test(home)) issues.push('index.html: unpublished case placeholders');
 
 const diagnostic = readFileSync('diagnostico.html', 'utf8');
-for (const key of ['segmento', 'area', 'tempo', 'controle', 'ia', 'equipe', 'prazo']) {
+for (const key of ['segmento', 'area', 'tempo']) {
   if (!diagnostic.includes(`data-q="${key}"`)) issues.push(`diagnostico.html: missing question key ${key}`);
 }
 const crmEndpoint = diagnostic.match(/(?:const|var) CRM_ENDPOINT\s*=\s*['"]([^'"]*)['"]/)?.[1];
@@ -79,7 +80,7 @@ if (!/consentimento/i.test(privacy) || !/exclus[aã]o/i.test(privacy)) issues.pu
 for (const file of pages) {
   const source = readFileSync(file, 'utf8');
   if (!source.includes('assets/brand-linho.css')) issues.push(file + ': missing current brand theme');
-  if (/shift systems(?! ltda\.)|shift_systemss|(?:6|seis) perguntas/i.test(source)) issues.push(file + ': outdated public brand or quiz copy');
+  if (/shift systems(?! ltda\.)|shift_systemss|(?:6|seis|8|oito) perguntas/i.test(source)) issues.push(file + ': outdated public brand or quiz copy');
   if (!source.includes('assets/brand/shift-logo-linho.png')) issues.push(file + ': missing approved Shift identity');
   if (source.includes('assets/brand-logo.js') || source.includes('shift-logo-navy-site.svg')) issues.push(file + ': legacy logo still active');
 }

@@ -1,25 +1,16 @@
-# SHIFT — site institucional
+# SHIFT — agentes de IA para WhatsApp
 
-Site institucional do Grupo Shift. SHIFT é a marca pública; a razão social permanece nos dados legais. O grupo implanta tecnologia e oferece educação prática em IA.
-
-## Posicionamento
-
-A Shift conecta IA aos sistemas que o cliente já usa e constrói a estrutura que falta quando não há integração ou quando a operação depende de planilhas e WhatsApp. A oferta é organizada em quatro níveis de maturidade: executa, opera, analisa e recomenda. Decisões com impacto continuam sob aprovação humana.
+A SHIFT conecta o atendimento no WhatsApp ao CRM, à agenda, ao financeiro, às tarefas e às planilhas da empresa. A equipe define as regras e assume as exceções. Sites são uma solução complementar.
 
 ## Páginas
 
-| Arquivo | Papel |
-| --- | --- |
-| `index.html` | Home: urgência do mercado, IA na gestão (processos, equipes, decisões, clientes), níveis, áreas, objeções e diagnóstico |
-| `processo.html` | Seis passos de implantação e modelo comercial |
-| `solucoes.html` | Soluções organizadas pelos quatro níveis e pela base técnica |
-| `segmentos.html` | Exemplos por setor: seis setores gerais e três detalhados (contabilidade, advocacia, imobiliárias) |
-| `diagnostico.html` | Diagnóstico operacional adaptativo de oito perguntas |
-| `contato.html` | Canais de contato |
-| `sites.html` | Presença digital como solução complementar |
-| `privacidade.html` | Política de privacidade |
-| `termos.html` | Termos de uso |
-| `404.html` | Página de erro |
+- index.html demonstra o agente no WhatsApp com quatro exemplos locais e apresenta os sete projetos. Sem JavaScript, o exemplo imobiliário fica visível por inteiro.
+- solucoes.html detalha as integrações e os limites do agente.
+- segmentos.html traz exemplos de imobiliária, clínica e lanchonete.
+- processo.html descreve diagnóstico, piloto e operação contínua.
+- cases.html, sites.html e contato.html reúnem o portfólio, o serviço complementar e os contatos.
+- diagnostico.html mantém as quatro perguntas adaptativas e o consentimento antes de qualquer envio ao CRM.
+- privacidade.html, termos.html e 404.html completam as onze rotas.
 
 ## Desenvolvimento
 
@@ -32,13 +23,15 @@ node scripts/check.mjs
 
 `npm run build` compila o Tailwind e gera `dist/`. A configuração de hospedagem publica essa pasta.
 
-Depois do build, `npm run test:journey` percorre as dez páginas em Chromium e testa o diagnóstico com um CRM simulado. Use `npx playwright-core install chromium` ou indique um Chrome instalado em `CHROMIUM_PATH`. O teste não envia leads nem abre o WhatsApp.
+Depois do build, `npm run test:journey` percorre as onze páginas em Chromium e testa o diagnóstico com um CRM simulado. Use `npx playwright-core install chromium` ou indique um Chrome instalado em `CHROMIUM_PATH`. O teste não envia leads nem abre o WhatsApp.
 
 Na triagem, “Ainda não medimos” deixa tanto o tempo quanto a prioridade a confirmar. Não se presume um número mínimo de horas para esse caso.
 
 ## Identidade e acessibilidade
 
-- Identidade aprovada em 09/10/2026: preto suave `#191918` e Linho `#EAE5DC`.
+- Paleta aprovada em 19/12/2026: preto `#191918`, branco `#FFFFFF` e âmbar `#FFB21E`. Ela substitui o Linho no site.
+- O âmbar (`--action`) fica só em botões de ação. O verde fica só na conversa simulada.
+- A classe `.light` inverte as variáveis para seções de fundo branco.
 - Onça contínua junto ao nome SHIFT; assinatura estática, com versões para o site e favicon.
 - `assets/brand-linho.css` centraliza os tokens e as superfícies da nova identidade.
 - Fontes locais Geist, Geist Mono e Cormorant Garamond.

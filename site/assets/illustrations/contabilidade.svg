@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#191918" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="conta-paper" x1="92" y1="58" x2="270" y2="306" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#eae5dc" stop-opacity=".98"/>
+      <stop stop-color="#FFFFFF" stop-opacity=".98"/>
       <stop offset="1" stop-color="#dce5e3" stop-opacity=".9"/>
     </linearGradient>
     <linearGradient id="conta-panel" x1="342" y1="88" x2="572" y2="316" gradientUnits="userSpaceOnUse">
@@ -42,42 +42,42 @@
     <path d="M251 55V79C251 83.9706 255.029 88 260 88H284" fill="#c7d4d3"/>
     <path d="M251 55L284 88H260C255.029 88 251 83.9706 251 79V55Z" stroke="#777673" stroke-opacity=".45"/>
 
-    <rect x="101" y="84" width="62" height="8" rx="4" fill="#eae5dc"/>
+    <rect x="101" y="84" width="62" height="8" rx="4" fill="#FFFFFF"/>
     <rect x="101" y="105" width="133" height="5" rx="2.5" fill="#5d5c59" fill-opacity=".58"/>
     <rect x="101" y="119" width="104" height="5" rx="2.5" fill="#5d5c59" fill-opacity=".38"/>
 
-    <rect x="101" y="151" width="20" height="20" rx="4" fill="#eae5dc" stroke="#757471" stroke-opacity=".45"/>
+    <rect x="101" y="151" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#757471" stroke-opacity=".45"/>
     <rect x="132" y="153" width="116" height="5" rx="2.5" fill="#51504d" fill-opacity=".64"/>
     <rect x="132" y="164" width="79" height="4" rx="2" fill="#757471" fill-opacity=".38"/>
 
-    <rect x="101" y="187" width="20" height="20" rx="4" fill="#eae5dc" stroke="#757471" stroke-opacity=".45"/>
-    <path d="M106 197L111.5 202L118 192" stroke="#eae5dc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="101" y="187" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#757471" stroke-opacity=".45"/>
+    <path d="M106 197L111.5 202L118 192" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="132" y="189" width="102" height="5" rx="2.5" fill="#51504d" fill-opacity=".64"/>
     <rect x="132" y="200" width="94" height="4" rx="2" fill="#757471" fill-opacity=".38"/>
 
-    <rect x="101" y="223" width="20" height="20" rx="4" fill="#eae5dc" stroke="#757471" stroke-opacity=".45"/>
+    <rect x="101" y="223" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#757471" stroke-opacity=".45"/>
     <rect x="132" y="225" width="120" height="5" rx="2.5" fill="#51504d" fill-opacity=".64"/>
     <rect x="132" y="236" width="65" height="4" rx="2" fill="#757471" fill-opacity=".38"/>
 
     <path d="M101 273H258" stroke="#5e5d5a" stroke-opacity=".28"/>
     <rect x="101" y="285" width="75" height="6" rx="3" fill="#5e5d5a" fill-opacity=".38"/>
-    <rect x="205" y="283" width="53" height="10" rx="5" fill="#eae5dc" fill-opacity=".58"/>
+    <rect x="205" y="283" width="53" height="10" rx="5" fill="#FFFFFF" fill-opacity=".58"/>
   </g>
 
   <g opacity=".92">
     <path d="M292 175C310 175 315 175 326 175" stroke="#a1a09d" stroke-width="1.2" stroke-dasharray="3 6"/>
     <path d="M292 199C311 199 318 199 330 199" stroke="#a1a09d" stroke-width="1.2" stroke-dasharray="3 6"/>
     <path d="M292 223C310 223 315 223 326 223" stroke="#a1a09d" stroke-width="1.2" stroke-dasharray="3 6"/>
-    <circle cx="303" cy="175" r="3" fill="#eae5dc"/>
-    <circle cx="316" cy="199" r="3" fill="#eae5dc" fill-opacity=".72"/>
-    <circle cx="303" cy="223" r="3" fill="#eae5dc" fill-opacity=".48"/>
-    <path d="M321 188L333 199L321 210" stroke="#eae5dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="303" cy="175" r="3" fill="#FFFFFF"/>
+    <circle cx="316" cy="199" r="3" fill="#FFFFFF" fill-opacity=".72"/>
+    <circle cx="303" cy="223" r="3" fill="#FFFFFF" fill-opacity=".48"/>
+    <path d="M321 188L333 199L321 210" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <g filter="url(#conta-shadow)">
     <rect x="337" y="79" width="246" height="244" rx="14" fill="url(#conta-panel)" stroke="#9b9a97" stroke-opacity=".32"/>
     <path d="M337 116H583" stroke="#a4a3a0" stroke-opacity=".25"/>
-    <circle cx="358" cy="98" r="4" fill="#eae5dc"/>
+    <circle cx="358" cy="98" r="4" fill="#FFFFFF"/>
     <circle cx="373" cy="98" r="4" fill="#a1a09d" fill-opacity=".46"/>
     <circle cx="388" cy="98" r="4" fill="#a1a09d" fill-opacity=".24"/>
 
@@ -87,16 +87,16 @@
 
     <rect x="368" y="146" width="20" height="8" rx="4" fill="#a1a09d" fill-opacity=".38"/>
     <rect x="412" y="146" width="60" height="8" rx="4" fill="#a1a09d" fill-opacity=".26"/>
-    <rect x="510" y="145" width="40" height="10" rx="5" fill="#eae5dc" fill-opacity=".42"/>
+    <rect x="510" y="145" width="40" height="10" rx="5" fill="#FFFFFF" fill-opacity=".42"/>
 
-    <circle cx="378" cy="190" r="7" stroke="#eae5dc" stroke-opacity=".78"/>
-    <path d="M374.5 190L377.2 192.7L382.2 187.3" stroke="#eae5dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="378" cy="190" r="7" stroke="#FFFFFF" stroke-opacity=".78"/>
+    <path d="M374.5 190L377.2 192.7L382.2 187.3" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="412" y="185" width="68" height="8" rx="4" fill="#acaba8" fill-opacity=".46"/>
     <rect x="510" y="185" width="34" height="8" rx="4" fill="#acaba8" fill-opacity=".28"/>
 
     <circle cx="378" cy="231" r="7" fill="#302f2c" stroke="#8e8d8a" stroke-opacity=".64"/>
     <rect x="412" y="226" width="52" height="8" rx="4" fill="#acaba8" fill-opacity=".38"/>
-    <rect x="510" y="226" width="43" height="8" rx="4" fill="#eae5dc" fill-opacity=".58"/>
+    <rect x="510" y="226" width="43" height="8" rx="4" fill="#FFFFFF" fill-opacity=".58"/>
 
     <circle cx="378" cy="272" r="7" stroke="#8e8d8a" stroke-opacity=".5"/>
     <rect x="412" y="267" width="74" height="8" rx="4" fill="#acaba8" fill-opacity=".32"/>
@@ -104,12 +104,12 @@
   </g>
 
   <g transform="translate(531 55)" filter="url(#conta-shadow)">
-    <circle cx="24" cy="24" r="24" fill="#242320" stroke="#eae5dc" stroke-opacity=".74"/>
+    <circle cx="24" cy="24" r="24" fill="#242320" stroke="#FFFFFF" stroke-opacity=".74"/>
     <circle cx="24" cy="18" r="6.5" fill="#dfe8e6" fill-opacity=".82"/>
     <path d="M12.5 35C14.8 27.7 19 24.5 24 24.5C29 24.5 33.2 27.7 35.5 35" fill="#dfe8e6" fill-opacity=".5"/>
-    <circle cx="41" cy="41" r="10" fill="#eae5dc"/>
+    <circle cx="41" cy="41" r="10" fill="#FFFFFF"/>
     <path d="M36.7 41L40 44.1L45.7 37.9" stroke="#191918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <path d="M555 104V119" stroke="#eae5dc" stroke-width="1.2" stroke-dasharray="2 4"/>
+  <path d="M555 104V119" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 4"/>
 </svg>

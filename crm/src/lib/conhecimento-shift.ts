@@ -5,20 +5,28 @@ import { join } from "node:path";
 
 export interface TrechoShift { titulo: string; texto: string; fonte: string; pontuacao: number }
 
-const PARADAS = new Set("a ao aos as com como da das de do dos e em eu na nas no nos o os ou para por que se um uma uns umas voce voces vocês sua seu suas seus tem ter quais qual quanto quanto custa é são faz fazem me minha meu empresa empresas shift sistemas sistema ia inteligência artificial".split(" "));
+const PARADAS = new Set("a ao aos as com como da das de do dos e em eu na nas no nos o os ou para por que se um uma uns umas voce voces vocês sua seu suas seus tem ter quais qual quanto é são faz fazem me minha meu pra vai onde sou isso empresa empresas shift sistemas sistema ia inteligência artificial".split(" "));
 
 function termos(texto: string): string[] {
   return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !PARADAS.has(t));
+    .split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !PARADAS.has(t))
+    // "imobiliária" precisa achar "Imobiliárias": o plural simples não conta.
+    .map((t) => t.replace(/s$/, ""));
 }
 
+const FONTES: [RegExp, string][] = [
+  [/diagn[oó]stico online/i, "diagnostico.html"],
+  [/integra[cç]|fica com a equipe/i, "solucoes.html"],
+  [/comercial/i, "processo.html"],
+  [/projetos|escolas|contabilidade/i, "cases.html"],
+  [/setores|imobili|cl[ií]nicas|lanchonetes/i, "segmentos.html"],
+  [/privacidade/i, "privacidade.html"],
+  [/sites/i, "sites.html"],
+  [/contato/i, "contato.html"],
+];
+
 function fonteDe(titulo: string): string {
-  if (/solu|n[ií]vel|base que/i.test(titulo)) return "https://shiftsys.com.br/solucoes.html";
-  if (/implanta|comercial|piloto|opera[cç][aã]o cont[ií]nua/i.test(titulo)) return "https://shiftsys.com.br/processo.html";
-  if (/setor|escrit[oó]rio|imobili/i.test(titulo)) return "https://shiftsys.com.br/segmentos.html";
-  if (/diagn[oó]stico online/i.test(titulo)) return "https://shiftsys.com.br/diagnostico.html";
-  if (/presen[cç]a digital/i.test(titulo)) return "https://shiftsys.com.br/sites.html";
-  return "https://shiftsys.com.br/";
+  return `https://shiftsys.com.br/${FONTES.find(([padrao]) => padrao.test(titulo))?.[1] ?? ""}`;
 }
 
 let cache: Omit<TrechoShift, "pontuacao">[] | null = null;

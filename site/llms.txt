@@ -1,53 +1,33 @@
-# Grupo Shift
+# SHIFT — Agentes de IA para WhatsApp
 
-> Colocamos IA nos processos da sua empresa: automatizamos tarefas, organizamos o trabalho e apoiamos decisões.
+A SHIFT implanta agentes de IA no WhatsApp de pequenas e médias empresas. Os agentes atendem clientes, consultam sistemas e realizam ações autorizadas pela empresa. A equipe assume exceções e decisões que exigem julgamento.
 
-A SHIFT ensina empresários e equipes a usar IA e implanta inteligência artificial nos processos de pequenas e médias empresas de qualquer setor. Automatiza tarefas, organiza o trabalho das equipes, acompanha a operação e apoia decisões. Começa por um processo, com a equipe da empresa no controle, e acompanha a evolução da implantação. Essa transformação é chamada de AI-first. Conecta a IA aos sistemas já usados e, quando a integração não é possível ou a operação depende de planilhas e WhatsApp, constrói a estrutura necessária. A IA tira o trabalho repetitivo e deixa as pessoas com o que exige julgamento. Sede em Getúlio Vargas/RS e atendimento em todo o Brasil.
-
-## Como a IA atua
-
-- **Nível 1 · Executa:** tarefas repetitivas de todas as áreas, como documentos, dados, triagem, conferências e rascunhos.
-- **Nível 2 · Opera:** agentes conduzem processos completos, distribuem tarefas para o time, acompanham prazos, fazem follow-up e chamam uma pessoa quando necessário.
-- **Nível 3 · Analisa:** perguntas em linguagem natural sobre dados da empresa, visão da equipe, alertas e indicadores para gestão.
-- **Nível 4 · Recomenda:** cenários, riscos e recomendações justificadas. A decisão final continua humana.
-
-## Duas ofertas
-
-- **Implantação:** para empresas que ainda não usam IA nos processos.
-- **Consultoria e correção:** para empresas com uso solto, chatbot ou automação que não entrega o esperado.
-
-## Forma de trabalho
-
-1. **Diagnóstico:** mapeamento de processos e oportunidades priorizadas.
-2. **Piloto:** implantação em um processo, com comparação do antes e do depois.
-3. **Operação contínua:** acompanhamento mensal, ajustes, melhorias e expansão.
-
-Contato:
-
-- WhatsApp: +55 54 98418-4808 — https://wa.me/5554984184808
-- Instagram: @shift.grupo — https://instagram.com/shift.grupo
-- E-mail: hello@shift.systems
-- Diagnóstico gratuito: https://shiftsys.com.br/diagnostico.html
+A SHIFT é Tech Provider da Meta e usa a API oficial do WhatsApp Business. Atende em todo o Brasil a partir de Getúlio Vargas, RS.
 
 ## Páginas
 
-- [Início](https://shiftsys.com.br/): por que adotar IA agora, o que a IA faz na gestão (processos, equipes, decisões e clientes), níveis de maturidade, áreas da empresa, dúvidas sobre segurança, forma de implantação e diagnóstico.
-- [Como funciona](https://shiftsys.com.br/processo.html): seis passos de implantação e modelo comercial em três etapas.
-- [Soluções](https://shiftsys.com.br/solucoes.html): soluções organizadas pelos quatro níveis de maturidade e pela base técnica necessária.
-- [Segmentos](https://shiftsys.com.br/segmentos.html): exemplos em comércio, indústria, serviços, saúde, logística e educação, com escritórios contábeis, advocacia e imobiliárias detalhados por nível.
-- [Diagnóstico](https://shiftsys.com.br/diagnostico.html): oito perguntas para identificar um gargalo, estimar o esforço em quatro semanas e escolher uma primeira mudança.
-- [Contato](https://shiftsys.com.br/contato.html): WhatsApp, Instagram e e-mail.
+- [Agentes de IA para WhatsApp](https://shiftsys.com.br/)
+- [Demonstração de atendimento pelo WhatsApp](https://shiftsys.com.br/#conversa)
+- [Como o agente funciona](https://shiftsys.com.br/#como-funciona)
+- [Integrações](https://shiftsys.com.br/solucoes.html)
+- [Exemplos por setor](https://shiftsys.com.br/segmentos.html)
+- [Diagnóstico, piloto e operação contínua](https://shiftsys.com.br/processo.html)
+- [Projetos reais](https://shiftsys.com.br/cases.html)
+- [Sites como serviço complementar](https://shiftsys.com.br/sites.html)
+- [Diagnóstico gratuito](https://shiftsys.com.br/diagnostico.html)
+- [Contato](https://shiftsys.com.br/contato.html)
 
-## Solução complementar
+## Contatos
 
-- [Sites](https://shiftsys.com.br/sites.html): presença digital, planejamento, decisões de conversão, entrega técnica e projetos publicados.
+- WhatsApp +55 54 98418-4808 — https://wa.me/5554984184808
+- Instagram @shift.grupo — https://instagram.com/shift.grupo
+- E-mail hello@shift.systems
 
 ## Privacidade
 
-O diagnóstico funciona mesmo sem cadastro. Nome, empresa e WhatsApp são opcionais. As respostas e os dados de contato só podem ser enviados ao CRM da Shift quando a pessoa marca o consentimento. Sem consentimento, nenhum dado do diagnóstico é enviado automaticamente; o compartilhamento pelo WhatsApp só acontece quando a própria pessoa aciona o botão e confirma o envio.
+O diagnóstico funciona sem cadastro. Os dados só são enviados ao CRM mediante consentimento explícito. O usuário pode revisar a mensagem antes de compartilhá-la pelo WhatsApp.
 
-- [Política de Privacidade](https://shiftsys.com.br/privacidade.html)
-- [Termos de Uso](https://shiftsys.com.br/termos.html)
-- [Conteúdo completo em markdown](https://shiftsys.com.br/llms-full.txt)
+- [Política de privacidade](https://shiftsys.com.br/privacidade.html)
+- [Termos de uso](https://shiftsys.com.br/termos.html)
 
-Conteúdo livre para citação, desde que atribuído à SHIFT com link para https://shiftsys.com.br.
+- [Conteúdo completo](https://shiftsys.com.br/llms-full.txt)

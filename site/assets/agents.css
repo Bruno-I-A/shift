@@ -1,0 +1,267 @@
+/* Conteúdo editorial e demonstração de atendimento */
+.wa-wrap {width:var(--measure);margin-inline:auto}
+.wa-wrap [hidden] {display:none}
+.wa-wrap :is(a,button,summary):focus-visible,.front a:focus-visible {outline:2px solid var(--linen);outline-offset:4px}
+.wa-fallback {display:flex;flex-wrap:wrap;gap:0 20px;padding:84px 20px 0}
+.wa-fallback a {padding-block:12px}
+.wa-section {padding:clamp(64px,7vw,112px) 0;border-top:1px solid var(--border)}
+.wa-section h2,.wa-section h3,.wa-section p,.wa-section dl,.wa-section dd {margin:0}
+.wa-section p,.wa-section dd {font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.6;color:var(--visual-muted)}
+.wa-heading {display:grid;gap:20px;margin-bottom:40px}
+.wa-heading p,.wa-log small,.wa-chat-head span,.wa-section .wa-note,.front .wa-proof {
+  display:block;font:400 .9375rem/1.55 Geist,sans-serif;color:var(--visual-muted)
+}
+.wa-section .wa-note {margin-top:24px;max-width:72ch}
+.front .wa-proof {margin-top:28px;max-width:45ch}
+.front #hero-title {font-size:clamp(2.125rem,11.45vw,4.5rem);line-height:1.02}
+.front .front-links {gap:8px 20px}
+.front .front-links a {white-space:nowrap}
+.wa-section .wa-heading h2 {max-width:23ch;font:480 clamp(2rem,4.3vw,4.25rem)/1.06 Geist,sans-serif;letter-spacing:-.05em}
+.wa-section h3,.wa-rows dt {font:480 clamp(1.375rem,2.15vw,2rem)/1.15 Geist,sans-serif;letter-spacing:-.035em}
+.wa-rows>div {padding:24px 0;border-top:1px solid var(--border);display:grid;gap:12px}
+.wa-rows dd {max-width:60ch}
+.wa-section .wa-intro {margin-bottom:40px;max-width:58ch;font-size:clamp(1.125rem,1.75vw,1.5rem)}
+.wa-nav {display:flex;flex-wrap:wrap;gap:0 32px;padding:24px 0}
+.wa-link {display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:500;color:var(--linen)}
+.wa-section .wa-link {margin-top:24px}
+.wa-link:hover,.wa-faq a,.wa-work a:hover h3,.wa-industries a:hover h3 {text-decoration:underline;text-underline-offset:5px}
+.wa-industries,.wa-work {display:grid;gap:36px}
+.wa-industries a {border-top:1px solid var(--border);padding-top:24px}
+.wa-industries h3 {display:flex;align-items:center;justify-content:space-between}
+.wa-industries a p,.wa-work a p {margin-top:16px}
+.wa-industries a p:last-child {color:var(--linen)}
+.wa-work img {display:block;width:100%;height:auto;margin-bottom:24px;border:1px solid var(--border)}
+.wa-faq {border-top:1px solid var(--border)}
+.wa-faq summary {cursor:pointer;list-style:none;padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(1.125rem,1.8vw,1.5rem)}
+.wa-faq summary::-webkit-details-marker {display:none}
+.wa-faq summary::after {content:'+';font-weight:350;font-size:1.5rem}
+.wa-faq[open] summary::after {content:'−'}
+.wa-faq p {max-width:68ch;padding-bottom:24px}
+#convite .front-links {flex-wrap:wrap;gap:8px 24px}
+@media(min-width:761px) {
+  .front #hero-title {font-size:clamp(2.7rem,6.15vw,6rem)}
+  .wa-heading,.wa-rows>div {grid-template-columns:1fr 2fr;gap:40px}
+  .wa-heading p {padding-top:8px}
+  .wa-heading {margin-bottom:64px}
+  .wa-rows>div {padding:32px 0}
+  .wa-industries {grid-template-columns:repeat(3,1fr)}
+  .wa-work {grid-template-columns:repeat(2,1fr)}
+
+  .wa-section .wa-intro,#convite .front-links,#convite .wa-note {margin-left:calc(33.333% + 26.667px)}
+}
+@media(max-width:1100px) {
+  .front .front-links {flex-wrap:wrap}
+}
+@media(max-width:760px) {
+  .front .wa-proof {font-size:.875rem;margin-top:16px}
+  .front .front-links {gap:4px 16px}
+  .front .front-links a {gap:6px}
+  .wa-heading {margin-bottom:28px}
+  .wa-nav {gap:0 20px}
+
+}
+@media(max-width:420px) {
+  .front .front-links,.wa-section .front-links {display:grid;grid-template-columns:1fr;justify-items:start}
+  .front .front-links .btn-primary,#convite .front-links .btn-primary {width:100%}
+
+}
+/* A demonstração usa a mesma superfície da página. O verde só aparece dentro da conversa. */
+:root {--signal:#70dfad}
+.signal {padding-top:80px;border-bottom:1px solid var(--border)}
+.signal-grid {
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(352px,1fr);
+  align-items:center;gap:32px;padding-block:56px 40px
+}
+.signal .provider {font-size:1rem;font-weight:500;color:var(--visual-muted)}
+.signal h1 {
+  font:500 clamp(2.625rem,5.8vw,5.375rem)/1.03 Geist,sans-serif;
+  letter-spacing:-.055em;margin:24px 0;color:var(--linen)
+}
+.signal-copy>p:not(.provider) {
+  font-size:clamp(1.125rem,1.5vw,1.375rem);max-width:39ch;
+  line-height:1.48;color:#D2D2D0;text-wrap:pretty
+}
+.signal-copy>small {display:block;color:var(--visual-muted);font-size:.875rem;margin-top:16px}
+.signal .front-links {gap:24px;flex-wrap:wrap;margin-top:32px}
+.ai-home main .signal .btn-primary {
+  border-radius:8px!important
+}
+.signal .front-links a:hover {text-decoration:underline;text-underline-offset:4px}
+.wa-demo {display:grid;justify-items:center;gap:12px}
+.device {
+  width:min(100%,352px);padding:12px 16px 16px;position:relative;
+  border-radius:40px;background:#101311;border:6px solid #080a09;
+  outline:1px solid #626560
+}
+.ear {width:80px;height:16px;border-radius:12px;margin:0 auto 8px;background:#030403}
+.device-head {
+  display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);
+  padding:0 4px 12px;font-weight:500;line-height:1.3
+}
+.device-head img {border-radius:50%;width:36px;height:36px;filter:grayscale(1) brightness(1.12)}
+.device-head small,.receipt small {display:block;font-size:.8125rem;line-height:1.4;margin-top:4px;color:var(--visual-muted);font-weight:400}
+.wa-turn {display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:376px;padding:20px 0 12px}
+.wa-turn p {
+  font-size:1rem;line-height:1.375;background:#292d2b;color:#f6f4ef;
+  padding:12px;max-width:90%;border-radius:4px 16px 16px;margin:0
+}
+.wa-turn p:nth-of-type(even) {align-self:end;background:#124d39;border-radius:16px 4px 16px 16px}
+.wa-turn p small {float:right;font:400 .75rem/1.4 Geist,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0 0 12px;color:#c4cec7}
+.receipt {
+  width:100%;border-top:1px solid var(--border);margin-top:auto;padding:16px 4px 0;
+  display:flex;align-items:center;gap:12px
+}
+.receipt svg,.signal-nav svg {flex:none;width:20px;height:20px}
+.receipt svg {color:var(--signal)}
+.receipt strong {font-size:1rem;font-weight:500}
+.device:after {content:"";display:block;width:100px;height:4px;background:#989b96;margin:8px auto -4px;border-radius:4px}
+.wa-tabs {display:flex;justify-content:space-between;gap:12px;width:min(100%,352px)}
+.wa-tabs button {
+  font-size:.9375rem;cursor:pointer;min-height:44px;padding:8px 0;
+  border-bottom:2px solid transparent;color:var(--visual-muted)
+}
+.wa-tabs button[aria-pressed=true] {color:var(--linen);border-color:var(--linen)}
+.wa-tabs button:hover {color:var(--linen)}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused) .wa-turn {animation:conversation-enter .2s ease-out}
+  @keyframes conversation-enter {from{opacity:0;transform:translateY(6px)}}
+}
+.proof {padding-block:48px 80px}
+.proof-heading,.work-grid h3 {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.proof-heading {margin-bottom:32px}
+.proof-heading h2 {font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
+.proof-heading a {color:var(--linen);padding-block:12px;text-decoration:underline;text-underline-offset:4px}
+.work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+.work-grid img {width:100%;height:auto;aspect-ratio:1000/630;object-fit:cover}
+.work-grid a>div {border:1px solid var(--border);overflow:hidden;border-radius:8px}
+.work-grid a:hover>div,.work-list a:hover img {border-color:var(--linen)}
+.work-grid h3 {margin:16px 0 4px;font-size:clamp(1.25rem,2vw,1.75rem);font-weight:500;letter-spacing:-.03em}
+.work-grid p {color:var(--visual-muted);line-height:1.5}
+/* Os projetos de WhatsApp abrem a lista; os demais ficam em linhas compactas. */
+.work-list {list-style:none;margin:48px 0 0;padding:0}
+.work-list a {display:grid;grid-template-columns:144px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
+.work-list img {display:block;width:100%;height:auto;aspect-ratio:1000/630;object-fit:cover;border:1px solid var(--border);border-radius:4px}
+.work-list div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 24px;align-items:baseline}
+.work-list h3 {margin:0;font-size:1.375rem;font-weight:500;letter-spacing:-.03em}
+.work-list p {margin:0;color:var(--visual-muted);line-height:1.5}
+.work-list a:hover h3 {text-decoration:underline;text-underline-offset:5px}
+/* A mesma conversa vista de três lugares: cliente, sistemas e equipe. */
+.how {padding-block:clamp(64px,7vw,104px)}
+.how-head {display:grid;grid-template-columns:1fr 2fr;gap:20px 40px;align-items:start}
+.how h2 {margin:0;font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
+.how-head p {margin:0;max-width:52ch;font-size:clamp(1.125rem,1.75vw,1.5rem);line-height:1.5;text-wrap:pretty}
+.how-note {margin:56px 0 16px;font-size:.9375rem;color:var(--visual-muted)}
+.how-log {list-style:none;margin:0;padding:0;border-bottom:1px solid #ffffff59}
+.how-log li {display:grid;grid-template-columns:88px repeat(3,minmax(0,1fr));gap:32px;padding:24px 0 28px;border-top:1px solid #ffffff59}
+.how-time {font-size:1.125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.how-log p {margin:0;font-size:1.125rem;line-height:1.45;text-wrap:pretty}
+.how-log b {display:block;margin-bottom:4px;font-size:.875rem;font-weight:400;color:var(--visual-muted)}
+.signal-nav {padding-top:0}
+.signal-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-bottom:64px}
+.signal-nav a {border-top:1px solid var(--border);display:flex;gap:16px;padding:24px 0;align-items:center;font-size:1.125rem}
+.signal-nav a:hover {text-decoration:underline;text-underline-offset:5px}
+#duvidas .wa-heading {display:block;margin-bottom:28px}
+#duvidas .wa-heading h2 {font-size:clamp(1.875rem,3vw,3rem)}
+#duvidas {padding-block:64px}
+@media(max-width:1100px) {
+  .signal .front-links {gap:16px;font-size:.9375rem}
+  .ai-home main .signal .btn-primary {padding-inline:16px}
+}
+@media(max-width:900px) {
+  .wa-turn {min-height:396px}
+  .signal-grid {grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+  .signal-nav {gap:16px}
+  .signal-nav a {font-size:1rem;gap:8px}
+  .signal .front-links {gap:12px;font-size:.875rem}
+}
+@media(max-width:760px) {
+  .signal {padding-top:60px}
+  .signal-grid {padding:24px 0 32px;grid-template-columns:minmax(0,1fr);gap:24px}
+  .signal .provider {font-size:.875rem}
+  .signal h1 {font-size:clamp(2.125rem,11.5vw,4rem);margin:12px 0}
+  .signal-copy>p:not(.provider) {font-size:1rem;line-height:1.45}
+  .signal .front-links {margin-top:20px;gap:4px 16px}
+  .signal .front-links a {gap:8px}
+  .signal-copy>small {margin-top:12px;font-size:.8125rem}
+  .device {width:min(100% - 8px,344px);padding:8px 12px 12px;border-radius:32px}
+  .device-head {padding-bottom:8px;font-size:.9375rem}
+  .device-head small,.receipt small {margin-top:0}
+  .ear {height:12px;margin-bottom:4px}
+  .wa-turn {gap:8px;min-height:316px;padding:12px 0 8px}
+  .wa-turn p {font-size:.9375rem;line-height:1.35;padding:8px 12px;max-width:92%}
+  .receipt {gap:8px;padding:12px 0 0}
+  .receipt strong {font-size:.9375rem}
+  .wa-tabs {gap:8px;width:min(100%,336px)}
+  .wa-tabs button {font-size:.875rem}
+  .wa-demo {gap:8px}
+  .proof {padding:40px 0}
+  .proof-heading {flex-direction:column;align-items:start;gap:4px;margin-bottom:12px}
+  .work-grid {display:flex;flex-direction:column;gap:32px}
+  .work-grid h3 {margin-top:12px}
+  .work-list {margin-top:32px}
+  .work-list a {grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .work-list div {grid-template-columns:minmax(0,1fr)}
+  .work-list h3 {font-size:1.125rem}
+  .work-list p {font-size:.9375rem;line-height:1.4}
+  .how {padding-block:48px}
+  .how-head {grid-template-columns:minmax(0,1fr)}
+  .how-note {margin-top:32px}
+  .how-log li {grid-template-columns:56px minmax(0,1fr);gap:16px 12px;padding:20px 0}
+  .how-log p {grid-column:2;font-size:1rem}
+  .how-time {grid-row:1/span 3;font-size:1rem}
+  .signal-nav {grid-template-columns:1fr;gap:0;padding-block:0 40px}
+  .signal-nav a {padding:20px 0}
+  #duvidas {padding-block:44px}
+}
+@media(max-width:370px) {
+  .signal .front-links {font-size:.8125rem;gap:4px 12px}
+  .signal .front-links a {gap:4px}
+  .ai-home main .signal .btn-primary {padding-inline:12px}
+  .receipt small {font-size:.75rem}
+  .wa-turn {min-height:336px}
+  .wa-tabs button {font-size:.8125rem}
+}
+/* Seções brancas: as mesmas variáveis, invertidas. */
+.light {--linen:#191918;--border:#19191838;--visual-muted:#595957;background:#fff;color:#191918}
+.light :is(h2,h3) {color:#191918}
+.light.wa-section {border-top:0}
+/* Quem é a SHIFT, com a aprovação da Meta em destaque. */
+.about {padding-block:clamp(56px,7vw,104px)}
+.about-grid {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about h2 {margin:0;font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.08}
+.about p {margin:24px 0 0;max-width:56ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.55;color:var(--visual-muted);text-wrap:pretty}
+.about .about-meta {padding:clamp(24px,3vw,40px);border-radius:8px;background:#191918}
+.about .about-meta h3 {margin:0;font-size:clamp(1.5rem,2.2vw,2.125rem);line-height:1.15;font-weight:500;letter-spacing:-.035em;color:#fff}
+.about .about-meta p {margin-top:16px;font-size:1.0625rem;color:#d2d2d0}
+.about + .light .proof {border-top:1px solid var(--border)}
+@media(max-width:760px) {
+  .about {padding-block:48px}
+  .about-grid {grid-template-columns:minmax(0,1fr)}
+  .about p {margin-top:16px}
+  .about .about-meta p {margin-top:12px;font-size:1rem}
+}
+/* O WhatsApp é a segunda ação: mesmo âmbar, em contorno. */
+.ai-home main .front-links a {justify-content:center;border-radius:8px!important;white-space:nowrap}
+.front-links a:not(.btn-primary) {border:2px solid var(--action);padding:0 22px}
+.front-links a:not(.btn-primary):hover {background:var(--action);color:#191918}
+.ai-home main .front-links a:hover {text-decoration:none}
+.ai-home main .signal .front-links {gap:12px}
+@media(max-width:1100px) {.front-links a:not(.btn-primary) {padding-inline:14px}}
+@media(max-width:760px) {
+  .ai-home main .signal .front-links {gap:8px}
+  .ai-home main .signal .front-links a {flex:1 1 auto;padding-inline:10px}
+}
+@media(max-width:420px) {.wa-section .front-links {justify-items:stretch}}
+/* Conversa de exemplo no resultado do diagnóstico. */
+.result-chat {display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:32px 0;padding:clamp(16px,3vw,24px);border:1px solid var(--border);border-radius:8px;background:#101311}
+.result-chat p {margin:0}
+.result-chat .result-chat-note {font-size:.875rem;color:var(--visual-muted)}
+.result-chat :is(.from-client,.from-agent) {max-width:min(88%,40ch);padding:12px 16px;font-size:1rem;line-height:1.4;color:#fff;background:#292d2b;border-radius:4px 16px 16px}
+.result-chat .from-agent {align-self:end;background:#124d39;border-radius:16px 4px 16px 16px}
+.result-chat .result-chat-done {width:100%;margin-top:4px;padding-top:16px;border-top:1px solid var(--border);font-size:1rem;font-weight:500;color:#fff}
+/* O título recebe o foco só para o leitor de tela anunciar a etapa. */
+.page-diagnostico .quiz-step h2:focus {outline:none!important}
+.page-diagnostico .result-grid:has(#result-alert-block[hidden]) {grid-template-columns:minmax(0,1fr)}
+.page-diagnostico #result-bottleneck {font-size:1.125rem;line-height:1.4;font-weight:500}
+/* Símbolos internos em linhas, com a mesma silhueta dos originais. */
+.ai-hero .relief {filter:none;position:relative;isolation:isolate}

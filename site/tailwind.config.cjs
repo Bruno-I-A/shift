@@ -4,9 +4,9 @@ module.exports = {
     extend: {
       colors: {
         navy: { DEFAULT: '#191918', 2: '#252622' },
-        accent: { DEFAULT: '#EAE5DC', deep: '#D5D0C6' },
-        gold: '#EAE5DC', paper: '#EAE5DC',
-        purple: { DEFAULT: '#EAE5DC', deep: '#D5D0C6' }
+        accent: { DEFAULT: '#FFFFFF', deep: '#E4E4E2' },
+        gold: '#FFFFFF', paper: '#FFFFFF',
+        purple: { DEFAULT: '#FFFFFF', deep: '#E4E4E2' }
       },
       fontFamily: {
         sans: ['Geist', 'system-ui', 'sans-serif'],

@@ -1,9 +1,8 @@
 /* Shift — identidade comum ao institucional e ao diagnóstico */
 :root {
-  --ink:#111110;
-  --surface:#191918;
-  --border:#eae5dc29;
-  --visual-muted:#bcb8af;
+  --surface:var(--ink);
+  --border:#FFFFFF29;
+  --visual-muted:#B9B9B7;
   --measure:min(1280px,100% - 3rem);
 }
 body.page-bg,body.page-bg main,body #mobile-menu {background:var(--ink)}
@@ -16,8 +15,8 @@ body.cinema-inner :is(#site-header,#site-header.scrolled) {
 body #site-header .brand-logo {width:128px}
 body #site-header .nav-link {color:#ddd}
 body #site-header .nav-link:hover {color:white;text-decoration:underline;text-underline-offset:5px}
-body #site-header .btn-primary {border-color:#ffffff88}
-body.page-bg :is(.btn-ghost,.btn-primary) {border-radius:2px!important;box-shadow:none}
+body #site-header .btn-primary {border-color:var(--action)}
+body.page-bg :is(.btn-ghost,.btn-primary) {border-radius:8px!important;box-shadow:none}
 body main :is(h2,h3),.brand-statement h2 {font-family:Geist,sans-serif;text-wrap:balance}
 body main h2 {letter-spacing:-.04em;font-weight:480}
 body main :is(.eyebrow,.num-tag,.maturity-label,.segment-pick-label,.purpose-role,.ai-cta-meta),
@@ -30,7 +29,7 @@ body > footer a:hover {text-decoration:underline;text-underline-offset:4px}
 body.page-bg main :is(.glass,.glass-strong,.level-process-demo,.scenario-stage,.sites-panel,.ai-cta,.purpose-example) {
   background:var(--surface);border-color:var(--border);box-shadow:none
 }
-body.page-bg main a.glass:hover {background:#212120;border-color:#eae5dc66}
+body.page-bg main a.glass:hover {background:#212120;border-color:#FFFFFF66}
 body .brand-statement {background:var(--surface);padding-block:72px}
 body .brand-statement-inner {grid-template-columns:260px minmax(0,660px)}
 body .brand-statement-mark {width:100%;height:auto}
@@ -45,7 +44,7 @@ body.page-bg :is(.maturity-grid,.area-grid,.sector-grid,.fear-list) {gap:24px;ba
 body .process-detail[open] {background:var(--surface)}
 body .process-detail summary:hover,body .maturity-card:hover {background:var(--surface)}
 body .solution-level-header strong {
-  color:#bcb8af;-webkit-text-stroke:0;font-size:clamp(2rem,4vw,4rem);font-weight:400
+  color:#B9B9B7;-webkit-text-stroke:0;font-size:clamp(2rem,4vw,4rem);font-weight:400
 }
 body .ai-section :is(.section-intro,.ai-section-heading) h2 {font-size:clamp(2rem,4.1vw,4rem);line-height:1.08}
 body .purpose-flow li::after {display:none}
@@ -75,7 +74,7 @@ body.cinema-inner :is(.ai-hero,.folio-head,.service-intro) h1 {
   letter-spacing:-.058em;text-wrap:balance;max-width:16ch
 }
 body.cinema-inner :is(.ai-hero-lead,.case-intro,.service-intro p) {
-  font:400 clamp(1.0625rem,1.45vw,1.3rem)/1.55 Geist,sans-serif;color:#c0bcb4;
+  font:400 clamp(1.0625rem,1.45vw,1.3rem)/1.55 Geist,sans-serif;color:#C4C4C2;
   max-width:49ch;margin:24px 0 0
 }
 body.cinema-inner .ai-hero-actions {display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
@@ -96,7 +95,7 @@ body .sector-links .segment-pick:hover .segment-pick-label {color:white}
 #portfolio {scroll-margin-top:120px}
 /* Portfólio */
 body .casebook {width:var(--measure);max-width:1280px;padding:136px 0 80px}
-.folio-head,.service-intro {display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:32px}
+.folio-head,.service-intro {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:32px}
 .folio-head .relief,.service-intro .relief {max-width:280px;justify-self:end}
 body .case-index {gap:8px 28px;border-block:1px solid var(--border);padding:12px 0}
 body .case-index a {font:450 1rem/1.4 Geist,sans-serif;color:var(--linen);border:0;padding:12px 0}
@@ -113,11 +112,11 @@ body.cinema-inner .service-intro h1 {font-size:clamp(2.5rem,5vw,4.5rem);max-widt
 .page-contato .grid>a::after {content:'↗';position:absolute;right:24px;top:32px;font-size:1.375rem}
 .page-contato .grid>a .font-mono {font:450 .9375rem/1.5 Geist,sans-serif;text-transform:none;letter-spacing:0}
 .page-contato .grid>a p {font-size:1rem;line-height:1.5}
-body.page-diagnostico .service-intro {width:min(768px,100% - 3rem);grid-template-columns:1fr 20%;padding:128px 0 8px}
+body.page-diagnostico .service-intro {width:min(768px,100% - 3rem);padding:128px 0 8px}
 body.page-diagnostico .service-intro h1 {font-size:clamp(2.25rem,4vw,3.5rem)}
 body.page-diagnostico .service-intro p {font-size:1rem;margin-top:16px}
 body.page-diagnostico main .glass-strong {padding:clamp(20px,3vw,40px);border-radius:4px}
-body.page-diagnostico main .quiz-option {border-radius:3px;background:var(--ink);border:1px solid #eae5dc42}
+body.page-diagnostico main .quiz-option {border-radius:3px;background:var(--ink);border:1px solid #FFFFFF42}
 body.page-diagnostico main .quiz-option:hover {border-color:var(--linen)}
 body.page-diagnostico main .quiz-option[aria-pressed=true] {background:#34332e;border-color:var(--linen)}
 body.page-diagnostico .quiz-option span {font-weight:470}
@@ -127,7 +126,7 @@ body.page-404 .relief {width:156px;margin:0 auto 12px}
 :is(.page-termos,.page-privacidade) header {border-bottom:1px solid var(--border);padding-bottom:32px}
 :is(.page-termos,.page-privacidade) header img {width:132px}
 :is(.page-termos,.page-privacidade) h1 {font:500 clamp(2.5rem,5vw,4rem)/1.07 Geist,sans-serif;letter-spacing:-.05em}
-:is(.page-termos,.page-privacidade) p {line-height:1.75;color:#c0bcb4}
+:is(.page-termos,.page-privacidade) p {line-height:1.75;color:#C4C4C2}
 :is(.page-termos,.page-privacidade) .glass {background:none;border:0;padding:0;letter-spacing:0;font:400 .875rem/1.5 Geist,sans-serif}
 @media(max-width:900px) {
   body.cinema-inner .ai-hero-actions {gap:12px 20px}

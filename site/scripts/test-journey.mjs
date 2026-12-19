@@ -4,14 +4,14 @@ import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const routes = ['index', 'solucoes', 'processo', 'segmentos', 'sites', 'cases', 'contato', 'termos', 'privacidade', '404', 'diagnostico'];
 const cases = [
-  ['vendas', 'followup-manual', '3-5', '12 a 20', 'skip'],
-  ['atendimento', 'triagem-manual', '6-10', '24 a 40', 'consent'],
-  ['operacao', 'redigitacao', '10+', 'mais de 40', 'error'],
-  ['gestao', 'sem-indicadores', 'ate-2', 'até 8', 'no-consent'],
-  ['operacao', 'conferencia', 'incerto', 'Ainda não medido', 'skip']
+  ['interessados', 'followup-manual', '3-5', '12 a 20', 'skip'],
+  ['duvidas', 'triagem-manual', '6-10', '24 a 40', 'consent'],
+  ['pedidos', 'redigitacao', '10+', 'mais de 40', 'error'],
+  ['agendamento', 'faltas', 'ate-2', 'até 8', 'no-consent'],
+  ['pedidos', 'pedido-incompleto', 'incerto', 'Ainda não medido', 'skip']
 ];
 try {
-  for (const width of [390, 1440]) {
+  for (const width of [375, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const errors = [], posts = [];
     let fail = false;
@@ -24,6 +24,17 @@ try {
     for (const name of routes) {
       await page.goto(new URL('../dist/' + name + '.html', import.meta.url).href);
       await page.evaluate(() => document.fonts.ready);
+      if (name === 'index') {
+        const steps = page.locator('.wa-tabs button');
+        assert.equal(await steps.count(), 4);
+        for (let i = 0; i < 4; i++) {
+          await steps.nth(i).click();
+          assert.equal(await page.locator('.wa-turn:visible').count(), 1);
+          assert.ok(await page.locator('#turno-' + i).isVisible());
+          assert.equal(await steps.nth(i).getAttribute('aria-pressed'), 'true');
+        }
+        assert.equal(posts.length, 0);
+      }
       assert.equal(await page.locator('h1').count(), 1, name);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ': horizontal overflow at ' + width);
     }
@@ -32,7 +43,7 @@ try {
       posts.length = 0;
       fail = mode === 'error';
       await click('servicos');
-      await click(area === 'vendas' ? 'gestao' : 'vendas');
+      await click(area === 'interessados' ? 'duvidas' : 'interessados');
       await page.locator('#pain-options button').first().click();
       await page.locator('.quiz-step.active [data-q="tempo"]').first().waitFor();
       await page.locator('#quiz-back').click();
@@ -41,7 +52,6 @@ try {
       assert.equal(await page.locator('#pain-options .picked').count(), 0);
       await click(pain);
       await click(time);
-      for (const value of ['ilhas', 'solta', '2-5', 'agora']) await click(value);
       if (mode === 'skip') await page.locator('#lead-skip').click();
       else {
         if (mode !== 'no-consent') {
@@ -56,6 +66,7 @@ try {
       await page.locator('.quiz-step.active #result-title').waitFor();
       assert.ok((await page.locator('#result-hours').textContent()).startsWith(hours));
       assert.equal(await page.locator('#result-recommendations li').count(), 3);
+      for (const id of ['client', 'agent', 'reply', 'done']) assert.ok((await page.locator('#result-chat-' + id).textContent()).trim());
       const painLabel = await page.locator('#result-bottleneck').textContent();
       assert.ok(new URL(await page.locator('#result-wa').getAttribute('href')).searchParams.get('text').includes(painLabel));
       if (mode === 'consent' || fail) {

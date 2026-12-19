@@ -84,7 +84,7 @@
         giro: (Math.random() - 0.5) * 2.6,
         atraso: coluna * 420 + Math.random() * 160,
         tam: 0.8 + Math.random() * 1.3,
-        tom: Math.random() < 0.82 ? '234,229,220' : '182,179,170',
+        tom: Math.random() < 0.82 ? '255,255,255' : '185,185,183',
       });
     }
 
