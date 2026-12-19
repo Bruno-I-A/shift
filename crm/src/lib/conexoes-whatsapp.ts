@@ -210,7 +210,8 @@ export async function listarConexoes(tx: Consulta): Promise<ConexaoWhatsApp[]> {
   return rows;
 }
 
-async function permissao(tx: Consulta, id: string): Promise<{ token: string; phoneNumberId: string }> {
+/** A permissão decifrada de uma conexão. Só para chamadas do servidor à Meta: nunca vai para a tela nem para o log. */
+export async function permissao(tx: Consulta, id: string): Promise<{ token: string; phoneNumberId: string }> {
   const { rows } = await tx.query<{ token_cifrado: string; phone_number_id: string }>(
     "select token_cifrado, phone_number_id from crm.conexao_whatsapp where id = $1", [z.uuid().parse(id)],
   );
